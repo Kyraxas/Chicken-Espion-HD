@@ -1,12 +1,11 @@
 {
- "version": "2.0.2",
+ "version": "2.1",
  "date": "2026-12-26",
  "notes": [
+  "À découvert, chaque poule prend un plumage, un chapeau, des lunettes et une arme au hasard : impossible de savoir qui est qui.",
+  "Quand elle se cache, elle retrouve son plumage. Ta vraie tenue se voit sur ton écran, et chez tout le monde si tu tiens jusqu'à la fin.",
   "Les menus et l'affichage rétrécissent avec la fenêtre.",
-  "Image plus nette quand Windows agrandit l'affichage.",
-  "Trois cartes à l'intérieur : la grande maison, les bureaux au coucher du soleil et le supermarché.",
-  "Les tirs résonnent dans les pièces, et chaque carte d'intérieur a sa musique.",
-  "Vitres, étagères, bureaux et cloisons se cassent pièce par pièce."
+  "Trois cartes à l'intérieur : la grande maison, les bureaux au coucher du soleil et le supermarché."
  ],
  "web": [
   {
@@ -21,8 +20,8 @@
   },
   {
    "nom": "game.js",
-   "sha256": "b003d9e8b3240dbd00a2c526d52b8ee70ef4ac1416d5dbf1c740b1d7c297c0d4",
-   "taille": 91912
+   "sha256": "edb9dfa7e0d0ccb46ae78b05437c8085fe8ad3fb83f1bf0ef8fa13d7a7652248",
+   "taille": 92346
   },
   {
    "nom": "geo.js",
@@ -31,13 +30,13 @@
   },
   {
    "nom": "hen.js",
-   "sha256": "701c9fd361d9149e89d7dd71bc628aabcf07f80c14dfe9db26783d4f5abc3801",
-   "taille": 33724
+   "sha256": "554affda5359e29ac3832a6adc9ccab8e9a4d0d4bf48d7d4ced1bbc625b9ac38",
+   "taille": 34925
   },
   {
    "nom": "index.html",
-   "sha256": "b1a1e231c1b12010a88e4f6ca6ac813f41a66ef22705a592a05ac6d90ebf7374",
-   "taille": 21227
+   "sha256": "69961f5fcb59ac188a105f79cf7b1ad6189529991e61033dc4754e9e26e4d140",
+   "taille": 21325
   },
   {
    "nom": "interieurs.js",
@@ -61,8 +60,8 @@
   },
   {
    "nom": "net.js",
-   "sha256": "3527447c956c617414765a2dbf23bbd515b0e524c0a79fd40abc4e52e5d63af2",
-   "taille": 4451
+   "sha256": "43ab3f2514bec02cc7d49494343464f25cb3f1fba4fbf8cdd2856581b349ea23",
+   "taille": 4449
   },
   {
    "nom": "nunito.woff2",
@@ -101,8 +100,8 @@
   },
   {
    "nom": "shop.js",
-   "sha256": "1abcd005b162ba2eb909ebdf5b894e289123182b8f1e1a9fac682aca41c754f5",
-   "taille": 2861
+   "sha256": "cd993877aada4e1fe501a910cb0c9044c24f2c616be79a69f06a64453b73b7b0",
+   "taille": 3706
   },
   {
    "nom": "sim.js",
