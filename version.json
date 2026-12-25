@@ -1,11 +1,12 @@
 {
- "version": "2.0",
+ "version": "2.0.1",
  "date": "2026-12-26",
  "notes": [
   "Trois cartes à l'intérieur : la grande maison, les bureaux au coucher du soleil et le supermarché.",
   "Le jeu se met à jour tout seul : plus besoin de le retélécharger.",
   "Les tirs résonnent dans les pièces, et chaque carte d'intérieur a sa musique.",
   "Vitres, étagères, bureaux et cloisons se cassent pièce par pièce.",
+  "Les flammes de la cheminée dansent dans le salon.",
   "Plafonds et sols plus nets sur toutes les cartes."
  ],
  "web": [
@@ -21,8 +22,8 @@
   },
   {
    "nom": "game.js",
-   "sha256": "3709344dceea502c45bb072e4596de1adf04ed8d0721727102ff069f7a029b2c",
-   "taille": 91340
+   "sha256": "e519421913131e2b33dc3400176350c493b3c3a5066b957b1fbf5c7824670859",
+   "taille": 91742
   },
   {
    "nom": "geo.js",
@@ -61,8 +62,8 @@
   },
   {
    "nom": "net.js",
-   "sha256": "335afc15d8fd2cc469494f415534718469ea5e5bd14cac8f14f82062cb6df757",
-   "taille": 4449
+   "sha256": "40a6a4d60cf6e2e0a037abce23cb0fb9556f23219201826e389248930b347e36",
+   "taille": 4451
   },
   {
    "nom": "nunito.woff2",
@@ -781,8 +782,8 @@
   },
   {
    "nom": "world.js",
-   "sha256": "c585278f0676e096e7d744d579fab6c02bcf995653a918564bad475dbd5dc1ed",
-   "taille": 115741
+   "sha256": "b3529288498a64f0d4bd4cfc89d2c7489df6e417b5ec8ed331899f6e94713c36",
+   "taille": 115801
   }
  ]
 }
