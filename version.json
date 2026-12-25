@@ -1,10 +1,10 @@
 {
- "version": "2.2",
+ "version": "2.2.1",
  "date": "2026-12-26",
  "notes": [
   "Nouvelle arme : le lance-grenades. Quatre œufs dans le barillet, des tirs en cloche qui rebondissent et passent par les vitres. Une courbe montre où ça tombe.",
-  "À découvert, chaque poule prend un plumage, un chapeau, des lunettes et une arme au hasard : impossible de savoir qui est qui.",
-  "Quand elle se cache, elle retrouve son plumage. Ta vraie tenue se voit sur ton écran, et chez tout le monde si tu tiens jusqu'à la fin.",
+  "À découvert, chaque poule met un chapeau, des lunettes et une arme de couleur au hasard. Son plumage, lui, ne change plus.",
+  "Ta vraie tenue se voit sur ton écran, et chez tout le monde si tu tiens jusqu'à la fin.",
   "Les menus et l'affichage rétrécissent avec la fenêtre."
  ],
  "web": [
@@ -20,8 +20,8 @@
   },
   {
    "nom": "game.js",
-   "sha256": "961eaa50474cbb6681d8224a9d17487e3787b7bce389b0290173a1d2c713b204",
-   "taille": 94780
+   "sha256": "70626c76bbd2ccfd6012f0448e8ae97196b7fb380393d6ec411ae66de2e1caad",
+   "taille": 94769
   },
   {
    "nom": "geo.js",
@@ -30,8 +30,8 @@
   },
   {
    "nom": "hen.js",
-   "sha256": "18b12ed701ae3cb549a57e683a254bf09d00497039c95a973bc4ccba72cf7ecf",
-   "taille": 37338
+   "sha256": "74cd5e66536d4392f330849d2046d00063f10f1c6b9e05cbd38a9f839ea28da7",
+   "taille": 37176
   },
   {
    "nom": "index.html",
@@ -60,8 +60,8 @@
   },
   {
    "nom": "net.js",
-   "sha256": "49ac8bcdbc5cee171497f835e872a3c95a2361391acb29f8b984d7f48691fef3",
-   "taille": 4449
+   "sha256": "4b53ebf898ba7872f221651b0a7fe86edcd55deee146231553a6c66f0529cad7",
+   "taille": 4451
   },
   {
    "nom": "nunito.woff2",
@@ -100,8 +100,8 @@
   },
   {
    "nom": "shop.js",
-   "sha256": "b5014d5b122d88f143f9265149c988411de73e335b961e3a469ee5342d88b88a",
-   "taille": 3708
+   "sha256": "005be4491d35ebdf89038a5a508e49e2edf484d79521ad910b4dc1a9f12891d4",
+   "taille": 3597
   },
   {
    "nom": "sim.js",
