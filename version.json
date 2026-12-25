@@ -1,13 +1,12 @@
 {
- "version": "2.0.1",
+ "version": "2.0.2",
  "date": "2026-12-26",
  "notes": [
+  "Les menus et l'affichage rétrécissent avec la fenêtre.",
+  "Image plus nette quand Windows agrandit l'affichage.",
   "Trois cartes à l'intérieur : la grande maison, les bureaux au coucher du soleil et le supermarché.",
-  "Le jeu se met à jour tout seul : plus besoin de le retélécharger.",
   "Les tirs résonnent dans les pièces, et chaque carte d'intérieur a sa musique.",
-  "Vitres, étagères, bureaux et cloisons se cassent pièce par pièce.",
-  "Les flammes de la cheminée dansent dans le salon.",
-  "Plafonds et sols plus nets sur toutes les cartes."
+  "Vitres, étagères, bureaux et cloisons se cassent pièce par pièce."
  ],
  "web": [
   {
@@ -22,8 +21,8 @@
   },
   {
    "nom": "game.js",
-   "sha256": "e519421913131e2b33dc3400176350c493b3c3a5066b957b1fbf5c7824670859",
-   "taille": 91742
+   "sha256": "b003d9e8b3240dbd00a2c526d52b8ee70ef4ac1416d5dbf1c740b1d7c297c0d4",
+   "taille": 91912
   },
   {
    "nom": "geo.js",
@@ -37,8 +36,8 @@
   },
   {
    "nom": "index.html",
-   "sha256": "9c4a9f612907781bef2f8ad690b22893bbc8ad98ce602a94ad46cbb0c60ba773",
-   "taille": 20822
+   "sha256": "b1a1e231c1b12010a88e4f6ca6ac813f41a66ef22705a592a05ac6d90ebf7374",
+   "taille": 21227
   },
   {
    "nom": "interieurs.js",
@@ -47,8 +46,8 @@
   },
   {
    "nom": "lanceur.html",
-   "sha256": "bc0dac4fbe519d12f6c2ed7fc48dc44232c556a21a8fec11e4f56989310a2ee8",
-   "taille": 5733
+   "sha256": "237f91f9da09ba631511344a9b28f32c674d7db6d00f1e6c74b26dc404858c16",
+   "taille": 6051
   },
   {
    "nom": "light.js",
@@ -62,7 +61,7 @@
   },
   {
    "nom": "net.js",
-   "sha256": "40a6a4d60cf6e2e0a037abce23cb0fb9556f23219201826e389248930b347e36",
+   "sha256": "3527447c956c617414765a2dbf23bbd515b0e524c0a79fd40abc4e52e5d63af2",
    "taille": 4451
   },
   {

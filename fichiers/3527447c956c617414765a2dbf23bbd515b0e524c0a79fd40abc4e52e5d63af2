@@ -1,0 +1,44 @@
+// Chicken Espion : liaison directe entre joueurs (WebRTC, via PeerJS). L'hôte fait autorité.
+export const VERSION = '2.0.2';
+const PRE = 'chicken-espion-hd3-', AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const cfg = () => Object.assign({ debug: 0 }, window.PEER_CFG || {});
+export const Net = {
+  role: null, peer: null, code: '', conns: new Map(), up: null, on: { msg() { }, join() { }, leave() { }, state() { } },
+  close() { const p = this.peer; this.role = null; this.peer = null; this.up = null; this.conns.clear(); this.code = ''; try { p?.destroy(); } catch { } },
+  host(tries = 0) {
+    this.close(); if (!window.Peer) return this.on.state('error', 'Le module en ligne ne s\'est pas chargé.');
+    this.code = Array.from({ length: 5 }, () => AL[Math.floor(Math.random() * AL.length)]).join('');
+    const p = this.peer = new window.Peer(PRE + this.code, cfg()); this.role = 'host'; this.on.state('wait');
+    p.on('open', () => p === this.peer && this.on.state('open'));
+    p.on('connection', c => {
+      c.on('open', () => { this.conns.set(c.peer, c); });
+      c.on('data', d => { if (p !== this.peer) return; let m; try { m = typeof d === 'string' ? JSON.parse(d) : d; } catch { return; } if (m && typeof m === 'object') { c.seen = performance.now(); if (m.k === 'h') c.hb = true; else this.on.msg(c.peer, m); } });
+      const bye = c.bye = () => { if (p === this.peer && this.conns.delete(c.peer)) this.on.leave(c.peer); }; c.on('close', bye); c.on('error', bye);
+    });
+    p.on('disconnected', () => { if (p === this.peer && !p.destroyed) setTimeout(() => { try { p === this.peer && p.reconnect(); } catch { } }, 1500); });
+    p.on('error', e => { if (p !== this.peer) return; if (e.type === 'unavailable-id' && tries < 4) return this.host(tries + 1); if (['network', 'server-error', 'socket-error', 'socket-closed'].includes(e.type) && this.conns.size) return; if (['peer-unavailable', 'webrtc'].includes(e.type)) return; this.on.state('error', 'Impossible de joindre le serveur de mise en relation. Vérifie ta connexion Internet.'); });
+  },
+  join(code) {
+    this.close(); if (!window.Peer) return this.on.state('error', 'Le module en ligne ne s\'est pas chargé.');
+    this.code = code.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5); const p = this.peer = new window.Peer(undefined, cfg()); this.role = 'guest'; this.on.state('wait');
+    const late = setTimeout(() => { if (p === this.peer && !this.up?.open) this.on.state('error', 'Pas de réponse du salon. Vérifie le code, ou demande à ton ami de recréer un salon.'); }, 16000);
+    p.on('open', () => {
+      if (p !== this.peer) return; const c = this.up = p.connect(PRE + this.code, { reliable: true, serialization: 'json' });
+      c.on('open', () => { clearTimeout(late); this.on.state('open'); });
+      c.on('data', d => { if (p !== this.peer) return; let m; try { m = typeof d === 'string' ? JSON.parse(d) : d; } catch { return; } if (m && typeof m === 'object') { c.seen = performance.now(); if (m.k === 'h') c.hb = true; else this.on.msg('host', m); } });
+      c.on('close', () => p === this.peer && this.on.state('lost'));
+    });
+    p.on('error', e => { if (p !== this.peer) return; clearTimeout(late); if (['network', 'socket-error', 'socket-closed'].includes(e.type) && this.up?.open) return; this.on.state('error', e.type === 'peer-unavailable' ? 'Aucun salon avec ce code. Vérifie qu\'il est juste et que vous avez tous la même version du jeu.' : 'Connexion impossible (' + e.type + ').'); });
+  },
+  send(m) { try { if (this.up?.open) this.up.send(m); } catch { } },
+  to(id, m) { const c = this.conns.get(id); try { if (c?.open) c.send(m); } catch { } },
+  all(m) { for (const id of this.conns.keys()) this.to(id, m); },
+};
+/* Un petit signe de vie toutes les 2 s : si un joueur ferme son jeu d'un coup, on le sait en une douzaine de secondes. */
+const MUET = 12000; let last = performance.now();
+setInterval(() => {
+  const now = performance.now(), slept = now - last > 5000; last = now; const dead = c => { if (slept) c.seen = now; return c.hb && now - c.seen > MUET; };
+  if (Net.role === 'host') { Net.all({ k: 'h' }); for (const c of [...Net.conns.values()]) if (dead(c)) { try { c.close(); } catch { } c.bye(); } }
+  else if (Net.role === 'guest' && Net.up) { Net.send({ k: 'h' }); if (dead(Net.up)) { try { Net.up.close(); } catch { } if (Net.up) Net.on.state('lost'); } }
+}, 2000);
+addEventListener('pagehide', () => Net.close());
