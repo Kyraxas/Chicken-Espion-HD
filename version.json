@@ -1,11 +1,11 @@
 {
- "version": "2.1",
+ "version": "2.2",
  "date": "2026-12-26",
  "notes": [
+  "Nouvelle arme : le lance-grenades. Quatre œufs dans le barillet, des tirs en cloche qui rebondissent et passent par les vitres. Une courbe montre où ça tombe.",
   "À découvert, chaque poule prend un plumage, un chapeau, des lunettes et une arme au hasard : impossible de savoir qui est qui.",
   "Quand elle se cache, elle retrouve son plumage. Ta vraie tenue se voit sur ton écran, et chez tout le monde si tu tiens jusqu'à la fin.",
-  "Les menus et l'affichage rétrécissent avec la fenêtre.",
-  "Trois cartes à l'intérieur : la grande maison, les bureaux au coucher du soleil et le supermarché."
+  "Les menus et l'affichage rétrécissent avec la fenêtre."
  ],
  "web": [
   {
@@ -15,13 +15,13 @@
   },
   {
    "nom": "fx.js",
-   "sha256": "90d5e0bd4686acfbc83238bce8195ef23123b06d5ee4bd087f08325ab87453ce",
-   "taille": 20609
+   "sha256": "4556901bafad80640bac24781bbabfe99b25c263a5bdfcbc47cf7b82c68a5149",
+   "taille": 20618
   },
   {
    "nom": "game.js",
-   "sha256": "edb9dfa7e0d0ccb46ae78b05437c8085fe8ad3fb83f1bf0ef8fa13d7a7652248",
-   "taille": 92346
+   "sha256": "961eaa50474cbb6681d8224a9d17487e3787b7bce389b0290173a1d2c713b204",
+   "taille": 94780
   },
   {
    "nom": "geo.js",
@@ -30,8 +30,8 @@
   },
   {
    "nom": "hen.js",
-   "sha256": "554affda5359e29ac3832a6adc9ccab8e9a4d0d4bf48d7d4ced1bbc625b9ac38",
-   "taille": 34925
+   "sha256": "18b12ed701ae3cb549a57e683a254bf09d00497039c95a973bc4ccba72cf7ecf",
+   "taille": 37338
   },
   {
    "nom": "index.html",
@@ -60,7 +60,7 @@
   },
   {
    "nom": "net.js",
-   "sha256": "43ab3f2514bec02cc7d49494343464f25cb3f1fba4fbf8cdd2856581b349ea23",
+   "sha256": "49ac8bcdbc5cee171497f835e872a3c95a2361391acb29f8b984d7f48691fef3",
    "taille": 4449
   },
   {
@@ -100,18 +100,18 @@
   },
   {
    "nom": "shop.js",
-   "sha256": "cd993877aada4e1fe501a910cb0c9044c24f2c616be79a69f06a64453b73b7b0",
-   "taille": 3706
+   "sha256": "b5014d5b122d88f143f9265149c988411de73e335b961e3a469ee5342d88b88a",
+   "taille": 3708
   },
   {
    "nom": "sim.js",
-   "sha256": "de874760dc46f624bc9bcf0eb20dab1ba7cf453f18e549729552abf9db2053d1",
-   "taille": 42042
+   "sha256": "abcd5a8e12ceda817cb6d9ea2c0963cbb3ea52adb98e75e7b210f4ef6b61f320",
+   "taille": 42917
   },
   {
    "nom": "snd.js",
-   "sha256": "b4da413f045fcd79657bbb523778420b857edb4d2e1d83e6e62a008ff16be1ac",
-   "taille": 10018
+   "sha256": "cf1757ca5ad227f61f95a51e58765a6d48953afe085f46f92b740846777c903b",
+   "taille": 10057
   },
   {
    "nom": "snd/abird.ogg",
@@ -434,6 +434,26 @@
    "taille": 3564
   },
   {
+   "nom": "snd/lg1.ogg",
+   "sha256": "21fb9f9a52e67f7ff9bbd7c0ee00caf8c58af069124a1452271d66264d4375cb",
+   "taille": 19689
+  },
+  {
+   "nom": "snd/lg2.ogg",
+   "sha256": "f8dc05510acb86ad3b375a8b543d740968064e3b44cec3e6c33e90a42533abb7",
+   "taille": 19866
+  },
+  {
+   "nom": "snd/lg3.ogg",
+   "sha256": "382c40782edfe7d012b9ecb4991cf34688fecae4b0c3063897a295ca1d152bef",
+   "taille": 19741
+  },
+  {
+   "nom": "snd/lgf.ogg",
+   "sha256": "c9b292949ba53990547ed96b0d93ddfe484272b03eeb47b27ce8c79d1f8608ee",
+   "taille": 13641
+  },
+  {
    "nom": "snd/mf.ogg",
    "sha256": "97ecf83e5520de439865c0c1277c6820797ad8a095162ae5d9870d0ed41b6e14",
    "taille": 8794
@@ -587,6 +607,11 @@
    "nom": "snd/rl7.ogg",
    "sha256": "2344ae1d4b2daec2a8d5246c04efa924551f8bbf76ff5508d61864e539e1ad25",
    "taille": 29539
+  },
+  {
+   "nom": "snd/rl9.ogg",
+   "sha256": "1477d76b184d029b3961a2ac0eef98cccc10d8a9e331f22ee3fe69f8c59af591",
+   "taille": 31354
   },
   {
    "nom": "snd/sg1.ogg",
@@ -765,8 +790,8 @@
   },
   {
    "nom": "tenue.js",
-   "sha256": "2d67a4f6b624a48e9e92564a359a8d95b4bbd0843439d3bda86b6760d13c0eda",
-   "taille": 14222
+   "sha256": "738bae77249d3a9004ae7902e66f150c3c97de6a2483b4f6794d489b75073c10",
+   "taille": 14247
   },
   {
    "nom": "tex.js",
