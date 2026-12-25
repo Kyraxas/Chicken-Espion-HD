@@ -1,10 +1,9 @@
 {
- "version": "2.2.1",
+ "version": "2.2.2",
  "date": "2026-12-26",
  "notes": [
   "Nouvelle arme : le lance-grenades. Quatre œufs dans le barillet, des tirs en cloche qui rebondissent et passent par les vitres. Une courbe montre où ça tombe.",
-  "À découvert, chaque poule met un chapeau, des lunettes et une arme de couleur au hasard. Son plumage, lui, ne change plus.",
-  "Ta vraie tenue se voit sur ton écran, et chez tout le monde si tu tiens jusqu'à la fin.",
+  "Les joueurs gardent les accessoires qu'ils ont choisis. Les bots, eux, en portent au hasard : un chapeau ne dit plus qui est un vrai joueur.",
   "Les menus et l'affichage rétrécissent avec la fenêtre."
  ],
  "web": [
@@ -20,8 +19,8 @@
   },
   {
    "nom": "game.js",
-   "sha256": "70626c76bbd2ccfd6012f0448e8ae97196b7fb380393d6ec411ae66de2e1caad",
-   "taille": 94769
+   "sha256": "264aa0736357e41aad60ab02d40b50b3a68a3e2c81e18575bfbfd7de689313d7",
+   "taille": 94361
   },
   {
    "nom": "geo.js",
@@ -30,13 +29,13 @@
   },
   {
    "nom": "hen.js",
-   "sha256": "74cd5e66536d4392f330849d2046d00063f10f1c6b9e05cbd38a9f839ea28da7",
-   "taille": 37176
+   "sha256": "3f45ee6d1903727b5642527e48a911b6f2acf1c2707fa9e59b75357a638d147e",
+   "taille": 36294
   },
   {
    "nom": "index.html",
-   "sha256": "69961f5fcb59ac188a105f79cf7b1ad6189529991e61033dc4754e9e26e4d140",
-   "taille": 21325
+   "sha256": "499b027aa2f1e9fef33ca28df143593e45b65ad803cde3b5e06faea38bd6ace8",
+   "taille": 21263
   },
   {
    "nom": "interieurs.js",
@@ -60,7 +59,7 @@
   },
   {
    "nom": "net.js",
-   "sha256": "4b53ebf898ba7872f221651b0a7fe86edcd55deee146231553a6c66f0529cad7",
+   "sha256": "0f23eecef377b6daa98a4674408d56cafd3f95d48ba371877500023b9216eef7",
    "taille": 4451
   },
   {
@@ -100,8 +99,8 @@
   },
   {
    "nom": "shop.js",
-   "sha256": "005be4491d35ebdf89038a5a508e49e2edf484d79521ad910b4dc1a9f12891d4",
-   "taille": 3597
+   "sha256": "91fe1650e40e01580120d2a7d5e5208de996c7d1584b1b9dd0cba7b004bd9466",
+   "taille": 3198
   },
   {
    "nom": "sim.js",

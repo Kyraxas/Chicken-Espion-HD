@@ -12,9 +12,8 @@ const int = (v, a, b) => Number.isFinite(+v) ? Math.min(b, Math.max(a, Math.floo
 export const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '\u00a0'), pts = n => fmt(n) + (n > 1 ? ' points' : ' point');
 /* Une tenue venue d'un autre joueur ou du disque n'est jamais crue sur parole. */
 export const cleanFit = f => KINDS.map((k, i) => { const v = Array.isArray(f) ? f[i] | 0 : 0; return v > 0 && v < k.length ? v : 0; });
-/* La tenue au hasard d'une agente à découvert. n : combien de fois elle s'est déjà découverte. Tous les joueurs tirent la même. On passe chaque liste mélangée dans l'ordre : jamais deux fois de suite la même chose, ni son vrai plumage. */
-const melange = (l, g) => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { g = Math.imul(g ^ g >>> 15, 0x2c1b3c6d) + 0x6d2b79f5 | 0; const j = (g >>> 8) % (i + 1); [l[i], l[j]] = [l[j], l[i]]; } return l; };
-export function hasard(seed, id, n, breed, NB) { const g = Math.imul(seed ^ (id + 1) * 0x9e3779b1, 0x85ebca6b) ^ seed >>> 7, t = (l, k) => { const m = melange(l, g + k * 7919 | 0); return m[n % m.length]; }, L = q => q.map((_, i) => i); return { fit: [t(L(HATS), 1), t(L(SPECS), 2), t(L(GUNS), 3)], breed: t(Array.from({ length: NB }, (_, i) => i).filter(i => i !== breed), 4) }; }
+/* La tenue d'un agent IA, tirée au hasard pour la manche : la même chez tous les joueurs. */
+export function hasard(seed, id) { let g = Math.imul(seed ^ (id + 1) * 0x9e3779b1, 0x85ebca6b) ^ seed >>> 7; return KINDS.map(l => { g = Math.imul(g ^ g >>> 15, 0x2c1b3c6d) + 0x6d2b79f5 | 0; return ((g ^ g >>> 13) >>> 0) % l.length; }); }
 export function cleanSave(O) {
   O.pts = int(O.pts, 0, 1e9); O.own = KINDS.map((k, i) => [...new Set([0, ...(Array.isArray(O.own?.[i]) ? O.own[i] : []).filter(v => Number.isInteger(v) && v > 0 && v < k.length)])]);
   O.fit = cleanFit(O.fit).map((v, i) => O.own[i].includes(v) ? v : 0); O.perk = Object.fromEntries(PERKS.map(([id]) => [id, int(O.perk?.[id], 0, 99)]));
