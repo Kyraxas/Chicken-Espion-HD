@@ -16,7 +16,7 @@ Il faut Windows 10 ou 11 (64 bits), et de préférence une vraie carte graphique
 
 ## Jouer à plusieurs
 
-Menu « Jouer entre amis » : une personne crée un salon et donne le code de 5 caractères, les autres le tapent. Pour des amis Steam, le bouton « Inviter mes amis Steam » du salon copie l'invitation et ouvre ta liste d'amis : il n'y a plus qu'à la coller dans la discussion. Tout le monde doit avoir la même version : en cas de doute, fermez et relancez le jeu. Les PC se parlent directement, donc chaque joueur du salon peut techniquement voir l'adresse IP des autres : ne joue qu'avec des gens que tu connais.
+Menu « Jouer entre amis » : une personne crée un salon et donne le code de 5 caractères, les autres le tapent. Tout le monde doit avoir la même version : en cas de doute, fermez et relancez le jeu. Les PC se parlent directement, donc chaque joueur du salon peut techniquement voir l'adresse IP des autres : ne joue qu'avec des gens que tu connais.
 
 ## Vingt-huit cartes
 
