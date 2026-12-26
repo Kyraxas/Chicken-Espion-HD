@@ -1,11 +1,11 @@
 {
- "version": "3.3",
+ "version": "3.4",
  "date": "2026-12-26",
  "notes": [
+  "« Ma liste » : choisis toi-même la carte de chaque manche avant de lancer la partie.",
+  "Boutique : les articles trop chers pour toi sont grisés.",
   "Deux cartes où le sol est de la lave : le volcan et la chambre géante. Quand l'alerte sonne, quitte les dalles et les biscuits : ils coulent !",
-  "Pouvoirs de la boutique : ils se cumulent, et un pouvoir qui n'a pas servi pendant la manche est gardé pour la suivante.",
-  "Silencieux en boutique, pour trois manches : tes tirs s'entendent à peine et ne font plus fuir les poules.",
-  "Deux cartes de glace où tout glisse : la banquise, sous une aurore boréale, et le palais de glace. La neige et les tapis te redonnent de l'adhérence."
+  "Pouvoirs de la boutique : ils se cumulent, et un pouvoir qui n'a pas servi pendant la manche est gardé pour la suivante."
  ],
  "web": [
   {
@@ -40,8 +40,8 @@
   },
   {
    "nom": "game.js",
-   "sha256": "f1d0eceb8a2f8fac14834d815b1f31ba55e2e0afebf296a8475a216a2bbc7f88",
-   "taille": 110128
+   "sha256": "1985a0564db09798791d9bbba5d937bcd32bbdbbae258b7bb389802fc8728e31",
+   "taille": 113530
   },
   {
    "nom": "geo.js",
@@ -60,8 +60,8 @@
   },
   {
    "nom": "index.html",
-   "sha256": "7c8e8ac4e810d6f03ec67b0c245bcff7ff6b88b59cf89a33c7a5fd43e306ef28",
-   "taille": 23625
+   "sha256": "dddff05c765b1d32167911d80b1fc8da8ced9427ed7f8ebaccd1a8a6913ef71a",
+   "taille": 24850
   },
   {
    "nom": "interieurs.js",
@@ -90,7 +90,7 @@
   },
   {
    "nom": "net.js",
-   "sha256": "5d16b88f5c4b786f3457f3addbec30ad565edbdf4fb28b478e3e4f69180d8d76",
+   "sha256": "295bc185fc03c1517e09d083e5e06fd4f35f047259b0d6ff37423950c7ee53e7",
    "taille": 4449
   },
   {
