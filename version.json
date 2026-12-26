@@ -1,11 +1,11 @@
 {
- "version": "3.7",
+ "version": "3.8",
  "date": "2026-12-26",
  "notes": [
+  "Touche C : passe en première personne sur toutes les cartes, et rappuie pour revenir derrière ta poule.",
   "La vision nocturne se joue en première personne : tu regardes à travers tes verres, avec l'arme en main.",
   "Cinq parcours fous : les bonbons, les dalles arc-en-ciel, la foire aux pièges, les îles volantes et l'horloge du magicien.",
-  "Barres tournantes, marteaux, gants de boxe, trampolines, et des dalles qui tombent : écoute la couleur annoncée !",
-  "Quatre cartes de nuit noire : la forêt, le cimetière, le manoir abandonné et la vieille usine."
+  "Barres tournantes, marteaux, gants de boxe, trampolines, et des dalles qui tombent : écoute la couleur annoncée !"
  ],
  "web": [
   {
@@ -45,8 +45,8 @@
   },
   {
    "nom": "game.js",
-   "sha256": "37d80bc313fb67e9a2643fe75572a9a6a02bc2fbd5d85724052bb1a3165a1d9e",
-   "taille": 120290
+   "sha256": "563fd812ed785c00df53af104810d7b94005977b7e4fd6beadaf8c0cf6e11551",
+   "taille": 121119
   },
   {
    "nom": "geo.js",
@@ -95,7 +95,7 @@
   },
   {
    "nom": "net.js",
-   "sha256": "ed949d23e9912cf6248b1ff526928c8a3aa0da03dc8405709ee2682405895862",
+   "sha256": "c8ede800e8b335571665394f99c803f4873b7740f43bbee9472a5d924170f2ab",
    "taille": 4449
   },
   {
