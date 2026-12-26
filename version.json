@@ -1,11 +1,11 @@
 {
- "version": "3.6",
+ "version": "3.7",
  "date": "2026-12-26",
  "notes": [
+  "La vision nocturne se joue en première personne : tu regardes à travers tes verres, avec l'arme en main.",
   "Cinq parcours fous : les bonbons, les dalles arc-en-ciel, la foire aux pièges, les îles volantes et l'horloge du magicien.",
   "Barres tournantes, marteaux, gants de boxe, trampolines, et des dalles qui tombent : écoute la couleur annoncée !",
-  "Quatre cartes de nuit noire : la forêt, le cimetière, le manoir abandonné et la vieille usine.",
-  "Vision nocturne (touche N) sur ces cartes. Attention, tes verres brillent en vert !"
+  "Quatre cartes de nuit noire : la forêt, le cimetière, le manoir abandonné et la vieille usine."
  ],
  "web": [
   {
@@ -40,13 +40,13 @@
   },
   {
    "nom": "fx.js",
-   "sha256": "c2534c5d1e65dfada3925f6bf31fe00f63c40d26cd0a36698b032d79757cc64c",
-   "taille": 21386
+   "sha256": "4714a0a2475a14b37647ed4be2736f9192074cf604ec876e9e606168743ea9b2",
+   "taille": 21399
   },
   {
    "nom": "game.js",
-   "sha256": "e6d0dcac9f251b70c638de3c24daeea799fba2c17cacbb6cde10482434d56d7e",
-   "taille": 117708
+   "sha256": "37d80bc313fb67e9a2643fe75572a9a6a02bc2fbd5d85724052bb1a3165a1d9e",
+   "taille": 120290
   },
   {
    "nom": "geo.js",
@@ -60,8 +60,8 @@
   },
   {
    "nom": "hen.js",
-   "sha256": "6b7731c32ee79e332b6d01397e6cd79c4608cf746fe4176798d55cb9405eff2f",
-   "taille": 42979
+   "sha256": "b7acd7db19f87a77cbc3db3f7a9af735771cfab4e770451fff0c17b4a878d77e",
+   "taille": 43092
   },
   {
    "nom": "index.html",
@@ -95,7 +95,7 @@
   },
   {
    "nom": "net.js",
-   "sha256": "3b0286390c36350cf37c17cd8e8f0bd4b1f6406c18b35285a608a958b00f9ca5",
+   "sha256": "ed949d23e9912cf6248b1ff526928c8a3aa0da03dc8405709ee2682405895862",
    "taille": 4449
   },
   {
