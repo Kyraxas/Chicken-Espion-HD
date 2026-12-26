@@ -1,11 +1,10 @@
 {
- "version": "2.5.1",
+ "version": "2.6",
  "date": "2026-12-26",
  "notes": [
-  "Correction : la page pour modifier les touches s'affiche de nouveau.",
-  "Kevlar en boutique : il encaisse 50 points de dégâts à ta place, pour une seule manche.",
-  "22 nouveaux cosmétiques : chapeaux de pirate, de sorcière ou de viking, auréole, oreilles de lapin, visière cyber, armes camouflage ou arc-en-ciel, et un nouveau rayon « Cou et dos » avec cape, écharpe et médaille.",
-  "Les lunettes d'espion, touche 9, montrent tous les agents cachés à travers les murs."
+  "Nouveau rayon « Spéciaux » en boutique, chacun pour une manche : kevlar, plus de vie, super vitesse, plus de stamina, régénération, vampire, recharge éclair, grain de poivre, air innocent, sixième sens, œuf piégé et deuxième vie.",
+  "22 nouveaux cosmétiques, dont un rayon « Cou et dos » avec cape, écharpe et médaille.",
+  "Correction : la page pour modifier les touches s'affiche de nouveau."
  ],
  "web": [
   {
@@ -30,8 +29,8 @@
   },
   {
    "nom": "game.js",
-   "sha256": "5d29f675d106c4c7ff879eb25cea0fb5afb4a564eafdffd981e4a6d16c853f04",
-   "taille": 100681
+   "sha256": "a0ffb464974588e52b673b8617514828c519857e69c98c3567f3d3f61e08b6e6",
+   "taille": 103648
   },
   {
    "nom": "geo.js",
@@ -45,8 +44,8 @@
   },
   {
    "nom": "index.html",
-   "sha256": "501e03ec207ea63bba8df808633fa0a8ea998d4fea66a1795a5e202bd0d37f62",
-   "taille": 22020
+   "sha256": "c8ceefeb8b861fbc6473bbe1b597f29fb0d9e9daeed1f405a2fee7f50448c7d4",
+   "taille": 23162
   },
   {
    "nom": "interieurs.js",
@@ -70,8 +69,8 @@
   },
   {
    "nom": "net.js",
-   "sha256": "a078d750866c4b8c3beebd03c07df8ec989b71715692fc040715b673a657599b",
-   "taille": 4451
+   "sha256": "c3349ec6f0113b54078f3ed3090de8bfa4a2e913c41de489ef09b328e2ff8e5a",
+   "taille": 4449
   },
   {
    "nom": "nunito.woff2",
@@ -110,18 +109,18 @@
   },
   {
    "nom": "shop.js",
-   "sha256": "f99c46aaf562c185458c916cb2fdcf39780b6057165d30ec0d006f005abb6e7e",
-   "taille": 3892
+   "sha256": "9e4e7264f8e08bfd4beb26b075d386402872b365c4e46f87858db2e9f4922ce8",
+   "taille": 5276
   },
   {
    "nom": "sim.js",
-   "sha256": "a8678898357741383cba87d58767f564aa010039985be6acdc2f232b31175777",
-   "taille": 44862
+   "sha256": "00397826abf30404c869dbae427aea43a3fb2d19b7cd1cf2e31cdcbc4d3de913",
+   "taille": 45762
   },
   {
    "nom": "snd.js",
-   "sha256": "241b8dba6d42e320f0e0645727de71950a1aa4c07db4161276113c8016693c79",
-   "taille": 12174
+   "sha256": "f5aadefb1e863b12fb71443bfb56e8deeeb35fd5c486f646dcaf5635101ee94d",
+   "taille": 12277
   },
   {
    "nom": "snd/abird.ogg",
