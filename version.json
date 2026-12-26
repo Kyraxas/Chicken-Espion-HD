@@ -1,16 +1,16 @@
 {
- "version": "2.6.1",
+ "version": "2.7",
  "date": "2026-12-26",
  "notes": [
-  "Nouveau rayon « Spéciaux » en boutique, chacun pour une manche : kevlar, plus de vie, super vitesse, plus de stamina, régénération, vampire, recharge éclair, grain de poivre, air innocent, sixième sens, œuf piégé et deuxième vie.",
-  "22 nouveaux cosmétiques, dont un rayon « Cou et dos » avec cape, écharpe et médaille.",
-  "Correction : la page pour modifier les touches et le réglage de la souris marchent de nouveau."
+  "Nouvelle carte : la base sous-marine. Sas de plongée, labo, poste de contrôle, serre, dortoir, machines, et l'océan derrière les vitres.",
+  "Nouveau rayon « Spéciaux » en boutique, chacun pour une manche : kevlar, plus de vie, super vitesse, plus de stamina, vampire, sixième sens, deuxième vie et d'autres.",
+  "22 nouveaux cosmétiques, dont un rayon « Cou et dos » avec cape, écharpe et médaille."
  ],
  "web": [
   {
    "nom": "abysses.js",
-   "sha256": "d2d957ba70c74805e0b3ecb8ae8b1d12609a120390ca98c15b4d698ead76c8c0",
-   "taille": 28490
+   "sha256": "92aecd94e3d859e8f82f30cd1675e6409668a7f6b7d78dd8592826a18e00c070",
+   "taille": 28504
   },
   {
    "nom": "couverture.jpg",
@@ -19,8 +19,8 @@
   },
   {
    "nom": "dedales.js",
-   "sha256": "75257096d8105a1dd4ce6f16772e19b0721044966b24aa09324c39e0172c86d2",
-   "taille": 29662
+   "sha256": "7279224e8c982eda590bd5d77cad2bc703dc37052469d48794a94e70ea7f9ae9",
+   "taille": 29686
   },
   {
    "nom": "fx.js",
@@ -29,8 +29,8 @@
   },
   {
    "nom": "game.js",
-   "sha256": "5f2eadfaeddc0d9baba1eb65a670b73d2bd2b95f5d22e64646f34e33251b27fb",
-   "taille": 103648
+   "sha256": "bc0081e53d7393c4c91793a234bcfae49b2f9d46003213bf859cf9152f2764a8",
+   "taille": 103694
   },
   {
    "nom": "geo.js",
@@ -69,8 +69,8 @@
   },
   {
    "nom": "net.js",
-   "sha256": "3de9e2ebeca9c3f0aacb7520cc0f9840e88b75628ffb33d128934112206aa536",
-   "taille": 4451
+   "sha256": "8504773638b1d00b7f47f8115efb7707ffc34c77248428278720d1b61317f7f0",
+   "taille": 4449
   },
   {
    "nom": "nunito.woff2",
@@ -858,6 +858,11 @@
    "taille": 3981
   },
   {
+   "nom": "station.js",
+   "sha256": "e7e464dc4fe9bbcf5f334a6a4c1807256e5f2d526816d52a52f6730557a30dfe",
+   "taille": 37254
+  },
+  {
    "nom": "tenue.js",
    "sha256": "bafc322c4cc49857f2390ae16838055364739dd450378d584b33b24082fe1650",
    "taille": 32657
@@ -874,8 +879,8 @@
   },
   {
    "nom": "world.js",
-   "sha256": "74f273ff2477307e98cde46d9c868aa99d1628b40c32f70a8e7f3eef8e8d4222",
-   "taille": 125482
+   "sha256": "4ee766eff97fdb98ca8e5e6df4626898e9335331946f86fa20ef546c2f6b62ef",
+   "taille": 125553
   }
  ]
 }
