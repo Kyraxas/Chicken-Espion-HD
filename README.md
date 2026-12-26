@@ -18,7 +18,7 @@ Il faut Windows 10 ou 11 (64 bits), et de préférence une vraie carte graphique
 
 Menu « Jouer entre amis » : une personne crée un salon et donne le code de 5 caractères, les autres le tapent. Tout le monde doit avoir la même version : en cas de doute, fermez et relancez le jeu. Les PC se parlent directement, donc chaque joueur du salon peut techniquement voir l'adresse IP des autres : ne joue qu'avec des gens que tu connais.
 
-## Dix-neuf cartes
+## Vingt-huit cartes
 
 - **Dehors :** la cour de la ferme, le verger, la ferme sous la neige, la ville du Far West, la fête du village et le moulin de l'étang.
 - **À l'intérieur :** la grande maison, les bureaux et le supermarché.
@@ -27,8 +27,14 @@ Menu « Jouer entre amis » : une personne crée un salon et donne le code de 5 
 - **Ciel et espace :** la base lunaire, avec peu de gravité, et trois avions en vol.
 - **Glace :** la banquise et le palais de glace, où tout glisse sauf la neige et les tapis.
 - **Sol en lave :** le volcan et la chambre géante, où des dalles et des biscuits s'enfoncent à tour de rôle.
+- **Nuit noire :** la forêt interdite, le cimetière, le manoir abandonné et la vieille usine. La touche N allume la vision nocturne, mais tes verres brillent en vert.
+- **Parcours fous :** le royaume des bonbons, les dalles arc-en-ciel, la foire aux pièges, les îles volantes et l'horloge du magicien, avec des barres tournantes, des marteaux, des trampolines et des dalles qui tombent.
 
 Presque tout s'y casse pièce par pièce.
+
+![Les bonbons, les dalles arc-en-ciel, la foire, les îles volantes et l'horloge](folies.jpg)
+
+![La forêt, le cimetière et la vision nocturne](nuit.jpg)
 
 ![Le volcan et la chambre géante](lave.jpg)
 
