@@ -12,6 +12,8 @@ export const WP = [null, null,
   { n: 'Fourche', melee: 1, dmg: 130, rate: .95, range: 1.35, silent: 1 },
   /* Part en cloche, éclate au contact d'une poule, sinon rebondit et éclate peu après. */
   { n: 'Lance-grenades', mag: 4, proj: 1, rate: .7, rel: 3, dmg: 120, rad: 3.3, speed: 19, up: 2.3, fuse: 4, loud: 26, cost: 8 },
+  /* Ne tire pas : tant qu'on les porte, les agents se voient à travers tout. mag = secondes de batterie. */
+  { n: 'Lunettes d\'espion', mag: 8, rel: 2.2, rate: .3, cost: 6, voir: 1 },
 ];
 export const DIFF = [{ n: 'Facile', re: 1.35, er: .095, k: .55 }, { n: 'Normal', re: .85, er: .06, k: 1 }, { n: 'Difficile', re: .48, er: .036, k: 1.6 }];
 export const BOTN = ['Cocotte', 'Plumette', 'Ginette', 'Roussette', 'Couvette', 'Blanchette', 'Picorette', 'Huguette', 'Josette', 'Paulette', 'Odette', 'Suzette'];
@@ -31,10 +33,10 @@ export function setup(r, W) {
   G.clusters = cl; G.ents = []; G.projs = []; G.panicT = 0; G.first = false; G.corps = 0;
   for (let i = 0; i < r.nb + NAG; i++) {
     const c = i < NAG ? cl[i % 5] : cl[Math.floor(rr() * 5)], [x, z] = free(c[0], c[1], 4.6), ag = i < NAG;
-    G.ents.push({ id: i, agent: ag, name: ag ? r.names[i] : '', breed: Math.floor(rr() * BREEDS.length), shade: (rr() - .5) * .16, x, y: 0, z, vx: 0, vy: 0, vz: 0, wx: 0, wz: 0, yaw: rr() * 6.28, pitch: 0, ground: true, flap: false, anim: 0, hp: ag ? 100 : 30, dead: false, armed: false, rev: 0, weap: 2, bino: false, st: 1, ctrl: 'ai', kills: 0, inno: 0, place: 0, cd: 0, rel: 0, kick: 0, has: [0, 0, 1, 0, 0, 0, 0, 0, 0, 0], mag: WP.map(w => w?.mag || 0), grain: 12, heads: 0, pts: 0, team: ag && r.teams ? i % 2 : -1, resp: 0, xmas: W.map.snow && rr() < .5, ai: { s: 'idle', t: rr() * 3, cl: i % 5, pan: 0, pd: 0, fly: 0 } });
+    G.ents.push({ id: i, agent: ag, name: ag ? r.names[i] : '', breed: Math.floor(rr() * BREEDS.length), shade: (rr() - .5) * .16, x, y: 0, z, vx: 0, vy: 0, vz: 0, wx: 0, wz: 0, yaw: rr() * 6.28, pitch: 0, ground: true, flap: false, anim: 0, hp: ag ? 100 : 30, dead: false, armed: false, rev: 0, weap: 2, bino: false, st: 1, ctrl: 'ai', kills: 0, inno: 0, place: 0, cd: 0, rel: 0, kick: 0, has: [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], mag: WP.map(w => w?.mag || 0), grain: 12, heads: 0, pts: 0, team: ag && r.teams ? i % 2 : -1, resp: 0, xmas: W.map.snow && rr() < .5, ai: { s: 'idle', t: rr() * 3, cl: i % 5, pan: 0, pd: 0, fly: 0 } });
   }
   G.corn = []; for (let i = 0; i < 90; i++) { const c = free(cl[i % 5][0], cl[i % 5][1], 4.8); G.corn.push({ x: c[0], z: c[1], on: true }); }
-  const ws = [3, 3, 4, 4, 5, 5, 6, 6, 7, 8, 8, 9, 9]; for (let i = ws.length - 1; i > 0; i--) { const j = Math.floor(rr() * (i + 1));[ws[i], ws[j]] = [ws[j], ws[i]]; }
+  const ws = [3, 3, 4, 4, 5, 5, 6, 6, 7, 8, 9, 9, 10, 10]; for (let i = ws.length - 1; i > 0; i--) { const j = Math.floor(rr() * (i + 1));[ws[i], ws[j]] = [ws[j], ws[i]]; }
   G.crates = ws.map(w => { let p; for (let k = 0; k < 30; k++) { p = free(0, 0, Math.min(W.bx, W.bz) * 1.15); if (G.crates0?.every(q => Math.hypot(q[0] - p[0], q[1] - p[1]) > 5.5) ?? true) break; } (G.crates0 = G.crates0 || []).push(p); const c = { x: p[0], z: p[1], w, open: false, ry: Math.floor(rr() * 4) * 1.5708 + .2, pr: 0 }; c.col = { x0: c.x - .19, x1: c.x + .19, y0: 0, y1: .37, z0: c.z - .19, z1: c.z + .19 }; W.cols.push(c.col); return c; });
   G.crates0 = null;
   const f = free(0, 0, 9); G.farmer = { x: f[0], z: f[1], yaw: 0, s: 0, t: 6 + rr() * 8, tx: f[0], tz: f[1], col: { x0: 0, x1: 0, y0: 0, y1: 1.85, z0: 0, z1: 0, farmer: 1 } }; W.cols.push(G.farmer.col); farmCol(); G.fall = []; G.extra = []; group(W);
@@ -57,11 +59,15 @@ function farm(dt) {
 export const mkBot = e => { e.ctrl = 'bot'; e.bot = { sus: {}, tk: R() * .2, mode: 'hen', t: 0, tg: null, vis: false, lost: 0, str: 1, st: 0, brave: .85 + R() * .5, crate: null, cp: 0, cool: G.teams ? 3 + R() * 6 : 12 + R() * 34 }; };
 
 /* ---------- Physique ---------- */
+/* Sous l'eau tout tombe doucement et on nage plus longtemps. Dans un labyrinthe, on ne vole pas par-dessus les murs. */
+export const poids = () => G.W?.map.nage ? 5 : 9.5;
 export function step(e, dt) {
+  const nage = G.W.map.nage, vol = G.W.map.vol;
   const sp = Math.hypot(e.wx, e.wz), k = 1 - Math.exp(-(e.ground ? 13 : 4.5) * dt);
   e.vx += (e.wx - e.vx) * k; e.vz += (e.wz - e.vz) * k;
-  if (e.flap && e.st > 0) { e.vy += (2.7 - e.vy) * Math.min(1, dt * 7); e.st = Math.max(0, e.st - dt / 2.7); e.ground = false; }
-  else { e.flap = false; e.vy = Math.max(-2.7, e.vy - 9.5 * dt); if (e.ground && sp < 2) e.st = Math.min(1, e.st + dt * .32); }
+  if (e.flap && e.st > 0) { e.vy += ((nage ? 2.2 : 2.7) - e.vy) * Math.min(1, dt * 7); e.st = Math.max(0, e.st - dt / (nage ? 6 : 2.7)); e.ground = false; }
+  else { e.flap = false; e.vy = nage ? Math.max(-1.15, e.vy - 4 * dt) : Math.max(-2.7, e.vy - 9.5 * dt); if (e.ground && sp < 2) e.st = Math.min(1, e.st + dt * .32); }
+  if (vol && e.y > vol && e.vy > 0) e.vy = 0;
   if (sp > .1 && !e.armed && e.anim !== 5) { const d = ang(e.yaw, Math.atan2(e.wx, e.wz)); e.yaw += clamp(d, -8 * dt, 8 * dt); }
   const n = Math.ceil(Math.hypot(e.vx, e.vy, e.vz) * dt / .14) || 1;
   for (let i = 0; i < n; i++) { e.x += e.vx * dt / n; e.y += e.vy * dt / n; e.z += e.vz * dt / n; collide(e, dt / n); }
@@ -132,7 +138,7 @@ export function gunTick(e, dt) {
 }
 export function fire(e, o, d) {
   const w = e.weap, q = WP[w]; if (e.cd > 0 || e.rel > 0 || e.dead || G.phase !== 'play') return false;
-  if (q.melee) { e.cd = q.rate; melee(e, w); return true; }
+  if (q.voir) return false; if (q.melee) { e.cd = q.rate; melee(e, w); return true; }
   if (e.mag[w] <= 0) { reload(e); return false; }
   e.mag[w]--; e.cd = q.rate; e.kick = 1; e.rev = Math.max(e.rev, 5);
   if (q.proj) { const v = [d[0] * q.speed, d[1] * q.speed + (q.up || 0), d[2] * q.speed]; act(e, 'proj', [w, ...o.map(r2), ...v.map(r2)]); if (e.mag[w] <= 0) reload(e); return true; }
@@ -257,7 +263,7 @@ export function boom(p) {
 }
 export function projTick(dt) {
   for (const p of G.projs) {
-    p.t -= dt; if (p.w !== 7) p.vy -= 9.5 * dt; const sp = Math.hypot(p.vx, p.vy, p.vz), d = [p.vx / sp, p.vy / sp, p.vz / sp], l = sp * dt, h = ray([p.x, p.y, p.z], d, l + .06), v = rayEnts([p.x, p.y, p.z], d, l + .1, p.own);
+    p.t -= dt; if (p.w !== 7) p.vy -= poids() * dt; const sp = Math.hypot(p.vx, p.vy, p.vz), d = [p.vx / sp, p.vy / sp, p.vz / sp], l = sp * dt, h = ray([p.x, p.y, p.z], d, l + .06), v = rayEnts([p.x, p.y, p.z], d, l + .1, p.own);
     if (p.w === 7) { p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; if (h.c || v.e || p.t <= 0) p.dead = 1; }
     else if (p.w === 9 && v.e && !(h.c && h.t < v.t)) { const k = Math.max(0, v.t); p.x += d[0] * k; p.y += d[1] * k; p.z += d[2] * k; p.dead = 1; }
     else if (p.w === 9 && h.c?.glass) { const q = h.c.part; if (isHost() && q?.alive) breakParts([q], p.own, 9, [p.x, p.y, p.z], 6, d); p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; } // elle traverse les vitres
@@ -353,7 +359,7 @@ export function bot(e, dt) {
     const o = eye(e), tp = [v.x, v.y + .4 - (v.anim === 3 ? .12 : 0), v.z], dir = dirTo(o, tp); e.pitch = Math.asin(clamp(dir[1], -1, 1));
     if (b.vis && b.t > D.re && Math.abs(ang(e.yaw, f)) < .25 && e.cd <= 0 && G.phase === 'play') {
       if (q.melee) { if (d < q.range) fire(e, o, dir); } else if (q.proj && d < (e.weap === 9 ? 5 : 3.6)) { e.weap = 2; } else {
-        const er = D.er * (1 + Math.hypot(v.vx, v.vz) * .22 + (v.ground ? 0 : .4)) * (q.auto ? 1.25 : 1) / (1 + b.shots * .1), m = muzzle(e), k = jit(dir, er * 2); if (e.weap === 5) k[1] += d * .012; else if (e.weap === 9) k[1] += (4.75 * d / q.speed - q.up) / q.speed;
+        const er = D.er * (1 + Math.hypot(v.vx, v.vz) * .22 + (v.ground ? 0 : .4)) * (q.auto ? 1.25 : 1) / (1 + b.shots * .1), m = muzzle(e), k = jit(dir, er * 2); if (e.weap === 5) k[1] += d * .012; else if (e.weap === 9) k[1] += (poids() / 2 * d / q.speed - q.up) / q.speed;
         { const h = ray(o, dir, d - .3).c; if (h && !h.glass) { e.cd = .15; return; } }
         if (fire(e, o, k)) { b.shots++; e.cd = Math.max(e.cd, q.auto ? (b.shots % 7 === 0 ? .55 : .1) : q.rate * (1.3 + R() * .9)); if (b.fake && b.shots > 3 + R() * 3) flee(e); }
       }
@@ -362,7 +368,7 @@ export function bot(e, dt) {
   }
   e.armed = false;
   if (b.mode === 'run') { b.t -= dt; e.anim = 0; const d = go(e, b.hx, b.hz, RUN * .95, dt); e.flap = e.stk > .15 && R() < .5; if (d < .6 || b.t <= 0) { b.mode = 'hen'; e.ai.s = 'look'; e.ai.t = .6; halt(e); } return; }
-  if (!G.teams && e.ai.pan <= 0 && e.ai.pd <= 0 && e.ground && e.ai.s !== 'walk' && R() < dt * .14) { const o = alive().filter(v => v !== e); if (o.length <= 3 && o.length) { const v = o[Math.floor(R() * o.length)], g = R() * 6.28; Object.assign(e.ai, { s: 'walk', tx: v.x + Math.sin(g) * 4, tz: v.z + Math.cos(g) * 4, t: 15, sp: WALK }); } }
+  if ((!G.teams || G.W.map.laby) && e.ai.pan <= 0 && e.ai.pd <= 0 && e.ground && e.ai.s !== 'walk' && R() < dt * (G.W.map.laby ? .2 : .14)) { const lb = G.W.map.laby, o = alive().filter(v => v !== e && (!G.teams || v.team !== e.team)); if (lb) o.sort((a, b) => Math.hypot(a.x - e.x, a.z - e.z) - Math.hypot(b.x - e.x, b.z - e.z)); if ((lb || o.length <= 3) && o.length) { const v = o[Math.floor(R() * (lb ? Math.min(2, o.length) : o.length))], g = R() * 6.28; Object.assign(e.ai, { s: 'walk', tx: v.x + Math.sin(g) * 4, tz: v.z + Math.cos(g) * 4, t: 15, sp: WALK }); } }
   if (e.ai.pan <= 0 && e.ai.pd <= 0) {
     if (b.crate && (b.crate.open || (b.ct -= dt) < 0)) { b.crate = null; }
     if (!b.crate && e.ai.t < .05 && R() < .1) { let m = 15; for (const c of G.crates) { const d = Math.hypot(c.x - e.x, c.z - e.z); if (!c.open && d < m) { m = d; b.crate = c; b.ct = 26; b.cp = 0; } } }
@@ -380,7 +386,7 @@ export function endRound(last) {
   G.phase = 'end'; G.left = 12; ev('end', [win ? win.id : -1, al.length > 1 ? 1 : 0]);
 }
 let cornT = 0;
-export function respawn(e, x, z) { Object.assign(e, { dead: false, hp: 100, anim: 0, armed: false, rev: 0, weap: 2, x, z, y: 0, vx: 0, vy: 0, vz: 0, wx: 0, wz: 0, ground: true, st: 1, cd: 0, rel: 0, grain: 12, has: [0, 0, 1, 0, 0, 0, 0, 0, 0, 0], mag: WP.map(w => w?.mag || 0), a: null }); if (e.bot) mkBot(e); e.ai.pan = 0; e.ai.s = 'idle'; e.ai.t = 1; }
+export function respawn(e, x, z) { Object.assign(e, { dead: false, hp: 100, anim: 0, armed: false, rev: 0, weap: 2, x, z, y: 0, vx: 0, vy: 0, vz: 0, wx: 0, wz: 0, ground: true, st: 1, cd: 0, rel: 0, grain: 12, has: [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], mag: WP.map(w => w?.mag || 0), a: null }); if (e.bot) mkBot(e); e.ai.pan = 0; e.ai.s = 'idle'; e.ai.t = 1; }
 export function hostTick(dt) {
   G.panicT = Math.max(0, G.panicT - dt); farm(dt); falling(dt); if (G.W.nav && (G.navT = (G.navT || 0) - dt) <= 0) { G.navT = .8; G.W.nav.fresh(); }
   if (G.teams && G.phase === 'play') for (const e of G.ents) if (e.dead && e.resp > 0 && (e.resp -= dt) <= 0) { let x = 0, z = 0; for (let i = 0; i < 40; i++) { const c = G.clusters[Math.floor(R() * 5)]; x = c[0] + (R() - .5) * 7; z = c[1] + (R() - .5) * 7; if (G.W.free(x, z) && !G.ents.some(v => v.agent && !v.dead && v.team !== e.team && Math.hypot(v.x - x, v.z - z) < 8)) break; } ev('spawn', [e.id, r2(x), r2(z)]); }
