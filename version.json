@@ -1,11 +1,11 @@
 {
- "version": "3.4",
+ "version": "3.5",
  "date": "2026-12-26",
  "notes": [
+  "Quatre cartes de nuit noire : la forêt, le cimetière, le manoir abandonné et la vieille usine.",
+  "Vision nocturne (touche N) sur ces cartes. Attention, tes verres brillent en vert !",
   "« Ma liste » : choisis toi-même la carte de chaque manche avant de lancer la partie.",
-  "Boutique : les articles trop chers pour toi sont grisés.",
-  "Deux cartes où le sol est de la lave : le volcan et la chambre géante. Quand l'alerte sonne, quitte les dalles et les biscuits : ils coulent !",
-  "Pouvoirs de la boutique : ils se cumulent, et un pouvoir qui n'a pas servi pendant la manche est gardé pour la suivante."
+  "Boutique : les articles trop chers pour toi sont grisés."
  ],
  "web": [
   {
@@ -40,8 +40,8 @@
   },
   {
    "nom": "game.js",
-   "sha256": "1985a0564db09798791d9bbba5d937bcd32bbdbbae258b7bb389802fc8728e31",
-   "taille": 113530
+   "sha256": "25b0502a2b7a2218078ddfdceb051ac603082b005250b680236951dc1e4d79b1",
+   "taille": 115371
   },
   {
    "nom": "geo.js",
@@ -55,13 +55,13 @@
   },
   {
    "nom": "hen.js",
-   "sha256": "b77d089edbec2801a2c2d554b988b6d46894fe3ec935a8af85f03422aeaf8078",
-   "taille": 40847
+   "sha256": "6b7731c32ee79e332b6d01397e6cd79c4608cf746fe4176798d55cb9405eff2f",
+   "taille": 42979
   },
   {
    "nom": "index.html",
-   "sha256": "dddff05c765b1d32167911d80b1fc8da8ced9427ed7f8ebaccd1a8a6913ef71a",
-   "taille": 24850
+   "sha256": "3479c6aa691d42589723582019291100c3047f230078986b1be5a07b83706dd6",
+   "taille": 25103
   },
   {
    "nom": "interieurs.js",
@@ -90,8 +90,13 @@
   },
   {
    "nom": "net.js",
-   "sha256": "295bc185fc03c1517e09d083e5e06fd4f35f047259b0d6ff37423950c7ee53e7",
+   "sha256": "95d181943ae9576f0f2553b2fece735f3fbe266087fc0a60bfe7a320daaa31bc",
    "taille": 4449
+  },
+  {
+   "nom": "nuit.js",
+   "sha256": "d52b043637304c79a743d88adbe822ff11f71200c5b98165e4c7db2a4ff6eee8",
+   "taille": 65168
   },
   {
    "nom": "nunito.woff2",
@@ -110,8 +115,8 @@
   },
   {
    "nom": "post.js",
-   "sha256": "4e9718332fa41bfe3e9b741dedfcf567f27f69db8c6092b87953b473d9902dca",
-   "taille": 9507
+   "sha256": "b4891b8e5a95e56c24496ba1993245b56eb7147fde6763406b02a484fa61ee35",
+   "taille": 10024
   },
   {
    "nom": "rapier.js",
@@ -125,8 +130,8 @@
   },
   {
    "nom": "rooms.js",
-   "sha256": "a2a8712985bfeaf5e3a345c442634e1f52a8ff363fb76c44c5e65ac2896bcd0e",
-   "taille": 35544
+   "sha256": "f79b1404d8eb73e7d5b440bb6748a41b37c9c28be1495dcc502ee41bcb08a78c",
+   "taille": 35561
   },
   {
    "nom": "shop.js",
@@ -135,13 +140,13 @@
   },
   {
    "nom": "sim.js",
-   "sha256": "ea22945445ee4b0bc2d150f1e88561800e5abadcf59b1a6bdfe32368aac02b83",
-   "taille": 48848
+   "sha256": "7eccc2fe49b34cf30577012ed8adc226169228a7b43d6024cf962984adcedf64",
+   "taille": 49258
   },
   {
    "nom": "snd.js",
-   "sha256": "39767957ccde6ae034b2eb92983959ee0468ed9c3c1a6b5652def4f6848f7482",
-   "taille": 13271
+   "sha256": "3991d68fc34d4dff355ba8d7924c1f57787b1ce3d176e219e750b61cd692fc7c",
+   "taille": 13351
   },
   {
    "nom": "snd/abird.ogg",
@@ -589,6 +594,16 @@
    "taille": 365092
   },
   {
+   "nom": "snd/mus19a.ogg",
+   "sha256": "6066c5e4ba20709f5a83a2c83b644720cf06cb73faddb0903f4609e7b2078b34",
+   "taille": 574084
+  },
+  {
+   "nom": "snd/mus19t.ogg",
+   "sha256": "45342905d4847364381126ac28a9c910c839be43d1a609bdaae2fa683347fa09",
+   "taille": 423704
+  },
+  {
    "nom": "snd/mus1a.ogg",
    "sha256": "5909e14fb7a301edfb70240bc131e443a9a556e0da202fdae9cd738f3f5b6c0c",
    "taille": 669995
@@ -597,6 +612,36 @@
    "nom": "snd/mus1t.ogg",
    "sha256": "da95e469a52d3238d8f5152292d49e3fbac6312b19b27b2d36ac68b85ebde329",
    "taille": 442490
+  },
+  {
+   "nom": "snd/mus20a.ogg",
+   "sha256": "4022c64a93a026a6e809a286b53718761eb0420ea3ef7f21c903fdb95ac17204",
+   "taille": 738840
+  },
+  {
+   "nom": "snd/mus20t.ogg",
+   "sha256": "1c44487a7204a42df244ce835a50cd85853ffaa3146d1f0e0773676a5fcb8f77",
+   "taille": 470591
+  },
+  {
+   "nom": "snd/mus21a.ogg",
+   "sha256": "3ef97fd36d0ed9aad2945f3490502dcd337916201791d46a22bd432787f27a4a",
+   "taille": 415357
+  },
+  {
+   "nom": "snd/mus21t.ogg",
+   "sha256": "12c769fa94068e3e2451fbd29b38e7d331485cf4e0213fb16ab48f40eecdd625",
+   "taille": 273837
+  },
+  {
+   "nom": "snd/mus22a.ogg",
+   "sha256": "07bdc9eb307485e7b4734bd6274cbb7aff44aae7f6b27c12b12808ea864c6218",
+   "taille": 477309
+  },
+  {
+   "nom": "snd/mus22t.ogg",
+   "sha256": "252cadc16b343e02b731eeb17082827b7f5ec726e8020e6ad41127e47c413ff2",
+   "taille": 376632
   },
   {
    "nom": "snd/mus2a.ogg",
@@ -940,8 +985,8 @@
   },
   {
    "nom": "world.js",
-   "sha256": "d54da966bd2e752caa946caabeb59fdeb3a5a090207aaf5d6238d4c1e6fd15ce",
-   "taille": 129359
+   "sha256": "fc3b2865a3112d33952119d6e372a953f1039e105fdb4678762d8e6de20cd41a",
+   "taille": 129524
   }
  ]
 }
