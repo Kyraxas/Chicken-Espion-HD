@@ -1,11 +1,11 @@
 {
- "version": "3.1",
+ "version": "3.2",
  "date": "2026-12-26",
  "notes": [
+  "Pouvoirs de la boutique : ils se cumulent, et un pouvoir qui n'a pas servi pendant la manche est gardé pour la suivante.",
   "Silencieux en boutique, pour trois manches : tes tirs s'entendent à peine et ne font plus fuir les poules.",
   "Deux cartes de glace où tout glisse : la banquise, sous une aurore boréale, et le palais de glace. La neige et les tapis te redonnent de l'adhérence.",
-  "La mare gelée de la ferme sous la neige glisse aussi.",
-  "Trois avions en plein ciel et une base lunaire, les autres cartes toutes neuves."
+  "La mare gelée de la ferme sous la neige glisse aussi."
  ],
  "web": [
   {
@@ -40,8 +40,8 @@
   },
   {
    "nom": "game.js",
-   "sha256": "54f84824e91caa8d251b938863236a5aaaa45108d0c0d84821f848a65bf26125",
-   "taille": 106025
+   "sha256": "f1d0eceb8a2f8fac14834d815b1f31ba55e2e0afebf296a8475a216a2bbc7f88",
+   "taille": 110128
   },
   {
    "nom": "geo.js",
@@ -74,9 +74,14 @@
    "taille": 6051
   },
   {
+   "nom": "lave.js",
+   "sha256": "a89020e0e023f5439e37562eab8ffaf721207865d400143cab5cd376e85eaa75",
+   "taille": 25
+  },
+  {
    "nom": "light.js",
-   "sha256": "abe7f2c202f46a020160c9f14fa89762d471cde0556b5450ab5131b7219a8b0e",
-   "taille": 9825
+   "sha256": "aa157e94fc9e1842f0aba508190a07b5c14d1f3642d170b814a6751fbea1bdf9",
+   "taille": 9873
   },
   {
    "nom": "lilita.woff2",
@@ -85,7 +90,7 @@
   },
   {
    "nom": "net.js",
-   "sha256": "0c955c6678ee091e5c472fcd435dfc89b3df124366f86d9966230790cba89d42",
+   "sha256": "59a0bb2e106f3c0fd2e525f16cd80c0d82c2e4e20fe9f5d2f4dd1f1866d13cbb",
    "taille": 4449
   },
   {
@@ -130,13 +135,13 @@
   },
   {
    "nom": "sim.js",
-   "sha256": "20d26e8b9de604345f36ceeccdfae0b05233f5bd3e17dae2284a86a80719398e",
-   "taille": 47435
+   "sha256": "ea22945445ee4b0bc2d150f1e88561800e5abadcf59b1a6bdfe32368aac02b83",
+   "taille": 48848
   },
   {
    "nom": "snd.js",
-   "sha256": "7c76bf7b79261a55dec23a8e53d0f03b690707e4b8b747345794b785c5785cf6",
-   "taille": 13088
+   "sha256": "239c9219fa96ccf9408be9f6a725cac323b9c0996dc22ac1721fbf8974a6b488",
+   "taille": 13249
   },
   {
    "nom": "snd/abird.ogg",
@@ -564,6 +569,26 @@
    "taille": 275601
   },
   {
+   "nom": "snd/mus17a.ogg",
+   "sha256": "cd645d6cff6c450f8834fbd079fee3fa9b0d24bc099e9b58c5a511eeaae067c9",
+   "taille": 534236
+  },
+  {
+   "nom": "snd/mus17t.ogg",
+   "sha256": "06879736751003388bc95ae9e2768ddd571bad32bc446e18f02a78fe34ebefd3",
+   "taille": 371962
+  },
+  {
+   "nom": "snd/mus18a.ogg",
+   "sha256": "c2140084f66ec8c1891e2d7eba950bd6fe0d0a397ff8cd63847c98393ab13118",
+   "taille": 583593
+  },
+  {
+   "nom": "snd/mus18t.ogg",
+   "sha256": "93e73b1d201f2801e19541d67ca4f5d136abfd4c1984c9e49e170a5cafed1080",
+   "taille": 365092
+  },
+  {
    "nom": "snd/mus1a.ogg",
    "sha256": "5909e14fb7a301edfb70240bc131e443a9a556e0da202fdae9cd738f3f5b6c0c",
    "taille": 669995
@@ -915,8 +940,8 @@
   },
   {
    "nom": "world.js",
-   "sha256": "0daebb6e446a0db142f3fbdb8faddebf0fbedb79e67122e51867bfbdbc6c8fb1",
-   "taille": 127352
+   "sha256": "68adcdfda321047f7966fad0a2760662296f5c7e3823a3d01be2392be9f925e3",
+   "taille": 129218
   }
  ]
 }
