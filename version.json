@@ -1,11 +1,11 @@
 {
- "version": "3.5",
+ "version": "3.6",
  "date": "2026-12-26",
  "notes": [
+  "Cinq parcours fous : les bonbons, les dalles arc-en-ciel, la foire aux pièges, les îles volantes et l'horloge du magicien.",
+  "Barres tournantes, marteaux, gants de boxe, trampolines, et des dalles qui tombent : écoute la couleur annoncée !",
   "Quatre cartes de nuit noire : la forêt, le cimetière, le manoir abandonné et la vieille usine.",
-  "Vision nocturne (touche N) sur ces cartes. Attention, tes verres brillent en vert !",
-  "« Ma liste » : choisis toi-même la carte de chaque manche avant de lancer la partie.",
-  "Boutique : les articles trop chers pour toi sont grisés."
+  "Vision nocturne (touche N) sur ces cartes. Attention, tes verres brillent en vert !"
  ],
  "web": [
   {
@@ -15,8 +15,8 @@
   },
   {
    "nom": "aviation.js",
-   "sha256": "0e384edc7a727be79dd1fac8cc6878b456488750f7e25fcc32115aa31949f416",
-   "taille": 24797
+   "sha256": "d74d83afae9a8e7770ce91ac8f5c06a74e090606f6195f7af468a3047d59f03a",
+   "taille": 24825
   },
   {
    "nom": "couverture.jpg",
@@ -34,14 +34,19 @@
    "taille": 29886
   },
   {
+   "nom": "folie.js",
+   "sha256": "e8d78d22a4238ee06049a9667f8e5503d439ac1bd22353229965970d35e7c7d8",
+   "taille": 84226
+  },
+  {
    "nom": "fx.js",
    "sha256": "c2534c5d1e65dfada3925f6bf31fe00f63c40d26cd0a36698b032d79757cc64c",
    "taille": 21386
   },
   {
    "nom": "game.js",
-   "sha256": "25b0502a2b7a2218078ddfdceb051ac603082b005250b680236951dc1e4d79b1",
-   "taille": 115371
+   "sha256": "e6d0dcac9f251b70c638de3c24daeea799fba2c17cacbb6cde10482434d56d7e",
+   "taille": 117708
   },
   {
    "nom": "geo.js",
@@ -60,8 +65,8 @@
   },
   {
    "nom": "index.html",
-   "sha256": "3479c6aa691d42589723582019291100c3047f230078986b1be5a07b83706dd6",
-   "taille": 25103
+   "sha256": "44d0f5e3457932fc1983a39bd2b3aa55816ee22a3203deacff649a124a608ecf",
+   "taille": 25102
   },
   {
    "nom": "interieurs.js",
@@ -80,8 +85,8 @@
   },
   {
    "nom": "light.js",
-   "sha256": "aa157e94fc9e1842f0aba508190a07b5c14d1f3642d170b814a6751fbea1bdf9",
-   "taille": 9873
+   "sha256": "e31253e6cff83971682efa6b2f2f61d53856a25db43985f8dffc6f373697f38d",
+   "taille": 9885
   },
   {
    "nom": "lilita.woff2",
@@ -90,7 +95,7 @@
   },
   {
    "nom": "net.js",
-   "sha256": "95d181943ae9576f0f2553b2fece735f3fbe266087fc0a60bfe7a320daaa31bc",
+   "sha256": "3b0286390c36350cf37c17cd8e8f0bd4b1f6406c18b35285a608a958b00f9ca5",
    "taille": 4449
   },
   {
@@ -140,8 +145,8 @@
   },
   {
    "nom": "sim.js",
-   "sha256": "7eccc2fe49b34cf30577012ed8adc226169228a7b43d6024cf962984adcedf64",
-   "taille": 49258
+   "sha256": "a3a68ca243604c0a982e3c57a4142416cb07a69ddafb4159acad0e88cbf6b9d7",
+   "taille": 53372
   },
   {
    "nom": "snd.js",
@@ -644,6 +649,56 @@
    "taille": 376632
   },
   {
+   "nom": "snd/mus23a.ogg",
+   "sha256": "8a98caa1ead9d1e93f3b966e8e7aad32c9312a2acbeb7ebe5f03ca8090e18793",
+   "taille": 495883
+  },
+  {
+   "nom": "snd/mus23t.ogg",
+   "sha256": "68f019caee952d76f94f26257eb8a72bb541be21350e0e804310af47aea75f37",
+   "taille": 316964
+  },
+  {
+   "nom": "snd/mus24a.ogg",
+   "sha256": "54c2789ac7c7ebcdbfd00f74a2055255b35631f5db8f3b47aee33045145ccfd7",
+   "taille": 532292
+  },
+  {
+   "nom": "snd/mus24t.ogg",
+   "sha256": "2329d5979f8bb2f3936911fe109e4fdde5fad7ec751957d189210dafbe4d0c01",
+   "taille": 317827
+  },
+  {
+   "nom": "snd/mus25a.ogg",
+   "sha256": "7b59339103c1f791835765d1a6a6d9627c38f1c82174f81b8e92f65d547d920c",
+   "taille": 213574
+  },
+  {
+   "nom": "snd/mus25t.ogg",
+   "sha256": "038f3af7c5c4a75c3f04608972004db56dcdf0f517478d90a5e293a829fccb92",
+   "taille": 144021
+  },
+  {
+   "nom": "snd/mus26a.ogg",
+   "sha256": "f25207d3605fc5d4d982d96cfc30cc86d102334b09d86feb6faf0c60d45f3618",
+   "taille": 576340
+  },
+  {
+   "nom": "snd/mus26t.ogg",
+   "sha256": "0aefcbf915063da1458b9fbdc49a98ee7739cc919201d27c017cb25257482c5b",
+   "taille": 412616
+  },
+  {
+   "nom": "snd/mus27a.ogg",
+   "sha256": "25ffa12c29c5699be72b127b66e1dba9efe3890f4e770eb51f21a9f9d8329c54",
+   "taille": 571408
+  },
+  {
+   "nom": "snd/mus27t.ogg",
+   "sha256": "37f88281e4a947dfa6b77b3a0d60da6823f2427d29858ffd957f72ff25e98ec0",
+   "taille": 314684
+  },
+  {
    "nom": "snd/mus2a.ogg",
    "sha256": "bb017728507c208a0be5e559e18d7852496318e2a6ec3bff77ad58968cfee451",
    "taille": 704731
@@ -985,8 +1040,8 @@
   },
   {
    "nom": "world.js",
-   "sha256": "fc3b2865a3112d33952119d6e372a953f1039e105fdb4678762d8e6de20cd41a",
-   "taille": 129524
+   "sha256": "5db84aee0b2da622d117a0aa99a3083682783ee940b0ccda6bd070a0ed1afb6b",
+   "taille": 130050
   }
  ]
 }
