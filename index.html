@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chicken Espion HD</title>
+<meta name="description" content="Un jeu gratuit pour Windows : fonds-toi dans un troupeau de poules et démasque les autres agents, seul ou jusqu'à 8 entre amis.">
+<meta property="og:title" content="Chicken Espion HD">
+<meta property="og:description" content="Ton ami t'attend dans le poulailler. Clique pour le rejoindre.">
+<meta property="og:image" content="https://kyraxas.github.io/Chicken-Espion-HD/couverture.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Lilita;src:url(lilita.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Nunito;src:url(nunito.woff2) format('woff2');font-weight:200 1000;font-display:swap}
+:root{--paille:#f5c451;--creme:#fff6e2;--bois:#3a2215;--rouge:#c8392b;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{min-height:100vh;background:#2a170d url(couverture.jpg) 100% 50%/cover fixed;color:var(--creme);font:600 17px/1.5 Nunito,'Segoe UI',sans-serif}
+main{min-height:100vh;width:min(520px,100%);padding:36px;background:repeating-linear-gradient(90deg,#4a2c1a 0 94px,#432716 94px 96px);box-shadow:8px 0 40px #0007;display:flex;flex-direction:column;gap:22px;justify-content:center}
+h1{margin:0;font:400 clamp(52px,14vw,72px)/1 Lilita,Impact,sans-serif;color:var(--paille);text-shadow:0 5px 0 #24130a}h1 span{display:block;color:var(--creme)}h1 em{font:400 .46em/1 Lilita;display:inline-block;vertical-align:.32em;margin-left:.1em;padding:.18em .36em .14em;border-radius:9px;background:var(--rouge);color:#fff;text-shadow:none}
+h2{margin:0 0 6px;font:400 30px/1.15 Lilita;color:var(--creme);text-wrap:balance}h3{margin:0 0 8px;font:400 21px/1.2 Lilita;color:var(--paille)}p{margin:0}ol{margin:0;padding-left:22px;display:grid;gap:6px}li::marker{color:var(--paille)}
+#code{font:400 58px/1 Lilita;letter-spacing:6px;color:var(--paille);user-select:all}
+a.bt{display:block;text-decoration:none;border-radius:12px;background:var(--creme);color:var(--bois);font:400 21px/1.15 Lilita;padding:15px 20px;box-shadow:0 5px 0 #b99b6a}a.bt:hover{background:#fff}a.bt:active{transform:translateY(3px);box-shadow:0 2px 0 #b99b6a}a.go{background:var(--rouge);color:#fff;box-shadow:0 5px 0 #7d2017;font-size:30px;padding:20px}a.go:hover{background:#d9483a}
+:focus-visible{outline:3px solid var(--paille);outline-offset:3px}small{font-size:14px;color:#e6cfae}[hidden]{display:none!important}section{display:grid;gap:14px}
+@media(max-width:560px){main{padding:26px 22px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Chicken <span>Espion <em>HD</em></span></h1>
+  <section id="invite" hidden>
+    <div><h2>Ton ami t'attend dans le poulailler</h2><div id="code"></div></div>
+    <a class="bt go" id="va">Rejoindre la partie</a>
+    <p>Si ton navigateur demande la permission d'ouvrir Chicken Espion HD, accepte.</p>
+  </section>
+  <section>
+    <p id="pitch">Tu es une agente secrète déguisée en poule, au milieu d'un vrai troupeau. Démasque les autres agents et sois la dernière debout, seul contre l'IA ou jusqu'à 8 entre amis.</p>
+    <div><h3 id="titre">Installer le jeu</h3>
+    <ol>
+      <li>Télécharge le zip, fais un clic droit dessus, puis «&nbsp;Extraire tout&nbsp;».</li>
+      <li>Lance «&nbsp;Chicken Espion HD.exe&nbsp;». Il n'est pas signé : si Windows t'arrête, clique «&nbsp;Informations complémentaires&nbsp;», puis «&nbsp;Exécuter quand même&nbsp;».</li>
+      <li id="reviens" hidden>Reviens ici et clique «&nbsp;Rejoindre la partie&nbsp;».</li>
+    </ol></div>
+    <a class="bt" id="zip" href="https://github.com/Kyraxas/Chicken-Espion-HD/raw/jeu/Chicken-Espion-HD-Windows.zip">Télécharger pour Windows</a>
+    <small>Gratuit, pour Windows 10 ou 11. <a href="https://github.com/Kyraxas/Chicken-Espion-HD" style="color:inherit">Tout sur le jeu</a></small>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id), m = /^\?([A-Za-z0-9]{5})(?:&|$)/.exec(location.search);
+if (m) { const c = m[1].toUpperCase(); $('code').textContent = c; $('va').href = 'chicken-espion://rejoindre/' + c; $('invite').hidden = false; $('pitch').hidden = true; $('reviens').hidden = false; $('titre').textContent = 'Tu n\'as pas encore le jeu ?'; document.title = 'Rejoins le salon ' + c + ' - Chicken Espion HD'; }
+</script>
+</body>
+</html>
