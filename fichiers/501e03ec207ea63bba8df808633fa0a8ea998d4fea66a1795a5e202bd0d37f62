@@ -34,7 +34,7 @@ kbd{display:inline-block;min-width:26px;padding:1px 7px 2px;border-radius:6px;ba
 #bar{bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:18px;align-items:flex-end}
 #life,#ammo{background:#2a170db8;border-radius:12px;padding:7px 12px 9px;text-shadow:none}#life{width:200px}#life .n{display:flex;justify-content:space-between;font-size:14px;margin-bottom:3px}
 .jau{height:12px;border-radius:7px;background:#0007;overflow:hidden}.jau i{display:block;height:100%;width:100%;background:var(--vert);border-radius:7px}
-.jau.s{height:6px;margin-top:4px}.jau.s i{background:var(--paille)}
+.jau.k{height:7px;margin-bottom:4px}.jau.k i{background:#6fb4e8}.jau.s{height:6px;margin-top:4px}.jau.s i{background:var(--paille)}
 #slots{display:flex;gap:5px}#slots div{position:relative;width:56px;height:52px;border-radius:9px;background:#2a170db0;border:2px solid #0000;display:grid;place-items:center;text-shadow:none}
 #slots div.on{border-color:var(--paille);background:#5a3820e6}#slots div.no svg{opacity:.16}#slots svg{width:42px;height:26px}
 #slots small{position:absolute;left:5px;top:1px;font-size:12px;opacity:.9;max-width:46px;overflow:hidden;white-space:nowrap}#slots u{position:absolute;right:5px;bottom:0;font-size:13px;text-decoration:none;color:var(--paille)}
@@ -110,7 +110,7 @@ label{display:grid;gap:5px;font-size:15px}input[type=text]{min-height:46px;borde
   <div class="hud" id="tip" hidden></div>
   <div class="hud" id="chat"><div id="cl"></div><input id="ci" maxlength="120" placeholder="Message, puis Entrée" hidden></div>
   <div class="hud" id="bar">
-    <div id="life"><div class="n"><span id="st"></span><span id="hp">100</span></div><div class="jau"><i id="hb"></i></div><div class="jau s"><i id="sbn"></i></div></div>
+    <div id="life"><div class="n"><span id="st"></span><span id="hp">100</span></div><div class="jau k" id="kv" hidden><i id="kvb"></i></div><div class="jau"><i id="hb"></i></div><div class="jau s"><i id="sbn"></i></div></div>
     <div id="slots"></div>
     <div id="ammo"><div id="wn"></div><div id="am"></div><div id="gr"></div></div>
   </div>

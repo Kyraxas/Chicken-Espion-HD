@@ -1,7 +1,8 @@
 {
- "version": "2.5",
+ "version": "2.5.1",
  "date": "2026-12-26",
  "notes": [
+  "Correction : la page pour modifier les touches s'affiche de nouveau.",
   "Kevlar en boutique : il encaisse 50 points de dégâts à ta place, pour une seule manche.",
   "22 nouveaux cosmétiques : chapeaux de pirate, de sorcière ou de viking, auréole, oreilles de lapin, visière cyber, armes camouflage ou arc-en-ciel, et un nouveau rayon « Cou et dos » avec cape, écharpe et médaille.",
   "Les lunettes d'espion, touche 9, montrent tous les agents cachés à travers les murs."
@@ -29,8 +30,8 @@
   },
   {
    "nom": "game.js",
-   "sha256": "e2741aa2e950cb45b68c54fcca8808a0d887cd787207a943bddee2889875c2bc",
-   "taille": 100680
+   "sha256": "5d29f675d106c4c7ff879eb25cea0fb5afb4a564eafdffd981e4a6d16c853f04",
+   "taille": 100681
   },
   {
    "nom": "geo.js",
@@ -44,8 +45,8 @@
   },
   {
    "nom": "index.html",
-   "sha256": "b39dafa98761a13eb6dfb685dc288c94a17ea37cb6ac5bdd63636f45cd48cc9a",
-   "taille": 22019
+   "sha256": "501e03ec207ea63bba8df808633fa0a8ea998d4fea66a1795a5e202bd0d37f62",
+   "taille": 22020
   },
   {
    "nom": "interieurs.js",
@@ -69,8 +70,8 @@
   },
   {
    "nom": "net.js",
-   "sha256": "1ebefa2f1cfe8a51072fa454691308c7f67c5315b355c6bf413fea29192ccb71",
-   "taille": 4449
+   "sha256": "a078d750866c4b8c3beebd03c07df8ec989b71715692fc040715b673a657599b",
+   "taille": 4451
   },
   {
    "nom": "nunito.woff2",
