@@ -1,11 +1,11 @@
 {
- "version": "2.9",
+ "version": "3.0",
  "date": "2026-12-26",
  "notes": [
-  "Nouvelle carte : trois avions en plein ciel, reliés par des passerelles, avec la campagne qui défile dessous. Si tu tombes, un parachute te ramène contre 50 points de vie.",
-  "Nouvelle carte : la base lunaire. Peu de gravité et grands bonds.",
-  "Le casque reste sur la tête quand un agent est découvert, sur la Lune comme dans l'océan.",
-  "Rayon « Spéciaux » en boutique : douze pouvoirs pour une manche, qui s'activent tout seuls."
+  "Deux cartes de glace où tout glisse : la banquise, sous une aurore boréale, et le palais de glace. La neige et les tapis te redonnent de l'adhérence.",
+  "Correction : les grains que lance le fermier se picorent tout de suite.",
+  "La mare gelée de la ferme sous la neige glisse aussi.",
+  "Trois avions en plein ciel et une base lunaire, les autres cartes toutes neuves."
  ],
  "web": [
   {
@@ -15,8 +15,8 @@
   },
   {
    "nom": "aviation.js",
-   "sha256": "29118bfbf49648c1ce577f82c78f5e1a7e324c3fe07ff3015efe347b94f48cc2",
-   "taille": 24725
+   "sha256": "0e384edc7a727be79dd1fac8cc6878b456488750f7e25fcc32115aa31949f416",
+   "taille": 24797
   },
   {
    "nom": "couverture.jpg",
@@ -30,8 +30,8 @@
   },
   {
    "nom": "espace.js",
-   "sha256": "b48cf5410386228c8a4336fde273fa163dc35b3bbc1a876629fff791ff6d9184",
-   "taille": 29863
+   "sha256": "94e15acabfb75da3f28af4f25b9c4edf9e15f9e4a5a221b854ca56c16df3d757",
+   "taille": 29886
   },
   {
    "nom": "fx.js",
@@ -40,23 +40,28 @@
   },
   {
    "nom": "game.js",
-   "sha256": "12975952bb42b8b8e7561a77b1a6a8d269015e48991e3e047d78fd7cf38bc7b9",
-   "taille": 104867
+   "sha256": "ca5ea5d39a831b66304d98451d37ed81420b17a2ad9e74370f5a78ef638c2c60",
+   "taille": 105685
   },
   {
    "nom": "geo.js",
-   "sha256": "560b8005b3983198fc5eaf297d0ec2b8af7ed1556822f3f6068380d6a26c0c6c",
-   "taille": 18798
+   "sha256": "e71716585c67ceeff3911a3218b84957650e92ab929898b4e5e174cd760ad412",
+   "taille": 19230
+  },
+  {
+   "nom": "glace.js",
+   "sha256": "1043fb488028821ac9c2259e0ba83d445f822f2d578333107555d8eb3f622be9",
+   "taille": 37735
   },
   {
    "nom": "hen.js",
-   "sha256": "e7fb91127d9b885faae75677777f66815ce27514a40d8bbd433d088114063c4a",
-   "taille": 39990
+   "sha256": "27067d129555b7f1780ac388e4e58c8a75f6c3b690186eeb33dc9bc2a69cf79b",
+   "taille": 40021
   },
   {
    "nom": "index.html",
-   "sha256": "a47bcb12679fb6e5f70d0197e2a46484399988daba036634a8fbb832c442d8e0",
-   "taille": 23569
+   "sha256": "7c8e8ac4e810d6f03ec67b0c245bcff7ff6b88b59cf89a33c7a5fd43e306ef28",
+   "taille": 23625
   },
   {
    "nom": "interieurs.js",
@@ -80,7 +85,7 @@
   },
   {
    "nom": "net.js",
-   "sha256": "5e11092b8b27baac4d99df8eed13d129f31df5730431300674b2f7c661ce0005",
+   "sha256": "ec13758cbe77de6531574847af7b09d367f2dffb3e1f83972b3daf92fd5122cd",
    "taille": 4449
   },
   {
@@ -125,13 +130,13 @@
   },
   {
    "nom": "sim.js",
-   "sha256": "e02334bf92b978e8e3a2d82e96c50d06df5f35a38c6546c6d9fcfb66edf757d7",
-   "taille": 46540
+   "sha256": "d4b63447a362bf4910833a590bc93ab8b37871ab2f822eee72d5c7e52813956d",
+   "taille": 47399
   },
   {
    "nom": "snd.js",
-   "sha256": "f5aadefb1e863b12fb71443bfb56e8deeeb35fd5c486f646dcaf5635101ee94d",
-   "taille": 12277
+   "sha256": "25d0e1da955a9bb67a263b2128d5085b0646712f9463a952ffc7f728c22cb8a8",
+   "taille": 12299
   },
   {
    "nom": "snd/abird.ogg",
@@ -539,6 +544,26 @@
    "taille": 456073
   },
   {
+   "nom": "snd/mus15a.ogg",
+   "sha256": "73818d66a40eceb345aa34a1c9a31b89e89cd16f412ec8d7351ed1b5ad3dc268",
+   "taille": 681911
+  },
+  {
+   "nom": "snd/mus15t.ogg",
+   "sha256": "5a72b465466735aaefefc833c6c01044f87a4bc881107448f1e576b1cec1cc10",
+   "taille": 429017
+  },
+  {
+   "nom": "snd/mus16a.ogg",
+   "sha256": "179a68e0856078786451593eb17f5adf5e7770d46dcd4faae7ff07d69e771de4",
+   "taille": 496048
+  },
+  {
+   "nom": "snd/mus16t.ogg",
+   "sha256": "5e85e5cf169d36bc295246a649c62a4e2c6a2655547f734666a0642ba1e1b7ca",
+   "taille": 275601
+  },
+  {
    "nom": "snd/mus1a.ogg",
    "sha256": "5909e14fb7a301edfb70240bc131e443a9a556e0da202fdae9cd738f3f5b6c0c",
    "taille": 669995
@@ -890,8 +915,8 @@
   },
   {
    "nom": "world.js",
-   "sha256": "569db74be17e84d39a8ba4fa94192f56fe7571b83abfc5fa39ae584066d7807d",
-   "taille": 126777
+   "sha256": "0daebb6e446a0db142f3fbdb8faddebf0fbedb79e67122e51867bfbdbc6c8fb1",
+   "taille": 127352
   }
  ]
 }
