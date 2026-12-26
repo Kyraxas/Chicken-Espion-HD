@@ -1,10 +1,10 @@
 {
- "version": "2.6",
+ "version": "2.6.1",
  "date": "2026-12-26",
  "notes": [
   "Nouveau rayon « Spéciaux » en boutique, chacun pour une manche : kevlar, plus de vie, super vitesse, plus de stamina, régénération, vampire, recharge éclair, grain de poivre, air innocent, sixième sens, œuf piégé et deuxième vie.",
   "22 nouveaux cosmétiques, dont un rayon « Cou et dos » avec cape, écharpe et médaille.",
-  "Correction : la page pour modifier les touches s'affiche de nouveau."
+  "Correction : la page pour modifier les touches et le réglage de la souris marchent de nouveau."
  ],
  "web": [
   {
@@ -29,7 +29,7 @@
   },
   {
    "nom": "game.js",
-   "sha256": "a0ffb464974588e52b673b8617514828c519857e69c98c3567f3d3f61e08b6e6",
+   "sha256": "5f2eadfaeddc0d9baba1eb65a670b73d2bd2b95f5d22e64646f34e33251b27fb",
    "taille": 103648
   },
   {
@@ -44,7 +44,7 @@
   },
   {
    "nom": "index.html",
-   "sha256": "c8ceefeb8b861fbc6473bbe1b597f29fb0d9e9daeed1f405a2fee7f50448c7d4",
+   "sha256": "83e3b8f88cbc05250011a471a2e7e15171bf7621dfb00a9a03af768e97b63340",
    "taille": 23162
   },
   {
@@ -69,8 +69,8 @@
   },
   {
    "nom": "net.js",
-   "sha256": "c3349ec6f0113b54078f3ed3090de8bfa4a2e913c41de489ef09b328e2ff8e5a",
-   "taille": 4449
+   "sha256": "3de9e2ebeca9c3f0aacb7520cc0f9840e88b75628ffb33d128934112206aa536",
+   "taille": 4451
   },
   {
    "nom": "nunito.woff2",
