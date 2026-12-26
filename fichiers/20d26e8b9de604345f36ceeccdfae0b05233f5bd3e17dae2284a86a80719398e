@@ -41,7 +41,7 @@ export function setup(r, W) {
   const ws = [3, 3, 4, 4, 5, 5, 6, 6, 7, 8, 9, 9, 10, 10]; for (let i = ws.length - 1; i > 0; i--) { const j = Math.floor(rr() * (i + 1));[ws[i], ws[j]] = [ws[j], ws[i]]; }
   G.crates = ws.map(w => { let p; for (let k = 0; k < 30; k++) { p = free(0, 0, Math.min(W.bx, W.bz) * 1.15); if (G.crates0?.every(q => Math.hypot(q[0] - p[0], q[1] - p[1]) > 5.5) ?? true) break; } (G.crates0 = G.crates0 || []).push(p); const c = { x: p[0], z: p[1], w, open: false, ry: Math.floor(rr() * 4) * 1.5708 + .2, pr: 0 }; c.col = { x0: c.x - .19, x1: c.x + .19, y0: 0, y1: .37, z0: c.z - .19, z1: c.z + .19 }; W.cols.push(c.col); return c; });
   G.crates0 = null;
-  const f = free(0, 0, 9); G.farmer = { x: f[0], z: f[1], yaw: 0, s: 0, t: 6 + rr() * 8, tx: f[0], tz: f[1], col: { x0: 0, x1: 0, y0: 0, y1: 1.85, z0: 0, z1: 0, farmer: 1 } }; W.cols.push(G.farmer.col); farmCol(); G.fall = []; G.extra = []; group(W);
+  const f = free(0, 0, 9); G.farmer = { x: f[0], z: f[1], yaw: 0, s: 0, t: 6 + rr() * 8, tx: f[0], tz: f[1], col: { x0: 0, x1: 0, y0: 0, y1: 1.85, z0: 0, z1: 0, farmer: 1 } }; W.cols.push(G.farmer.col); farmCol(); G.fall = []; G.extra = []; G.seme = {}; group(W);
 }
 /* On range les murs par bâtiment : un rayon qui rate la grange n'essaie pas ses 200 planches. */
 function group(W) { const m = new Map(); W.one = []; for (const c of W.cols) { const p = c.prop; if (p && p.cols.length > 12) { let g = m.get(p); if (!g) m.set(p, g = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9, z0: 1e9, z1: -1e9, l: [] }); for (const a of ['x', 'y', 'z']) { g[a + 0] = Math.min(g[a + 0], c[a + 0]); g[a + 1] = Math.max(g[a + 1], c[a + 1]); } g.l.push(c); } else W.one.push(c); } W.gr = [...m.values()]; }
@@ -68,7 +68,8 @@ export const poids = () => phy().gr, vieMax = e => e.pow?.vie ? 150 : 100;
 export function doper(e, p) { e.pow = p; if (p.kev) e.arm = 50; if (p.vie) e.hp = Math.min(150, e.hp + 50); }
 export function step(e, dt) {
   const P = phy(), vol = G.W.map.vol;
-  const sp = Math.hypot(e.wx, e.wz), k = 1 - Math.exp(-(e.ground ? 13 : 4.5) * dt);
+  const ice = e.glis = !!(e.ground && e.y < .12 && G.W.glisse && G.W.glisse(e.x, e.z)); // sur la glace, on part doucement et on ne s'arrête pas net
+  const sp = Math.hypot(e.wx, e.wz), k = 1 - Math.exp(-(ice ? 1.9 : e.ground ? 13 : 4.5) * dt);
   e.vx += (e.wx - e.vx) * k; e.vz += (e.wz - e.vz) * k;
   if (e.flap && e.st > 0) { e.vy += (P.fl - e.vy) * Math.min(1, dt * 7); e.st = Math.max(0, e.st - dt / (P.st * (e.pow?.sou ? 2.5 : 1))); e.ground = false; }
   else { e.flap = false; e.vy = Math.max(e.para ? -1.5 : P.ch, e.vy - P.g * dt); if (e.para && e.ground) e.para = false; if (P.bond && e.ground && sp > 2.5 && !e.armed && e.anim !== 5) { e.vy = P.bond; e.ground = false; } if (e.ground && sp < 2) e.st = Math.min(1, e.st + dt * (e.pow?.sou ? .64 : .32)); }
@@ -182,15 +183,21 @@ const predict = (e, t, a) => t === 'shot' ? ['shot', [e.id, a[0], a[1]], 1] : t 
 export const ev = (t, a) => hooks.onEv(t, a, 0);
 export function hostAct(e, t, a) {
   if (!e || e.dead) return;
-  if (t === 'shot') { const [w, ends, hits, props] = a, q = WP[w]; if (G.phase !== 'play' || !q) return; e.rev = Math.max(e.rev, 5); ev('shot', [e.id, w, ends]); hits.forEach(h => hurt(G.ents[h[0]], clamp(h[1], 0, 250), e, w, h[2])); props.forEach(p => harm(p, e, w, 200)); panic(e.x, e.z, q.loud); G.lastShot = { e, t: 1.5 }; }
+  if (t === 'shot') { const [w, ends, hits, props] = a, q = WP[w]; if (G.phase !== 'play' || !q) return; e.rev = Math.max(e.rev, 5); ev('shot', [e.id, w, ends]); hits.forEach(h => hurt(G.ents[h[0]], clamp(h[1], 0, 250), e, w, h[2])); props.forEach(p => harm(p, e, w, 200)); if (!e.pow?.sil) { panic(e.x, e.z, q.loud); G.lastShot = { e, t: 1.5 }; } }
   else if (t === 'melee') { const [w, hits, props] = a; ev('swing', [e.id, w]); if (G.phase !== 'play') return; hits.forEach(h => { const v = G.ents[h[0]]; hurt(v, clamp(h[1], 0, 140), e, w, 0); if (v) panic(v.x, v.z, 2.2); }); props.forEach(p => harm(p, e, w, 60)); }
-  else if (t === 'proj') { if (G.phase !== 'play' || !WP[a[0]]?.proj) return; const p = { w: a[0], x: a[1], y: a[2], z: a[3], vx: a[4], vy: a[5], vz: a[6], own: e, t: WP[a[0]].fuse || 4 }; e.rev = Math.max(e.rev, 5); ev('proj', [e.id, ...a]); if (WP[a[0]].loud) panic(e.x, e.z, WP[a[0]].loud); return p; }
+  else if (t === 'proj') { if (G.phase !== 'play' || !WP[a[0]]?.proj) return; const p = { w: a[0], x: a[1], y: a[2], z: a[3], vx: a[4], vy: a[5], vz: a[6], own: e, t: WP[a[0]].fuse || 4 }; e.rev = Math.max(e.rev, 5); ev('proj', [e.id, ...a]); if (WP[a[0]].loud && !e.pow?.sil) panic(e.x, e.z, WP[a[0]].loud); return p; }
   else if (t === 'chute') { if (G.W.sol && G.phase === 'play') hurt(e, 50, e, 0, 0); }
   else if (t === 'eat') { const c = G.corn[a[0]]; if (c?.on) { c.on = false; e.hp = Math.min(vieMax(e), e.hp + 6); } }
   else if (t === 'crate') { const c = G.crates[a[0]]; if (c && !c.open) ev('crate', [a[0], e.id, c.w]); }
   else if (t === 'pick') { const d = G.drops.find(d => d.id === a[0]); if (d && d.on) ev('pick', [d.id, e.id, d.w]); }
   else if (t === 'coo') { ev('coo', [e.id]); G.ents.forEach(n => { if (n.ctrl === 'ai' && !n.dead && Math.hypot(n.x - e.x, n.z - e.z) < 5 && R() < .22) setTimeout(() => !n.dead && G.ents[n.id] === n && ev('coo', [n.id]), 300 + R() * 1200); }); }
-  else if (t === 'crumb') { ev('crumb', [r2(a[0]), r2(a[1]), a[2] ? 1 : 0]); let n = 0; const mx = a[2] ? 20 : 9, md = a[2] ? 17 : 11; G.ents.filter(q => q.ctrl === 'ai' && !q.dead && q.ai.pan <= 0).sort((p, q) => Math.hypot(p.x - a[0], p.z - a[1]) - Math.hypot(q.x - a[0], q.z - a[1])).forEach(q => { if (n < mx && Math.hypot(q.x - a[0], q.z - a[1]) < md && R() < .85) { n++; const g = R() * 6.28, d = .25 + R() * (a[2] ? 1.4 : .7); Object.assign(q.ai, { s: 'walk', tx: a[0] + Math.sin(g) * d, tz: a[1] + Math.cos(g) * d, t: 14, sp: WALK * (1.05 + R() * .5) }); } }); }
+  else if (t === 'crumb') { ev('crumb', [r2(a[0]), r2(a[1]), a[2] ? 1 : 0]); if (a[2]) semer(a[0], a[1]); let n = 0; const mx = a[2] ? 20 : 9, md = a[2] ? 17 : 11; G.ents.filter(q => q.ctrl === 'ai' && !q.dead && q.ai.pan <= 0).sort((p, q) => Math.hypot(p.x - a[0], p.z - a[1]) - Math.hypot(q.x - a[0], q.z - a[1])).forEach(q => { if (n < mx && Math.hypot(q.x - a[0], q.z - a[1]) < md && R() < .85) { n++; const g = R() * 6.28, d = .25 + R() * (a[2] ? 1.4 : .7); Object.assign(q.ai, { s: 'walk', tx: a[0] + Math.sin(g) * d, tz: a[1] + Math.cos(g) * d, t: 14, sp: WALK * (1.05 + R() * .5) }); } }); }
+}
+/* Une poignée de grain : on déplace là des grains déjà mangés, ou sinon les plus éloignés. Le compte reste le même chez tous les joueurs. */
+function semer(x, z) {
+  const l = G.corn.map((c, k) => [k, c.on ? Math.hypot(c.x - x, c.z - z) : 1e3 + R()]).filter(q => q[1] > 4).sort((p, q) => q[1] - p[1]).slice(0, 14), o = [];
+  for (const [k] of l) for (let i = 0; i < 12; i++) { const g = R() * 6.283, d = Math.sqrt(R()) * 1.4, X = r2(x + Math.sin(g) * d), Z = r2(z + Math.cos(g) * d); if (G.W.free(X, Z, .08)) { o.push([k, X, Z]); break; } }
+  if (o.length) ev('sem', o);
 }
 /* ---------- Armes au sol ---------- */
 /* Hauteur de ce qui porte un objet posé en x, z, sans remonter au-dessus de y. */
@@ -295,7 +302,7 @@ function go(e, tx, tz, sp, dt) {
   if (e.hitw) e.stk = (e.stk || 0) + dt; else e.stk = Math.max(0, (e.stk || 0) - dt * .5);
   if (e.stk > .22 && !(e.devT > 0)) { e.dev = (R() < .5 ? 1 : -1) * (.9 + R()); e.devT = .5 + R() * .9; e.stk = 0; e.nst = (e.nst || 0) + 1; }
   if (e.devT > 0) { e.devT -= dt; const c = Math.cos(e.dev), s = Math.sin(e.dev);[dx, dz] = [dx * c - dz * s, dx * s + dz * c]; }
-  e.wx = dx * sp; e.wz = dz * sp; return d;
+  e.wx = dx * sp; e.wz = dz * sp; if (e.glis) { e.wx += (e.wx - e.vx) * .8; e.wz += (e.wz - e.vz) * .8; } return d;
 }
 const halt = e => { e.wx = e.wz = 0; };
 export function hen(e, dt) {

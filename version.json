@@ -1,9 +1,9 @@
 {
- "version": "3.0",
+ "version": "3.1",
  "date": "2026-12-26",
  "notes": [
+  "Silencieux en boutique, pour trois manches : tes tirs s'entendent à peine et ne font plus fuir les poules.",
   "Deux cartes de glace où tout glisse : la banquise, sous une aurore boréale, et le palais de glace. La neige et les tapis te redonnent de l'adhérence.",
-  "Correction : les grains que lance le fermier se picorent tout de suite.",
   "La mare gelée de la ferme sous la neige glisse aussi.",
   "Trois avions en plein ciel et une base lunaire, les autres cartes toutes neuves."
  ],
@@ -40,8 +40,8 @@
   },
   {
    "nom": "game.js",
-   "sha256": "ca5ea5d39a831b66304d98451d37ed81420b17a2ad9e74370f5a78ef638c2c60",
-   "taille": 105685
+   "sha256": "54f84824e91caa8d251b938863236a5aaaa45108d0c0d84821f848a65bf26125",
+   "taille": 106025
   },
   {
    "nom": "geo.js",
@@ -55,8 +55,8 @@
   },
   {
    "nom": "hen.js",
-   "sha256": "27067d129555b7f1780ac388e4e58c8a75f6c3b690186eeb33dc9bc2a69cf79b",
-   "taille": 40021
+   "sha256": "b77d089edbec2801a2c2d554b988b6d46894fe3ec935a8af85f03422aeaf8078",
+   "taille": 40847
   },
   {
    "nom": "index.html",
@@ -85,7 +85,7 @@
   },
   {
    "nom": "net.js",
-   "sha256": "ec13758cbe77de6531574847af7b09d367f2dffb3e1f83972b3daf92fd5122cd",
+   "sha256": "0c955c6678ee091e5c472fcd435dfc89b3df124366f86d9966230790cba89d42",
    "taille": 4449
   },
   {
@@ -125,18 +125,18 @@
   },
   {
    "nom": "shop.js",
-   "sha256": "9e4e7264f8e08bfd4beb26b075d386402872b365c4e46f87858db2e9f4922ce8",
-   "taille": 5276
+   "sha256": "fd57ad16d90c47f5afe0404674dd71dc05aa7b9a216774e05697bfeab3eb514e",
+   "taille": 5428
   },
   {
    "nom": "sim.js",
-   "sha256": "d4b63447a362bf4910833a590bc93ab8b37871ab2f822eee72d5c7e52813956d",
-   "taille": 47399
+   "sha256": "20d26e8b9de604345f36ceeccdfae0b05233f5bd3e17dae2284a86a80719398e",
+   "taille": 47435
   },
   {
    "nom": "snd.js",
-   "sha256": "25d0e1da955a9bb67a263b2128d5085b0646712f9463a952ffc7f728c22cb8a8",
-   "taille": 12299
+   "sha256": "7c76bf7b79261a55dec23a8e53d0f03b690707e4b8b747345794b785c5785cf6",
+   "taille": 13088
   },
   {
    "nom": "snd/abird.ogg",
