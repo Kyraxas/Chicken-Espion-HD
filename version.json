@@ -1,7 +1,8 @@
 {
- "version": "2.7",
+ "version": "2.7.1",
  "date": "2026-12-26",
  "notes": [
+  "Correction : dans l'océan, on ne peut plus se cacher à l'intérieur des rochers du bord.",
   "Nouvelle carte : la base sous-marine. Sas de plongée, labo, poste de contrôle, serre, dortoir, machines, et l'océan derrière les vitres.",
   "Nouveau rayon « Spéciaux » en boutique, chacun pour une manche : kevlar, plus de vie, super vitesse, plus de stamina, vampire, sixième sens, deuxième vie et d'autres.",
   "22 nouveaux cosmétiques, dont un rayon « Cou et dos » avec cape, écharpe et médaille."
@@ -9,8 +10,8 @@
  "web": [
   {
    "nom": "abysses.js",
-   "sha256": "92aecd94e3d859e8f82f30cd1675e6409668a7f6b7d78dd8592826a18e00c070",
-   "taille": 28504
+   "sha256": "a01ef2327a538bdba51d22902a6139d00581d4eba9e97a86bb18caf30a95ec52",
+   "taille": 28569
   },
   {
    "nom": "couverture.jpg",
@@ -23,14 +24,19 @@
    "taille": 29686
   },
   {
+   "nom": "espace.js",
+   "sha256": "6aec8e9cf318aa20a9a11b39299119daa460acef14f922bd187aa9ec0892a158",
+   "taille": 28988
+  },
+  {
    "nom": "fx.js",
-   "sha256": "a93c8a592361564672b08d5ccc0f2fda9898545ca5e27209b592848f7c7ad81e",
-   "taille": 21337
+   "sha256": "c2534c5d1e65dfada3925f6bf31fe00f63c40d26cd0a36698b032d79757cc64c",
+   "taille": 21386
   },
   {
    "nom": "game.js",
-   "sha256": "bc0081e53d7393c4c91793a234bcfae49b2f9d46003213bf859cf9152f2764a8",
-   "taille": 103694
+   "sha256": "ea4fda02a4db4dd96ebfbcc8c2bc464acbfc50038672222e3f535874f4ca5c1d",
+   "taille": 103709
   },
   {
    "nom": "geo.js",
@@ -69,8 +75,8 @@
   },
   {
    "nom": "net.js",
-   "sha256": "8504773638b1d00b7f47f8115efb7707ffc34c77248428278720d1b61317f7f0",
-   "taille": 4449
+   "sha256": "dbd095e74777d667b114f8fc30c639966012cb37c90c5aa11af60eda8d5089e3",
+   "taille": 4451
   },
   {
    "nom": "nunito.woff2",
@@ -859,8 +865,8 @@
   },
   {
    "nom": "station.js",
-   "sha256": "e7e464dc4fe9bbcf5f334a6a4c1807256e5f2d526816d52a52f6730557a30dfe",
-   "taille": 37254
+   "sha256": "be8c1d3d3e2942c63356bf675ed60b530919ed91b2f05ecf8c8915b78320b5ab",
+   "taille": 37268
   },
   {
    "nom": "tenue.js",
@@ -879,8 +885,8 @@
   },
   {
    "nom": "world.js",
-   "sha256": "4ee766eff97fdb98ca8e5e6df4626898e9335331946f86fa20ef546c2f6b62ef",
-   "taille": 125553
+   "sha256": "ada705d880a5836b34e3780523a90fe0e151a8426e19dad207596e5b77b28777",
+   "taille": 126681
   }
  ]
 }
