@@ -235,7 +235,7 @@ function eggs() { const n = G.ents.filter(e => e.agent && !e.dead).length, b = $
 /* Chaque action a sa touche, modifiable dans le menu. Les touches sont repérées par leur place sur le clavier. */
 const ACT = [
   ['Bouger', [['av', 'avancer', 'KeyW'], ['re', 'reculer', 'KeyS'], ['ga', 'aller à gauche', 'KeyA'], ['dr', 'aller à droite', 'KeyD'], ['run', 'courir', 'ShiftLeft'], ['fly', 'voleter, ou roulade en courant', 'Space'], ['duck', 'couver (maintenir)', 'ControlLeft'], ['sit', 'couver (une pression)', 'KeyX']]],
-  ['Poule', [['use', 'picorer, ouvrir, ramasser', 'KeyE'], ['coo', 'glousser', 'KeyF'], ['look', 'guetter', 'KeyL'], ['dance', 'danser', 'KeyT'], ['bino', 'jumelles', 'KeyB'], ['noct', 'vision nocturne', 'KeyN']]],
+  ['Poule', [['use', 'picorer, ouvrir, ramasser', 'KeyE'], ['coo', 'glousser', 'KeyF'], ['look', 'guetter', 'KeyL'], ['dance', 'danser', 'KeyT'], ['bino', 'jumelles', 'KeyB'], ['noct', 'vision nocturne', 'KeyN'], ['vue', 'première personne', 'KeyC']]],
   ['Combat', [['aim', 'dégainer', 'Mouse2'], ['fire', 'tirer', 'Mouse0'], ['rel', 'recharger', 'KeyR'], ['sh', 'changer d\'épaule', 'KeyV']]],
   ['Armes', [2, 3, 4, 5, 6, 7, 8, 9, 10].map(w => ['w' + w, WP[w].n.toLowerCase(), 'Digit' + (w - 1)])],
   ['Partie', [['tab', 'scores', 'Tab'], ['chat', 'discuter, manche suivante', 'Enter']]],
@@ -247,7 +247,7 @@ const NOM = { Space: 'Espace', ShiftLeft: 'Maj', ShiftRight: 'Maj droite', Contr
 const FR = { KeyQ: 'A', KeyW: 'Z', KeyA: 'Q', KeyZ: 'W', KeyM: ',', Semicolon: 'M', Comma: ';', Period: ':', Slash: '!', Quote: 'ù', Backquote: '²', Minus: ')', Equal: '=', BracketLeft: '^', BracketRight: '$', Backslash: '*', IntlBackslash: '<' };
 let layout = null; const keyName = c => NOM[c] || (/^Digit\d$/.test(c) ? c[5] : /^Numpad\d$/.test(c) ? 'Pavé ' + c[6] : /^F\d+$/.test(c) ? c : (layout?.get(c) || FR[c] || c.replace(/^Key/, '')).toUpperCase()), kn = a => keyName(B[a]);
 navigator.keyboard?.getLayoutMap?.().then(m => { layout = m; keysChanged(); }).catch(() => { });
-const KEYS = () => [[['av', 'ga', 're', 'dr'].map(kn), 'marcher'], [[kn('run')], 'courir'], [[kn('aim')], 'dégainer : ton déguisement apparaît'], [[kn('fire')], 'tirer : tout le poulailler s\'envole'], [[kn('use')], 'picorer, ouvrir, ramasser'], [[kn('fly')], 'voleter, ou roulade en courant'], [[kn('duck')], 'couver (s\'accroupir)'], [[kn('coo')], 'glousser'], [[kn('look')], 'guetter'], [[kn('dance')], 'danser'], [[kn('bino')], 'jumelles (molette : zoom)'], ...(W?.map.noir ? [[[kn('noct')], 'vision nocturne']] : []), [[kn('rel')], 'recharger'], [[kn('tab')], 'scores']];
+const KEYS = () => [[['av', 'ga', 're', 'dr'].map(kn), 'marcher'], [[kn('run')], 'courir'], [[kn('aim')], 'dégainer : ton déguisement apparaît'], [[kn('fire')], 'tirer : tout le poulailler s\'envole'], [[kn('use')], 'picorer, ouvrir, ramasser'], [[kn('fly')], 'voleter, ou roulade en courant'], [[kn('duck')], 'couver (s\'accroupir)'], [[kn('coo')], 'glousser'], [[kn('look')], 'guetter'], [[kn('dance')], 'danser'], [[kn('bino')], 'jumelles (molette : zoom)'], ...(W?.map.noir ? [[[kn('noct')], 'vision nocturne']] : []), [[kn('vue')], 'première personne'], [[kn('rel')], 'recharger'], [[kn('tab')], 'scores']];
 function kb(box, list, cut) { box.textContent = ''; for (const [k, t] of list) { const l = el(cut ? 'div' : 'div'); k.forEach((x, i) => { if (i) l.append(' '); l.append(el('kbd', '', x)); }); if (cut) { l.append(el('span', '', t)); box.append(l); } else { box.append(l, el('span', '', t)); } } }
 function drawKeys() { kb($('keys'), KEYS(), true); $('keys').style.opacity = 1; }
 function drawHow() { kb($('kl'), [...KEYS(), [[kn('sit')], 'couver sans maintenir'], [[kn('aim')], 'avec la carabine : lunette (molette : zoom)'], [[kn('w2'), 'à', kn('w10')], 'choisir une arme (ou la molette)'], [[kn('aim')], 'avec les lunettes d\'espion : voir les agents à travers tout'], [[kn('noct')], 'vision nocturne, sur les cartes de nuit'], [[kn('sh')], 'changer d\'épaule'], [[kn('chat')], 'discuter en ligne, ou manche suivante'], [['Échap'], 'menu'], [['F11'], 'plein écran']]); }
@@ -297,18 +297,23 @@ function pickW(w) { const m = G.me; if (!m || m.dead || !m.has[w] || m.weap === 
 /* Les lunettes d'espion marchent tant qu'on les porte et qu'il reste de la batterie. */
 const espion = m => !!(m && m === G.me && !m.dead && m.armed && m.weap === 10 && m.drawT > .2 && m.rel <= 0 && m.mag[10] > 0 && !S.rep);
 const scoped = m => !!(m && m === G.me && !m.dead && m.armed && m.weap === 6 && m.drawT > .13 && !S.rep);
-/* Avec la vision nocturne, on regarde à travers les verres : la caméra passe dans la tête de la poule. C.fp va de 0 (derrière elle) à 1 (dans ses yeux). */
-const verres = m => !!(m && m === G.me && !m.dead && m.lun && W.map.noir && !S.rep && G.mode !== 'menu');
+/* Première personne : touche C sur toutes les cartes, et toujours avec la vision nocturne puisqu'on regarde à travers ses verres. C.fp va de 0 (derrière elle) à 1 (dans ses yeux). */
+const verres = m => !!(m && m === G.me && !m.dead && (O.vue1 || (m.lun && W.map.noir)) && !S.rep && G.mode !== 'menu');
 function premiere(m, e, dt) {
   const q = C.fp = clamp((C.fp || 0) + (e === m && verres(m) ? 1 : -1) * dt * 6.5, 0, 1); C.vmOn = false; if (e !== m || !m || m.dead) { C.fp = 0; return; } if (!q) return;
   const s = q * q * (3 - 2 * q), v = Math.hypot(m.vx, m.vz), bas = m.roll > 0 ? -.3 : m.anim === 1 ? -.24 : m.anim === 3 ? -.17 : 0; C.fh = (C.fh || 0) + (bas - (C.fh || 0)) * (1 - Math.exp(-dt * 13)); if (m.ground && v > .2) C.pas = (C.pas || 0) + dt * (4.5 + v * 2.6); const pas = m.ground ? Math.min(1, v / 2) : 0, bob = Math.sin((C.pas || 0) * 2) * .012 * pas, lat = Math.sin(C.pas || 0) * .012 * pas;
-  const sn = Math.sin(C.yaw), cs = Math.cos(C.yaw), y = C.py + .7 + C.fh + bob + (S.shake > 0 ? (Math.random() - .5) * S.shake * .05 : 0); cam.position.set(lerp(cam.position.x, m.x + sn * .1 - cs * lat, s), lerp(cam.position.y, y, s), lerp(cam.position.z, m.z + cs * .1 + sn * lat, s)); cam.fov = lerp(cam.fov, m.armed ? 60 : 70, s); cam.updateProjectionMatrix();
+  const sn = Math.sin(C.yaw), cs = Math.cos(C.yaw), y = C.py + .7 + C.fh + bob + (S.shake > 0 ? (Math.random() - .5) * S.shake * .05 : 0); let lib = .4; for (const a of [-.6, 0, .6]) lib = Math.min(lib, ray([m.x, y, m.z], [Math.sin(C.yaw + a), 0, Math.cos(C.yaw + a)], .4).t); const av = clamp(lib - .19, -.13, .1); C.av = Math.min(av, (C.av ?? .1) + dt * .8); // le bec contre un mur, l'œil recule pour ne pas passer au travers
+  cam.position.set(lerp(cam.position.x, m.x + sn * C.av - cs * lat, s), lerp(cam.position.y, y, s), lerp(cam.position.z, m.z + cs * C.av + sn * lat, s)); cam.fov = lerp(cam.fov, m.armed ? 60 : 70, s); cam.updateProjectionMatrix();
   if (q > .55 && m.armed && m.weap !== 10) { // l'arme, tenue en bas à droite de la vue
-    const ck = m.kick || 0, up = 1 - Math.min(1, (m.drawT || 0) / .2), re = C.rel = (C.rel || 0) + ((m.rel > 0 ? 1 : 0) - (C.rel || 0)) * (1 - Math.exp(-dt * 11)), M = C.vm || (C.vm = new THREE.Matrix4()), N = C.vn || (C.vn = new THREE.Matrix4()); cam.updateMatrix(); cam.updateMatrixWorld(); M.copy(cam.matrixWorld).multiply(N.makeTranslation(.15 + lat * .6, -.2 + bob * .7 - up * .28 - re * .07, -.3 + ck * .05)).multiply(N.makeRotationY(Math.PI + .05)).multiply(N.makeRotationX(-ck * .2 + re * .5 + up * .6)); C.vmOn = true;
+    const ck = m.kick || 0, up = 1 - Math.min(1, (m.drawT || 0) / .2), re = C.rel = (C.rel || 0) + ((m.rel > 0 ? 1 : 0) - (C.rel || 0)) * (1 - Math.exp(-dt * 11)), M = C.vm || (C.vm = new THREE.Matrix4()), N = C.vn || (C.vn = new THREE.Matrix4()); cam.updateMatrix(); cam.updateMatrixWorld(); M.copy(cam.matrixWorld).multiply(N.makeTranslation(.15 * C.sh + lat * .6, -.2 + bob * .7 - up * .28 - re * .07, -.3 + ck * .05)).multiply(N.makeRotationY(Math.PI + .05 * C.sh)).multiply(N.makeRotationX(-ck * .2 + re * .5 + up * .6)); C.vmOn = true;
   }
 }
 /* Bout du canon : celui de l'arme qu'on voit quand on est en première personne. */
 const bout = e => e === G.me && C.vmOn && !scoped(e) ? new THREE.Vector3(0, .04, .28).applyMatrix4(C.vm).toArray() : muzzle(e);
+function changeVue(m) {
+  if (m.lun && W.map.noir) { tip('La vision nocturne se joue toujours en première personne. ' + kn('noct') + ' pour l\'éteindre.', 3); return; }
+  O.vue1 = O.vue1 ? 0 : 1; save(); Snd.ui('holst', .22, O.vue1 ? 1.5 : 1.2); tip(O.vue1 ? 'Première personne. ' + kn('vue') + ' pour repasser derrière ta poule.' : 'Vue de derrière.', 2.4);
+}
 /* Vision nocturne : sur les cartes de nuit seulement. Les verres font deux lueurs vertes que tout le monde peut voir. */
 function nocturne(m) {
   if (!W.map.noir) { tip('La vision nocturne sert sur les cartes de nuit.', 2.4); return; }
@@ -330,7 +335,7 @@ function press(code) {
   if (a === 'tab') { S.tab = true; drawTab(); show('tab', true); return; }
   if (a === 'chat') { K.chat = false; if (G.mode === 'solo') { if (G.phase === 'end' || (m?.dead && !G.teams)) nextRound(); } else openChat(); return; }
   if (S.rep) { if (a === 'fly') S.rep.t = 99; return; } if (m?.dead && a === 'noct') { S.nvD = !S.nvD; return; } if (m?.dead) { if (a === 'fire' || code === 'Mouse0') nextSpec(); return; } if (!inPlay() || !a) return;
-  if (a === 'fire') S.click = true; else if (a === 'use') S.use = .4; else if (a[0] === 'w' && LAB[a]) pickW(+a.slice(1)); else if (a === 'rel') { if (reload(m)) Snd.ui('rl' + (m.weap === 10 ? 2 : m.weap), .55, m.pow?.main ? 1.6 : 1); } else if (a === 'bino') toggleBino(); else if (a === 'noct') nocturne(m); else if (a === 'sh') C.sh *= -1; else if (a === 'sit') S.crouch = !S.crouch; else if (a === 'coo') { act(m, 'coo', []); m.cooT = .55; }
+  if (a === 'fire') S.click = true; else if (a === 'use') S.use = .4; else if (a[0] === 'w' && LAB[a]) pickW(+a.slice(1)); else if (a === 'rel') { if (reload(m)) Snd.ui('rl' + (m.weap === 10 ? 2 : m.weap), .55, m.pow?.main ? 1.6 : 1); } else if (a === 'bino') toggleBino(); else if (a === 'noct') nocturne(m); else if (a === 'vue') changeVue(m); else if (a === 'sh') C.sh *= -1; else if (a === 'sit') S.crouch = !S.crouch; else if (a === 'coo') { act(m, 'coo', []); m.cooT = .55; }
   else if (a === 'fly') { if (m.ground && Math.hypot(m.vx, m.vz) > 2.2 && m.st > .2 && !m.armed) { m.roll = .5; m.st -= .22; m.ry = Math.atan2(m.vx, m.vz); } else if (m.ground && m.st > .06) { m.vy = 2.4; m.ground = false; Snd.ui('fl', .3); } }
 }
 function release(code) { const a = actOf(code); if (!a) return; K[a] = false; if (a === 'tab') { S.tab = false; show('tab', G.phase === 'end' && !S.rep && S.run); } }
@@ -495,7 +500,7 @@ $('frj').onclick = () => { Snd.click(); S.book = {}; S.round = 0; S.repDone = fa
 $('fch').onclick = () => { Snd.click(); S.cs = null; if (G.mode === 'host') { S.next = 'host'; text('sh', 'Partie entre amis'); } else { leave(); S.next = 'solo'; text('sh', 'Nouvelle partie'); } setupMenu(); menu('setup'); };
 /* De la partie vers le menu principal, on demande d'abord. Échap veut dire « je reste ». */
 const chez = () => { leave(); menu('home'); };
-function sur(titre, texte, oui) { Snd.click(); if (S.view !== 'sur') S.sur = { de: S.view, oui }; text('qh', titre); text('qp', texte); menu('sur'); }
+function sur(titre, texte, oui, bouton = 'Oui, quitter') { Snd.click(); text('qy', bouton); if (S.view !== 'sur') S.sur = { de: S.view, oui }; text('qh', titre); text('qp', texte); menu('sur'); }
 $('qn').onclick = () => { Snd.click(); menu(S.sur?.de || (S.run ? 'pause' : 'home')); }; $('qy').onclick = () => { Snd.click(); const f = S.sur?.oui; S.sur = null; f?.(); };
 const amis = () => Net.role === 'host' && S.lobby.length > 1 ? ' C\'est toi l\'hôte : la partie s\'arrête aussi pour tes amis.' : Net.role === 'guest' ? ' Tes amis continuent sans toi.' : '';
 $('fq').onclick = () => sur('Quitter la partie ?', 'Tu reviens au menu principal. Tes points sont gardés.' + amis(), chez);
@@ -541,7 +546,30 @@ Net.on.state = (s, t) => {
   if (s === 'open') { if (Net.role === 'host') { S.lobby = [{ key: 'me', name: nick() }]; lobby(); } else { Net.send({ k: 'hi', n: nick(), f: O.fit, v: VERSION }); text('lp', 'Connecté. En attente de l\'hôte.'); } }
   if (s === 'error') { leave(); menu('online'); err(t); } if (s === 'lost') { leave(); menu('online'); err('L\'hôte a quitté la partie.'); }
 };
-function lobby(guest) { text('lh', 'Salon'); text('code', Net.code); text('lp', guest ? 'La partie commence dès que l\'hôte la lance.' : 'Donne ce code à tes amis : ils ouvrent Chicken Espion, puis « Jouer entre amis ». Les places vides sont prises par des agents IA.'); const l = $('list'); l.textContent = ''; S.lobby.forEach((p, i) => l.append(el('li', '', p.name + (i ? '' : ', hôte')))); show('lgo', !guest); if (!guest && Net.role === 'host') Net.all({ k: 'lobby', l: S.lobby.map(p => p.name) }); if (S.run) { text('pc', 'Code du salon : ' + Net.code); show('pc', true); } }
+/* ---------- Invitations ---------- */
+/* Le lien ouvre une petite page web, qui ouvre le jeu dans le bon salon. Tant que la page n'est pas en ligne, l'invitation donne le code. */
+const PAGE = 'https://kyraxas.github.io/Chicken-Espion-HD/', DEPOT = 'https://github.com/Kyraxas/Chicken-Espion-HD', CODE = /^[A-Z0-9]{5}$/;
+const page = () => S.site || (S.site = fetch(PAGE + 'salon.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j?.jeu !== 'chicken-espion-hd') throw 0; return S.lien = true; }).catch(() => { S.site = null; return false; }));
+const invitation = () => S.lien ? 'Rejoins-moi sur Chicken Espion HD : ' + PAGE + '?' + Net.code : 'Rejoins-moi sur Chicken Espion HD ! Copie ce message, ouvre le jeu, clique « Jouer entre amis » et colle-le. Code du salon : ' + Net.code + '. Pour avoir le jeu : ' + DEPOT;
+/* On accepte le code tout seul, le lien, ou le message entier. */
+function lireCode(t) { t = String(t).slice(0, 600); const c = t.trim().toUpperCase(); if (CODE.test(c)) return c; return (/chicken-espion-hd\/\?([a-z0-9]{5})(?![a-z0-9])/i.exec(t) || /rejoindre\/([a-z0-9]{5})(?![a-z0-9])/i.exec(t) || /code du salon\s*:\s*([a-z0-9]{5})(?![a-z0-9])/i.exec(t))?.[1].toUpperCase() || ''; }
+async function copier(t) { try { await navigator.clipboard.writeText(t); return true; } catch { } const z = el('textarea'); z.value = t; z.style.cssText = 'position:fixed;left:-99px;top:0'; document.body.append(z); z.select(); let ok = false; try { ok = document.execCommand('copy'); } catch { } z.remove(); return ok; }
+const dit = t => document.querySelectorAll('.inv .dit').forEach(e => { e.textContent = t; e.hidden = !t; });
+async function inviter(steam) {
+  Snd.click(); if (!Net.code) return; const ok = await copier(invitation()); if (!ok) return dit('La copie n\'a pas marché. Donne le code ' + Net.code + ' à tes amis.');
+  if (!steam) return dit('Invitation copiée. Colle-la à tes amis avec Ctrl + V.');
+  dit('Invitation copiée. Dans Steam, ouvre la discussion avec ton ami et colle-la avec Ctrl + V.'); if (!S.nat || !native('steam')) { if (window.chrome?.webview) location.href = 'steam://open/friends'; }
+}
+document.querySelectorAll('.inv .stm').forEach(b => b.onclick = () => inviter(true)); document.querySelectorAll('.inv .cop').forEach(b => b.onclick = () => inviter(false));
+window.CEsteam = ok => { if (!ok) dit('Steam n\'a pas l\'air installé sur ce PC. L\'invitation est copiée : colle-la où tu veux avec Ctrl + V.'); };
+/* Le lanceur appelle CEinvit quand on a cliqué sur le lien d'un ami. Sans code, il dit juste qu'il sait le faire. */
+window.CEinvit = code => { S.nat = true; if (CODE.test(code)) rejoint(code); };
+function rejoint(code) {
+  if (Net.role && Net.code === code) return;
+  const va = () => { if (S.run || Net.role) leave(); $('nick').value = O.nick; $('jc').value = code; menu('online'); if (!O.nick) { err('Choisis ton nom d\'agent, puis clique « Rejoindre ».'); $('nick').focus(); return; } err(''); Net.join(code); };
+  if (!S.run && !Net.role) return va(); if (S.run && !S.paused) { pause(); document.exitPointerLock?.(); } sur('Rejoindre ton ami ?', 'Il t\'invite dans le salon ' + code + '. Tu quittes la partie en cours.' + amis(), va, 'Oui, le rejoindre');
+}
+function lobby(guest) { page(); show('pinv', true); if (S.vuL !== Net.code) { S.vuL = Net.code; dit(''); } text('lh', 'Salon'); text('code', Net.code); text('lp', guest ? 'La partie commence dès que l\'hôte la lance.' : 'Invite tes amis, ou donne-leur ce code à taper dans « Jouer entre amis ». Les places vides sont prises par des agents IA.'); const l = $('list'); l.textContent = ''; S.lobby.forEach((p, i) => l.append(el('li', '', p.name + (i ? '' : ', hôte')))); show('lgo', !guest); if (!guest && Net.role === 'host') Net.all({ k: 'lobby', l: S.lobby.map(p => p.name) }); if (S.run) { text('pc', 'Code du salon : ' + Net.code); show('pc', true); } }
 function leave() { Net.close(); S.lobby = []; stop(); }
 const err = t => text('err', t);
 function say(v) { if (G.mode === 'client') Net.send({ k: 'c', m: v }); else hear(nick(), v); }
@@ -574,7 +602,7 @@ function drawTab() { const b = $('tb'); b.textContent = ''; const me = G.me?.id;
 
 /* ---------- Menus ---------- */
 function menu(v) { if (['home', 'pause', 'lobby', 'fin'].includes(v)) S.back = v; if (v === 'home') purseText(); if (v !== 'shop') { S.sel = null; S.try = null; } S.view = v; show('menu', !!v); $('panel').dataset.vue = v || ''; document.querySelectorAll('#panel>[data-v]').forEach(d => d.hidden = d.dataset.v !== v); if (v) { const f = document.querySelector(`[data-v="${v}"] .go:not([hidden])`); f?.focus({ preventScroll: true }); $('menu').scrollTop = 0; } show('game', S.run && !v); }
-function pause() { if (!S.run || S.paused) return; S.paused = true; for (const k in K) K[k] = false; S.tab = false; show('pc', G.mode !== 'solo'); if (G.mode !== 'solo') text('pc', 'Code du salon : ' + Net.code); menu('pause'); }
+function pause() { if (!S.run || S.paused) return; S.paused = true; for (const k in K) K[k] = false; S.tab = false; show('pc', G.mode !== 'solo'); show('pinv', G.mode !== 'solo'); dit(''); if (G.mode !== 'solo') text('pc', 'Code du salon : ' + Net.code); menu('pause'); }
 function resume() { drop(); S.paused = false; menu(null); lock(); }
 function stop() { S.run = false; S.gain = 0; S.paused = false; S.rep = null; S.book = {}; S.round = 0; G.mode = 'menu'; if (document.pointerLockElement) document.exitPointerLock(); backdrop(); }
 const pick = (box, list, key, cb) => { const b = $(box); b.textContent = ''; list.forEach(([t, s], i) => { const o = el('button', 'op'); o.type = 'button'; o.append(el('b', '', t)); if (s) o.append(el('br'), s); o.setAttribute('aria-pressed', O[key] === i); o.onclick = () => { O[key] = i; save(); Snd.click(); box === 'omap' ? setupMenu() : pick(box, list, key, cb); cb?.(i); }; b.append(o); }); };
@@ -601,7 +629,7 @@ $('online').onclick = () => { Snd.start(); err(''); $('nick').value = O.nick; me
 $('start').onclick = () => { Snd.start(); G.mode = S.next; G.diff = O.diff; S.book = {}; S.round = 0; S.repDone = false; S.endT = 0; S.fin = false; startRound({ map: O.map, nb: O.nb, teams: O.mode === 1, tot: ROUNDS[O.nr], rm: O.rm, lst: O.lst.slice(0, ROUNDS[O.nr] || 10) }); menu(null); lock(); };
 $('nick').oninput = e => { O.nick = clean(e.target.value); save(); };
 $('mk').onclick = () => { if (!O.nick) return err('Choisis d\'abord ton nom d\'agent.'); err(''); Net.host(); };
-$('jn').onclick = () => { if (!O.nick) return err('Choisis d\'abord ton nom d\'agent.'); const c = $('jc').value.trim(); if (c.length !== 5) return err('Le code fait 5 caractères.'); err(''); Net.join(c); };
+$('jn').onclick = () => { if (!O.nick) return err('Choisis d\'abord ton nom d\'agent.'); const c = lireCode($('jc').value); if (!c) return err('Je ne trouve pas le code. Il fait 5 caractères.'); $('jc').value = c; err(''); Net.join(c); };
 $('lgo').onclick = () => { S.cs = null; S.next = 'host'; text('sh', 'Partie entre amis'); setupMenu(); menu('setup'); };
 $('lv').onclick = chez; $('res').onclick = resume; $('lea').onclick = () => sur('Quitter la partie ?', 'La manche en cours s\'arrête pour toi. Tes points déjà gagnés sont gardés.' + amis(), chez); $('fs').onclick = full;
 text('ver', 'Version ' + VERSION);
@@ -663,4 +691,4 @@ function frame(now) { if (window.CE_STOP) return; requestAnimationFrame(frame); 
 try { const wk = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),33)']))); wk.onmessage = () => { if (G.mode === 'host' && !window.CE_STOP && performance.now() - last > 140) tick(performance.now()); }; } catch { }
 hooks.none = 0; E.none = () => { };
 window.CE = { phys, U, maps: MAPS, get post() { return post; }, get falls() { return falls; }, get jobs() { return jobs; }, G, S, C, K, O, Net, cam, rd, scene, sim, render, hud, tick, startRound, menu, begin, pickW, WP, fx, flock, nextRound, E, ev, hostAct, shop, equip, get W() { return W; } };
-size(); backdrop(); document.getElementById('load')?.remove(); drawKeys(); drawHow(); menu('home'); requestAnimationFrame(frame);
+size(); backdrop(); document.getElementById('load')?.remove(); drawKeys(); drawHow(); menu('home'); requestAnimationFrame(frame); native('pret');
