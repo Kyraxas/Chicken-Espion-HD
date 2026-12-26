@@ -1,7 +1,8 @@
 {
- "version": "4.0",
+ "version": "4.1",
  "date": "2026-12-26",
  "notes": [
+  "Les quatre cartes de nuit sont beaucoup plus sombres : sans la vision nocturne (touche N), on ne voit presque rien.",
   "Les invitations Steam et leur lien sont retirés : pour jouer entre amis, on donne simplement le code du salon, comme avant.",
   "Touche C : passe en première personne sur toutes les cartes, et rappuie pour revenir derrière ta poule.",
   "La vision nocturne se joue en première personne : tu regardes à travers tes verres, avec l'arme en main."
@@ -44,8 +45,8 @@
   },
   {
    "nom": "game.js",
-   "sha256": "563fd812ed785c00df53af104810d7b94005977b7e4fd6beadaf8c0cf6e11551",
-   "taille": 121119
+   "sha256": "e82e411b20d0644ca9a5921d6fb1374d13c147176cc9a5aed1863f1b21daabd5",
+   "taille": 121748
   },
   {
    "nom": "geo.js",
@@ -59,8 +60,8 @@
   },
   {
    "nom": "hen.js",
-   "sha256": "b7acd7db19f87a77cbc3db3f7a9af735771cfab4e770451fff0c17b4a878d77e",
-   "taille": 43092
+   "sha256": "5355550f0434edceec309ee1dcdf322929403041f16bf57b552f6fd0a0961594",
+   "taille": 43378
   },
   {
    "nom": "index.html",
@@ -94,13 +95,13 @@
   },
   {
    "nom": "net.js",
-   "sha256": "f4d0056be0b485614c157d5d295bb5f0386a054af2ee810b45d7ffe86fdc2e61",
+   "sha256": "738ffb769c621612d62871ec96e07072ed602de6b77021186ab08aa2beb217a2",
    "taille": 4449
   },
   {
    "nom": "nuit.js",
-   "sha256": "d52b043637304c79a743d88adbe822ff11f71200c5b98165e4c7db2a4ff6eee8",
-   "taille": 65168
+   "sha256": "c97d25347040a263f82afb19c12a2f59f1d70f06c659bdfd607a0e53206b469c",
+   "taille": 65181
   },
   {
    "nom": "nunito.woff2",
