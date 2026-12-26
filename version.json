@@ -1,11 +1,10 @@
 {
- "version": "2.7.2",
+ "version": "2.8",
  "date": "2026-12-26",
  "notes": [
-  "Correction : la liste des pouvoirs disparaît quand ils sont finis, et le jeu demande confirmation avant de quitter une partie.",
-  "Nouvelle carte : la base sous-marine. Sas de plongée, labo, poste de contrôle, serre, dortoir, machines, et l'océan derrière les vitres.",
-  "Nouveau rayon « Spéciaux » en boutique, chacun pour une manche : kevlar, plus de vie, super vitesse, plus de stamina, vampire, sixième sens, deuxième vie et d'autres.",
-  "22 nouveaux cosmétiques, dont un rayon « Cou et dos » avec cape, écharpe et médaille."
+  "Nouvelle carte : la base lunaire. Peu de gravité, casques et grands bonds, fusée, serre, module d'atterrissage et soucoupe écrasée.",
+  "Nouvelle carte : la base sous-marine, avec son labo, sa serre et l'océan derrière les vitres.",
+  "Rayon « Spéciaux » en boutique : douze pouvoirs pour une manche, qui s'activent tout seuls."
  ],
  "web": [
   {
@@ -25,8 +24,8 @@
   },
   {
    "nom": "espace.js",
-   "sha256": "b14afc8ea9bb37614c1e892e74a01dbe273908f918438463836244596076c325",
-   "taille": 29852
+   "sha256": "b48cf5410386228c8a4336fde273fa163dc35b3bbc1a876629fff791ff6d9184",
+   "taille": 29863
   },
   {
    "nom": "fx.js",
@@ -75,8 +74,8 @@
   },
   {
    "nom": "net.js",
-   "sha256": "5d74c11ebe867430cbff9d6dff056265a089bedb405404fc246a4c110ee32fa1",
-   "taille": 4451
+   "sha256": "f58cf2394a39cb6fffc5e1d62976034f75292004181f7248c6413e904b5b3201",
+   "taille": 4449
   },
   {
    "nom": "nunito.woff2",
@@ -885,8 +884,8 @@
   },
   {
    "nom": "world.js",
-   "sha256": "9cddecdc967727d1c0f9d144f0eccaf31785fee754968746a644ca1a63e7e573",
-   "taille": 126722
+   "sha256": "f68d0c8e9f5e95bee2b6f7efb2db7d0753d15af95d9ba6b6c56aedb69a7a0f2b",
+   "taille": 126729
   }
  ]
 }
