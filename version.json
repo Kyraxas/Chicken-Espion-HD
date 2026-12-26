@@ -1,8 +1,8 @@
 {
- "version": "2.7.1",
+ "version": "2.7.2",
  "date": "2026-12-26",
  "notes": [
-  "Correction : dans l'océan, on ne peut plus se cacher à l'intérieur des rochers du bord.",
+  "Correction : la liste des pouvoirs disparaît quand ils sont finis, et le jeu demande confirmation avant de quitter une partie.",
   "Nouvelle carte : la base sous-marine. Sas de plongée, labo, poste de contrôle, serre, dortoir, machines, et l'océan derrière les vitres.",
   "Nouveau rayon « Spéciaux » en boutique, chacun pour une manche : kevlar, plus de vie, super vitesse, plus de stamina, vampire, sixième sens, deuxième vie et d'autres.",
   "22 nouveaux cosmétiques, dont un rayon « Cou et dos » avec cape, écharpe et médaille."
@@ -25,8 +25,8 @@
   },
   {
    "nom": "espace.js",
-   "sha256": "6aec8e9cf318aa20a9a11b39299119daa460acef14f922bd187aa9ec0892a158",
-   "taille": 28988
+   "sha256": "b14afc8ea9bb37614c1e892e74a01dbe273908f918438463836244596076c325",
+   "taille": 29852
   },
   {
    "nom": "fx.js",
@@ -35,8 +35,8 @@
   },
   {
    "nom": "game.js",
-   "sha256": "ea4fda02a4db4dd96ebfbcc8c2bc464acbfc50038672222e3f535874f4ca5c1d",
-   "taille": 103709
+   "sha256": "12975952bb42b8b8e7561a77b1a6a8d269015e48991e3e047d78fd7cf38bc7b9",
+   "taille": 104867
   },
   {
    "nom": "geo.js",
@@ -50,8 +50,8 @@
   },
   {
    "nom": "index.html",
-   "sha256": "83e3b8f88cbc05250011a471a2e7e15171bf7621dfb00a9a03af768e97b63340",
-   "taille": 23162
+   "sha256": "a47bcb12679fb6e5f70d0197e2a46484399988daba036634a8fbb832c442d8e0",
+   "taille": 23569
   },
   {
    "nom": "interieurs.js",
@@ -75,7 +75,7 @@
   },
   {
    "nom": "net.js",
-   "sha256": "dbd095e74777d667b114f8fc30c639966012cb37c90c5aa11af60eda8d5089e3",
+   "sha256": "5d74c11ebe867430cbff9d6dff056265a089bedb405404fc246a4c110ee32fa1",
    "taille": 4451
   },
   {
@@ -885,8 +885,8 @@
   },
   {
    "nom": "world.js",
-   "sha256": "ada705d880a5836b34e3780523a90fe0e151a8426e19dad207596e5b77b28777",
-   "taille": 126681
+   "sha256": "9cddecdc967727d1c0f9d144f0eccaf31785fee754968746a644ca1a63e7e573",
+   "taille": 126722
   }
  ]
 }

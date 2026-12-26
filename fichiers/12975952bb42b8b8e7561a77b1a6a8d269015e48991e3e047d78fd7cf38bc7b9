@@ -94,7 +94,7 @@ function equip() {
   const m = G.me, P = O.perk, l = []; S.pk = null; S.kevT = 0; S.sauve = false; if (!m) return drawPow(null); const b = O.bag;
   if (b) { m.has = [...b.has]; m.mag = m.mag.map((v, i) => b.has[i] && WP[i]?.mag ? Math.min(WP[i].mag, b.mag[i]) : v); m.grain = Math.max(m.grain, b.grain); const n = names(m); if (n.length) l.push('Armes gardées : ' + n.join(', ') + '.'); }
   if (P.box) { const f = [3, 4, 5, 6, 8].filter(w => !m.has[w]), w = (f.length ? f : [3, 4, 5, 6])[Math.random() * (f.length || 4) | 0]; give(m, w); l.push('Colis surprise : ' + WP[w].n.toLowerCase() + '.'); }
-  const sp = POW.filter(k => P[k] > 0); doper(m, cleanPow(sp)); if (sp.length) { const q = sp.map(k => PERKS.find(p => p[0] === k)[1]); l.unshift(q.length > 4 ? q.length + ' spéciaux actifs, la liste est en bas à droite.' : (q.length > 1 ? 'Spéciaux actifs : ' + q.slice(0, -1).join(', ') + ' et ' : 'Spécial actif : ') + q.at(-1) + '.'); if (G.mode === 'client') Net.send({ k: 'pow', p: sp }); } S.powT = ''; drawPow(m);
+  const sp = POW.filter(k => P[k] > 0); doper(m, cleanPow(sp)); if (sp.length) { const q = sp.map(k => PERKS.find(p => p[0] === k)[1]); l.unshift(q.length > 4 ? q.length + ' spéciaux actifs, aucune touche à presser. La liste est en bas à droite.' : (q.length > 1 ? 'Spéciaux actifs, aucune touche à presser : ' + q.slice(0, -1).join(', ') + ' et ' : 'Spécial actif, aucune touche à presser : ') + q.at(-1) + '.'); if (G.mode === 'client') Net.send({ k: 'pow', p: sp }); } S.powT = null; drawPow(m);
   if (P.grain) { m.grain += 12; l.push('12 grains de plus.'); } S.pk = { l: Object.keys(P).filter(k => P[k] > 0), grain: P.grain > 0, keep: P.keep > 0 }; if (l.length) tip(l.join(' '), 8); if (G.phase !== 'ready') spend();
 }
 /* La manche commence pour de bon : chaque bonus actif en consomme une. */
@@ -102,7 +102,7 @@ function spend() { if (!S.pk || S.pk.paid) return; S.pk.paid = true; O.bag = nul
 /* Les spéciaux en cours, en bas à droite ; ceux qui ont servi sont barrés. */
 function drawPow(m) {
   const l = m?.pow ? POW.filter(k => m.pow[k]) : [], us = k => (k === 'kev' && !(m.arm > 0)) || (k === 'vie2' && S.sauve), t = l.map(k => k + (us(k) ? '-' : '')).join(); if (S.powT === t) return; S.powT = t;
-  const b = $('pow'); b.textContent = ''; for (const k of l) b.append(el('span', us(k) ? 'us' : '', PERKS.find(p => p[0] === k)[1]));
+  const b = $('pow'); b.textContent = ''; if (l.length) b.append(el('b', '', 'Actifs cette manche')); for (const k of l) b.append(el('span', us(k) ? 'us' : '', PERKS.find(p => p[0] === k)[1]));
 }
 /* Sixième sens : un cœur qui bat de plus en plus vite. */
 function sixieme(m, dt) {
@@ -147,7 +147,7 @@ const E = {
   },
   swing(a, e, rep) { if (!e) return; e.kick = 1; Snd.at('draw', e.x, e.y + .4, e.z, { g: .5, rate: 1.5 }); if (rep) return; const o = [e.x, e.y + .35, e.z], d = [Math.sin(e.yaw), 0, Math.cos(e.yaw)]; impB = 1; impacts(o, [o[0] + d[0] * 1.35, o[1], o[2] + d[2] * 1.35], false); },
   proj(a, e, rep) { if (rep) return; const q = { w: a[1], x: a[2], y: a[3], z: a[4], vx: a[5], vy: a[6], vz: a[7], own: e || null, t: WP[a[1]]?.fuse || 4 }; G.projs.push(q); if (e) e.rev = Math.max(e.rev, 5); const v = Math.hypot(a[5], a[6], a[7]) || 1, d = [a[5] / v, a[6] / v, a[7] / v]; if (a[1] === 7) { Snd.shot(7, a[2], a[3], a[4], e === G.me); fx.muzzle([a[2], a[3], a[4]], d, 7); for (let i = 0; i < 9; i++) fx.sm.put({ x: a[2] - d[0] * .7, y: a[3], z: a[4] - d[2] * .7, vx: -d[0] * (2 + i * .5), vy: .3, vz: -d[2] * (2 + i * .5), life: 1.6 + Math.random(), s0: .1, s1: .6, c: [.55, .53, .5], a: .45, drag: 2.6 }); } else if (a[1] === 9) { Snd.shot(9, a[2], a[3], a[4], e === G.me); fx.muzzle([a[2], a[3], a[4]], d, 9); if (e) e.kick = 1; } else Snd.at('pin', a[2], a[3], a[4], { g: .7 }); },
-  boom(a) { const [g, , d] = near(a[0], a[2]); fx.boom(...a); Snd.boom(...a); phys.blast(a[0], a[1], a[2], 6, 11); S.shake = Math.min(1.3, 7 / (d + 3)); const k = W.map.dedans || W.map.eau ? W.map.dust : W.map.snow ? '#e8eef4' : '#4f3d2a'; for (let i = 0; i < 16; i++) { const r = Math.random() * 6.28, v = 2 + Math.random() * 5, s = .03 + Math.random() * .07; phys.add('rock', s, s * .7, s, [a[0] + Math.sin(r) * .3, .12, a[2] + Math.cos(r) * .3], new THREE.Quaternion().random(), k, W.map.dedans ? LAY.smooth : W.map.eau ? LAY.soil : W.map.snow ? LAY.snow : LAY.soil, [Math.sin(r) * v, 3 + Math.random() * 5, Math.cos(r) * v], [v, 0, v], 16); } flutter(6, a[0], a[2], 22); if (G.mode === 'client') { const q = G.projs.filter(q => Math.hypot(q.x - a[0], q.z - a[2]) < 3.5).sort((x, y) => x.t - y.t)[0]; if (q) G.projs.splice(G.projs.indexOf(q), 1); } },
+  boom(a) { const [g, , d] = near(a[0], a[2]); fx.boom(...a); Snd.boom(...a); phys.blast(a[0], a[1], a[2], 6, 11); S.shake = Math.min(1.3, 7 / (d + 3)); const k = W.map.dedans || W.map.eau || W.map.astre ? W.map.dust : W.map.snow ? '#e8eef4' : '#4f3d2a'; for (let i = 0; i < 16; i++) { const r = Math.random() * 6.28, v = 2 + Math.random() * 5, s = .03 + Math.random() * .07; phys.add('rock', s, s * .7, s, [a[0] + Math.sin(r) * .3, .12, a[2] + Math.cos(r) * .3], new THREE.Quaternion().random(), k, W.map.dedans ? LAY.smooth : W.map.eau ? LAY.soil : W.map.snow ? LAY.snow : LAY.soil, [Math.sin(r) * v, 3 + Math.random() * 5, Math.cos(r) * v], [v, 0, v], 16); } flutter(6, a[0], a[2], 22); if (G.mode === 'client') { const q = G.projs.filter(q => Math.hypot(q.x - a[0], q.z - a[2]) < 3.5).sort((x, y) => x.t - y.t)[0]; if (q) G.projs.splice(G.projs.indexOf(q), 1); } },
   hit(a, e, rep) { if (!e) return; fx.feathers(e.x, e.y + .4, e.z, BREEDS[e.breed].c, a[4] ? 2 : a[3] ? 9 : 5); if (a[4]) { Snd.at('im', e.x, e.y + .4, e.z, { g: .8, rate: 1.25 }); fx.sparks(e.x, e.y + .4, e.z, 6, 3); if (e === G.me && !rep) setTimeout(() => { if (!(G.me?.arm > 0) && !S.kevT) { S.kevT = 1; tip('Ton kevlar est détruit !', 3); } }, 150); } Snd.at('fw', e.x, e.y + .4, e.z, { g: .28, rate: .7 }); if (rep) return; const by = G.ents[a[2]]; if (e === G.me) { S.dmg = 1; Snd.ui('sq', .5); S.shake = Math.max(S.shake || 0, .3); } else if (Math.random() < .6) Snd.at('sq', e.x, e.y + .5, e.z, { g: .6 }); if (by === G.me && e !== G.me) { S.hitT = .22; $('hitm').classList.toggle('hd', !!a[3]); Snd.hit(a[3]); } },
   kill(a, v, rep) {
     const by = G.ents[a[1]]; if (!v || !by) return; fx.feathers(v.x, v.y + .4, v.z, BREEDS[v.breed].c, 24); const o = [5, 7, 9].includes(a[2]) && S.bm ? S.bm : [by.x, by.y + .3, by.z], dd = by === v && !S.bm ? [0, 1, 0] : dirTo(o, [v.x, v.y + .5, v.z]), pw = { 2: 3, 3: 2.4, 4: 5.5, 5: 8, 6: 5, 7: 9, 8: 3, 9: 7.5 }[a[2]] || 3; phys.unrag(v); phys.rag(v, [dd[0] * pw + v.vx * .5, 1 + pw * .28, dd[2] * pw + v.vz * .5]); if (rep) return; Snd.at('cak', v.x, v.y + .4, v.z, { g: .55 });
@@ -437,7 +437,12 @@ E.fin = a => {
 };
 $('frj').onclick = () => { Snd.click(); S.book = {}; S.round = 0; S.repDone = false; S.endT = 0; startRound(S.cfg); menu(null); lock(); };
 $('fch').onclick = () => { Snd.click(); if (G.mode === 'host') { S.next = 'host'; text('sh', 'Partie entre amis'); } else { leave(); S.next = 'solo'; text('sh', 'Nouvelle partie'); } setupMenu(); menu('setup'); };
-$('fq').onclick = () => { leave(); menu('home'); };
+/* De la partie vers le menu principal, on demande d'abord. Échap veut dire « je reste ». */
+const chez = () => { leave(); menu('home'); };
+function sur(titre, texte, oui) { Snd.click(); if (S.view !== 'sur') S.sur = { de: S.view, oui }; text('qh', titre); text('qp', texte); menu('sur'); }
+$('qn').onclick = () => { Snd.click(); menu(S.sur?.de || (S.run ? 'pause' : 'home')); }; $('qy').onclick = () => { Snd.click(); const f = S.sur?.oui; S.sur = null; f?.(); };
+const amis = () => Net.role === 'host' && S.lobby.length > 1 ? ' C\'est toi l\'hôte : la partie s\'arrête aussi pour tes amis.' : Net.role === 'guest' ? ' Tes amis continuent sans toi.' : '';
+$('fq').onclick = () => sur('Quitter la partie ?', 'Tu reviens au menu principal. Tes points sont gardés.' + amis(), chez);
 function nextRound() { if (!isHost() || S.fin) return; if (G.phase !== 'end') closeRound(); if (S.r?.tot && S.r.n >= S.r.tot) { finish(); return; } S.repDone = false; S.rep = null; S.endT = 0; startRound(S.cfg); }
 
 /* ---------- Mode en ligne ---------- */
@@ -528,7 +533,7 @@ $('nick').oninput = e => { O.nick = clean(e.target.value); save(); };
 $('mk').onclick = () => { if (!O.nick) return err('Choisis d\'abord ton nom d\'agent.'); err(''); Net.host(); };
 $('jn').onclick = () => { if (!O.nick) return err('Choisis d\'abord ton nom d\'agent.'); const c = $('jc').value.trim(); if (c.length !== 5) return err('Le code fait 5 caractères.'); err(''); Net.join(c); };
 $('lgo').onclick = () => { S.next = 'host'; text('sh', 'Partie entre amis'); setupMenu(); menu('setup'); };
-$('lv').onclick = () => { leave(); menu('home'); }; $('res').onclick = resume; $('lea').onclick = () => { leave(); menu('home'); }; $('fs').onclick = full;
+$('lv').onclick = chez; $('res').onclick = resume; $('lea').onclick = () => sur('Quitter la partie ?', 'La manche en cours s\'arrête pour toi. Tes points déjà gagnés sont gardés.' + amis(), chez); $('fs').onclick = full;
 text('ver', 'Version ' + VERSION);
 $('quit').onclick = () => { if (!native('quit')) window.close(); }; if (!window.chrome?.webview) $('quit').hidden = true;
 $('sens').value = O.sens; $('sens').oninput = e => { O.sens = +e.target.value; save(); }; $('vol').value = O.vol; $('vol').oninput = e => { O.vol = +e.target.value; Snd.volume(O.vol); save(); }; Snd.volume(O.vol); $('mus').value = O.mus; $('mus').oninput = e => { O.mus = +e.target.value; Snd.musicVol(O.mus); save(); }; Snd.musicVol(O.mus);
@@ -538,13 +543,13 @@ pick('oq', [['Légère'], ['Normale'], ['Belle']], 'q', () => { scale = 1; Objec
 function shop() {
   text('sp', fmt(O.pts)); text('spl', O.pts > 1 ? 'points' : 'point'); const b = $('shop'), act = b.contains(document.activeElement) ? document.activeElement.dataset.k : ''; b.textContent = '';
   const card = (k, i, n, sub, on) => { const o = el('button', 'op' + (S.sel && S.sel[0] === k && S.sel[1] === i ? ' sel' : '')); o.type = 'button'; o.dataset.k = k + '_' + i; o.setAttribute('aria-pressed', on); o.append(el('b', '', n), el('br'), el('span', '', sub)); o.onclick = () => choose(k, i); return o; };
-  const sec = (t, c, l) => { const g = el('div', c); g.setAttribute('role', 'group'); g.setAttribute('aria-label', t); g.append(...l); b.append(el('h3', '', t), g); };
-  const bonus = t => PERKS.map(([id, n, d, p, k], i) => { if ((k === 1) !== t) return null; const c = card(9, i, n, d + (t ? '' : ' Dure ' + k + ' manches.'), O.perk[id] > 0), v = O.perk[id]; c.append(el('i', '', !v ? pts(p) : t ? (v > 1 ? 'Prêt pour ' + v + ' manches' : 'Prêt') : 'Actif : encore ' + v + (v > 1 ? ' manches' : ' manche'))); return c; }).filter(Boolean);
-  sec('Spéciaux, pour une manche', 'g2', bonus(true)); sec('Bonus de longue durée', 'g1', bonus(false));
+  const sec = (t, c, l, note) => { const g = el('div', c); g.setAttribute('role', 'group'); g.setAttribute('aria-label', t); g.append(...l); b.append(el('h3', '', t)); if (note) b.append(el('p', 'nt', note)); b.append(g); };
+  const bonus = t => PERKS.map(([id, n, d, p, k], i) => { if ((k === 1) !== t) return null; const c = card(9, i, n, d + (t ? '' : ' Dure ' + k + ' manches.'), O.perk[id] > 0), v = O.perk[id]; c.append(el('i', '', !v ? pts(p) : t ? (v > 1 ? 'Prêt pour ' + v + ' manches' : 'Prêt pour la prochaine manche') : 'Actif : encore ' + v + (v > 1 ? ' manches' : ' manche'))); return c; }).filter(Boolean);
+  sec('Spéciaux, pour une manche', 'g2', bonus(true), 'Ils s\'activent tout seuls au début de ta prochaine manche : aucune touche à presser.'); sec('Bonus de longue durée', 'g1', bonus(false));
   [['Chapeaux', HATS], ['Lunettes', SPECS], ['Armes', GUNS], ['Cou et dos', COU]].forEach(([t, l], k) => sec(t, 'g3', l.map(([n, p], i) => { const c = card(k, i, n, O.fit[k] === i ? 'Sur toi' : O.own[k].includes(i) ? 'Débloqué' : pts(p), O.fit[k] === i); if (!O.own[k].includes(i)) c.classList.add('lk'); return c; })));
   if (act) b.querySelector(`[data-k="${act}"]`)?.focus({ preventScroll: true });
   const s = S.sel, it = s && (s[0] === 9 ? [PERKS[s[1]][1], PERKS[s[1]][3]] : KINDS[s[0]][s[1]]), miss = it ? it[1] - O.pts : 0, own = s && s[0] < 9 && O.own[s[0]].includes(s[1]); show('sbuy', !!it && !own);
-  if (it && !own) { text('sbt', miss > 0 ? 'Il te manque ' + pts(miss) + '.' : s[0] === 9 ? (PERKS[s[1]][4] > 1 ? 'Bonus actif pendant ' + PERKS[s[1]][4] + ' manches' : 'Actif pendant une manche') + (O.perk[PERKS[s[1]][0]] ? ' de plus.' : '.') : 'À toi pour toujours.'); text('sbb', it[0] + ' : ' + pts(it[1])); $('sbb').disabled = miss > 0; }
+  if (it && !own) { text('sbt', miss > 0 ? 'Il te manque ' + pts(miss) + '.' : s[0] === 9 ? (PERKS[s[1]][4] > 1 ? 'Bonus actif pendant ' + PERKS[s[1]][4] + ' manches' : 'S\'active tout seul à ta prochaine manche') + (PERKS[s[1]][4] > 1 && O.perk[PERKS[s[1]][0]] ? ' de plus.' : '.') : 'À toi pour toujours.'); text('sbb', it[0] + ' : ' + pts(it[1])); $('sbb').disabled = miss > 0; }
 }
 function choose(k, i) { Snd.click(); S.sel = [k, i]; S.try = null; if (k < 9) { const f = [...O.fit]; f[k] = i; if (O.own[k].includes(i)) wear(f); else S.try = f; } S.gunT = k === 2; shop(); }
 function wear(f) { O.fit = cleanFit(f); save(); if (Net.role === 'guest') Net.send({ k: 'fit', f: O.fit }); }

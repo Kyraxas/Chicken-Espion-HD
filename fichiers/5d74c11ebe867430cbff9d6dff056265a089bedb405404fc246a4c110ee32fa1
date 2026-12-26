@@ -1,5 +1,5 @@
 // Chicken Espion : liaison directe entre joueurs (WebRTC, via PeerJS). L'hôte fait autorité.
-export const VERSION = '2.7';
+export const VERSION = '2.7.2';
 const PRE = 'chicken-espion-hd3-', AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const cfg = () => Object.assign({ debug: 0 }, window.PEER_CFG || {});
 export const Net = {
