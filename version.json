@@ -1,9 +1,8 @@
 {
- "version": "3.9",
+ "version": "4.0",
  "date": "2026-12-26",
  "notes": [
-  "Invite tes amis Steam : dans le salon ou en pause, un bouton copie l'invitation et ouvre ta liste d'amis Steam.",
-  "Ton ami colle le message dans « Jouer entre amis » et rejoint ta partie. Avec un lien, le jeu s'ouvre tout seul dans ton salon.",
+  "Les invitations Steam et leur lien sont retirés : pour jouer entre amis, on donne simplement le code du salon, comme avant.",
   "Touche C : passe en première personne sur toutes les cartes, et rappuie pour revenir derrière ta poule.",
   "La vision nocturne se joue en première personne : tu regardes à travers tes verres, avec l'arme en main."
  ],
@@ -45,8 +44,8 @@
   },
   {
    "nom": "game.js",
-   "sha256": "7c1ffcfc39a98d84fd1a3e3cfa84365abee917645cb68363d36d91c845a762f4",
-   "taille": 124586
+   "sha256": "563fd812ed785c00df53af104810d7b94005977b7e4fd6beadaf8c0cf6e11551",
+   "taille": 121119
   },
   {
    "nom": "geo.js",
@@ -65,8 +64,8 @@
   },
   {
    "nom": "index.html",
-   "sha256": "0af5dabdf77862f7c5022d06c661ebf69cc468d41ab299373ab4d073d9f1420c",
-   "taille": 25736
+   "sha256": "44d0f5e3457932fc1983a39bd2b3aa55816ee22a3203deacff649a124a608ecf",
+   "taille": 25102
   },
   {
    "nom": "interieurs.js",
@@ -75,8 +74,8 @@
   },
   {
    "nom": "lanceur.html",
-   "sha256": "e762ce025c6b5ce08f7b88cb98a1c20e16739eb2766e55da584237a2c0b88069",
-   "taille": 6560
+   "sha256": "237f91f9da09ba631511344a9b28f32c674d7db6d00f1e6c74b26dc404858c16",
+   "taille": 6051
   },
   {
    "nom": "lave.js",
@@ -95,7 +94,7 @@
   },
   {
    "nom": "net.js",
-   "sha256": "d0be3fc580557c6f10ec7936e5b3b6311d6603eadd0cdc3db6a7bfa9ca948121",
+   "sha256": "f4d0056be0b485614c157d5d295bb5f0386a054af2ee810b45d7ffe86fdc2e61",
    "taille": 4449
   },
   {
@@ -1045,8 +1044,8 @@
   }
  ],
  "exe": {
-  "build": 2,
-  "sha256": "dd0ed8e32a676743f94564c6e3431e7b3a92977d860584e428e690d8a3877d7e",
-  "taille": 38796288
+  "build": 3,
+  "sha256": "6c0597df78582592f68e1cb9cc4e18c9e9e1d831dccd84cd454feef0bb2c9ecc",
+  "taille": 38784000
  }
 }
