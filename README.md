@@ -18,17 +18,18 @@ Il faut Windows 10 ou 11 (64 bits), et de préférence une vraie carte graphique
 
 Menu « Jouer entre amis » : une personne crée un salon et donne le code de 5 caractères, les autres le tapent. Tout le monde doit avoir la même version : en cas de doute, fermez et relancez le jeu. Les PC se parlent directement, donc chaque joueur du salon peut techniquement voir l'adresse IP des autres : ne joue qu'avec des gens que tu connais.
 
-## Quinze cartes
+## Dix-sept cartes
 
 - **Dehors :** la cour de la ferme, le verger, la ferme sous la neige, la ville du Far West, la fête du village et le moulin de l'étang.
 - **À l'intérieur :** la grande maison, les bureaux et le supermarché.
 - **Sous l'eau :** le fond de l'océan, où l'on nage, et la base sous-marine.
 - **Labyrinthes :** le champ de maïs la nuit et le temple.
 - **Ciel et espace :** la base lunaire, avec peu de gravité, et trois avions en vol.
+- **Glace :** la banquise et le palais de glace, où tout glisse sauf la neige et les tapis.
 
 Presque tout s'y casse pièce par pièce.
 
-![Les avions, la Lune, l'océan et la base sous-marine](nouvelles.jpg)
+![Les avions, la Lune, la banquise, le palais de glace, l'océan et la base sous-marine](nouvelles.jpg)
 
 ![Les cartes d'intérieur](cartes.jpg)
 
