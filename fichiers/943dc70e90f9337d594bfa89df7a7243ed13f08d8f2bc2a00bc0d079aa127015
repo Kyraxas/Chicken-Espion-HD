@@ -1,0 +1,393 @@
+// Chicken Espion : règles du jeu, physique, poules IA et agents IA.
+import { rng, clamp, topAt, botAt } from './world.js';
+import { BREEDS } from './hen.js';
+
+export const WP = [null, null,
+  { n: 'Revolver', mag: 6, dmg: 40, head: 100, rate: .36, spread: .006, rel: 1.6, loud: 30, cost: 6 },
+  { n: 'Mitraillette', mag: 30, dmg: 13, head: 24, rate: .085, spread: .026, rel: 2.1, loud: 30, auto: 1, cost: 10 },
+  { n: 'Fusil de chasse', mag: 2, pel: 9, dmg: 13, head: 17, rate: .45, spread: .062, rel: 1.9, loud: 34, cost: 3 },
+  { n: 'Œuf explosif', mag: 1, proj: 1, up: 2.4, fuse: 1.7, rate: .9, rel: .5, dmg: 130, rad: 4, speed: 11, cost: 5 },
+  { n: 'Carabine', mag: 4, dmg: 105, head: 200, rate: 1.15, spread: .0008, rel: 2.6, loud: 40, zoom: 2.6, cost: 5 },
+  { n: 'Lance-épis', mag: 1, proj: 1, rate: 1, rel: 2.6, dmg: 160, rad: 4.4, speed: 24, loud: 36, cost: 6 },
+  { n: 'Fourche', melee: 1, dmg: 130, rate: .95, range: 1.35, silent: 1 },
+  /* Part en cloche, éclate au contact d'une poule, sinon rebondit et éclate peu après. */
+  { n: 'Lance-grenades', mag: 4, proj: 1, rate: .7, rel: 3, dmg: 120, rad: 3.3, speed: 19, up: 2.3, fuse: 4, loud: 26, cost: 8 },
+];
+export const DIFF = [{ n: 'Facile', re: 1.35, er: .095, k: .55 }, { n: 'Normal', re: .85, er: .06, k: 1 }, { n: 'Difficile', re: .48, er: .036, k: 1.6 }];
+export const BOTN = ['Cocotte', 'Plumette', 'Ginette', 'Roussette', 'Couvette', 'Blanchette', 'Picorette', 'Huguette', 'Josette', 'Paulette', 'Odette', 'Suzette'];
+export const WALK = .95, RUN = 3.9, NAG = 8;
+export const G = { mode: 'menu', phase: 'menu', ents: [], me: null, corn: [], crates: [], projs: [], left: 0, diff: 1, nb: 52, W: null, panicT: 0, round: 0, corps: 0, teams: false, score: [0, 0], len: 300, drops: [], farmer: null };
+export const hooks = { onEv() { }, send() { } };
+const R = Math.random, SOLID = { post: 1, beam: 1, raft: 1, floor: 1 }, LIM = { roof: 2 }, PIERCE = { 2: [1, .55], 3: [1, .5], 4: [1, .4], 6: [3, .8] }, ang = (a, b) => { let d = (b - a) % 6.28318; if (d > 3.14159) d -= 6.28318; if (d < -3.14159) d += 6.28318; return d; };
+export { ang };
+export const isHost = () => G.mode !== 'client';
+export const alive = () => G.ents.filter(e => e.agent && !e.dead);
+
+/* ---------- Début de manche : identique chez tous les joueurs grâce à la graine ---------- */
+export function setup(r, W) {
+  G.W = W; G.teams = !!r.teams; G.score = [0, 0]; G.drops = []; G.len = r.len || 300; const rr = rng(r.seed);
+  const free = (cx, cz, s) => { for (let i = 0; i < 60; i++) { const a = rr() * 6.283, d = Math.sqrt(rr()) * s, x = cx + Math.sin(a) * d, z = cz + Math.cos(a) * d; if (W.free(x, z) && (i > 45 || W.trees.every(t => Math.hypot(t[0] - x, t[1] - z) > 1.7))) return [x, z]; } return [0, 5]; };
+  const cl = []; for (let i = 0; i < 5; i++) cl.push(free((rr() - .5) * 2 * (W.bx - 4), (rr() - .5) * 2 * (W.bz - 4), 4));
+  G.clusters = cl; G.ents = []; G.projs = []; G.panicT = 0; G.first = false; G.corps = 0;
+  for (let i = 0; i < r.nb + NAG; i++) {
+    const c = i < NAG ? cl[i % 5] : cl[Math.floor(rr() * 5)], [x, z] = free(c[0], c[1], 4.6), ag = i < NAG;
+    G.ents.push({ id: i, agent: ag, name: ag ? r.names[i] : '', breed: Math.floor(rr() * BREEDS.length), shade: (rr() - .5) * .16, x, y: 0, z, vx: 0, vy: 0, vz: 0, wx: 0, wz: 0, yaw: rr() * 6.28, pitch: 0, ground: true, flap: false, anim: 0, hp: ag ? 100 : 30, dead: false, armed: false, rev: 0, weap: 2, bino: false, st: 1, ctrl: 'ai', kills: 0, inno: 0, place: 0, cd: 0, rel: 0, kick: 0, has: [0, 0, 1, 0, 0, 0, 0, 0, 0, 0], mag: WP.map(w => w?.mag || 0), grain: 12, heads: 0, pts: 0, team: ag && r.teams ? i % 2 : -1, resp: 0, xmas: W.map.snow && rr() < .5, ai: { s: 'idle', t: rr() * 3, cl: i % 5, pan: 0, pd: 0, fly: 0 } });
+  }
+  G.corn = []; for (let i = 0; i < 90; i++) { const c = free(cl[i % 5][0], cl[i % 5][1], 4.8); G.corn.push({ x: c[0], z: c[1], on: true }); }
+  const ws = [3, 3, 4, 4, 5, 5, 6, 6, 7, 8, 8, 9, 9]; for (let i = ws.length - 1; i > 0; i--) { const j = Math.floor(rr() * (i + 1));[ws[i], ws[j]] = [ws[j], ws[i]]; }
+  G.crates = ws.map(w => { let p; for (let k = 0; k < 30; k++) { p = free(0, 0, Math.min(W.bx, W.bz) * 1.15); if (G.crates0?.every(q => Math.hypot(q[0] - p[0], q[1] - p[1]) > 5.5) ?? true) break; } (G.crates0 = G.crates0 || []).push(p); const c = { x: p[0], z: p[1], w, open: false, ry: Math.floor(rr() * 4) * 1.5708 + .2, pr: 0 }; c.col = { x0: c.x - .19, x1: c.x + .19, y0: 0, y1: .37, z0: c.z - .19, z1: c.z + .19 }; W.cols.push(c.col); return c; });
+  G.crates0 = null;
+  const f = free(0, 0, 9); G.farmer = { x: f[0], z: f[1], yaw: 0, s: 0, t: 6 + rr() * 8, tx: f[0], tz: f[1], col: { x0: 0, x1: 0, y0: 0, y1: 1.85, z0: 0, z1: 0, farmer: 1 } }; W.cols.push(G.farmer.col); farmCol(); G.fall = []; G.extra = []; group(W);
+}
+/* On range les murs par bâtiment : un rayon qui rate la grange n'essaie pas ses 200 planches. */
+function group(W) { const m = new Map(); W.one = []; for (const c of W.cols) { const p = c.prop; if (p && p.cols.length > 12) { let g = m.get(p); if (!g) m.set(p, g = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9, z0: 1e9, z1: -1e9, l: [] }); for (const a of ['x', 'y', 'z']) { g[a + 0] = Math.min(g[a + 0], c[a + 0]); g[a + 1] = Math.max(g[a + 1], c[a + 1]); } g.l.push(c); } else W.one.push(c); } W.gr = [...m.values()]; }
+const farmCol = () => { const f = G.farmer, c = f.col; c.x0 = f.x - .24; c.x1 = f.x + .24; c.z0 = f.z - .24; c.z1 = f.z + .24; };
+/* Le fermier : il se promène, lance du grain, et se cache dès qu'il entend un coup de feu. s : 0 debout, 1 marche, 2 lance, 3 à l'abri */
+function farm(dt) {
+  const f = G.farmer, W = G.W; f.t -= dt;
+  if (G.panicT > 4.5 && f.s !== 3) { f.s = 3; f.t = 5 + R() * 3; }
+  if (f.s === 1) {
+    const dx = f.tx - f.x, dz = f.tz - f.z, d = Math.hypot(dx, dz); f.yaw += clamp(ang(f.yaw, Math.atan2(dx, dz)), -4 * dt, 4 * dt);
+    const nx = f.x + Math.sin(f.yaw) * 1.15 * dt, nz = f.z + Math.cos(f.yaw) * 1.15 * dt; f.col.off = true; const ok = W.free(nx, nz, .38); f.col.off = false;
+    if (ok) { f.x = nx; f.z = nz; } if (!ok || d < .3 || f.t <= 0) { f.s = R() < .6 && G.panicT <= 0 ? 2 : 0; f.t = f.s === 2 ? 1.5 : 1 + R() * 3; f.done = 0; }
+  } else if (f.s === 2) { if (!f.done && f.t < .8) { f.done = 1; hostAct(G.ents.find(e => !e.dead) || G.ents[0], 'crumb', [f.x + Math.sin(f.yaw) * 1.5, f.z + Math.cos(f.yaw) * 1.5, 1]); } if (f.t <= 0) { f.s = 0; f.t = 5 + R() * 6; } }
+  else if (f.t <= 0) { f.s = 1; f.t = 12; for (let i = 0; i < 20; i++) { const g = R() * 6.28, d = 4 + R() * 9; f.tx = f.x + Math.sin(g) * d; f.tz = f.z + Math.cos(g) * d; if (W.free(f.tx, f.tz, .5)) break; } }
+  farmCol();
+}
+export const mkBot = e => { e.ctrl = 'bot'; e.bot = { sus: {}, tk: R() * .2, mode: 'hen', t: 0, tg: null, vis: false, lost: 0, str: 1, st: 0, brave: .85 + R() * .5, crate: null, cp: 0, cool: G.teams ? 3 + R() * 6 : 12 + R() * 34 }; };
+
+/* ---------- Physique ---------- */
+/* Sous l'eau tout tombe doucement et on nage plus longtemps. Dans un labyrinthe, on ne vole pas par-dessus les murs. */
+export const poids = () => G.W?.map.nage ? 5 : 9.5;
+export function step(e, dt) {
+  const nage = G.W.map.nage, vol = G.W.map.vol;
+  const sp = Math.hypot(e.wx, e.wz), k = 1 - Math.exp(-(e.ground ? 13 : 4.5) * dt);
+  e.vx += (e.wx - e.vx) * k; e.vz += (e.wz - e.vz) * k;
+  if (e.flap && e.st > 0) { e.vy += ((nage ? 2.2 : 2.7) - e.vy) * Math.min(1, dt * 7); e.st = Math.max(0, e.st - dt / (nage ? 6 : 2.7)); e.ground = false; }
+  else { e.flap = false; e.vy = nage ? Math.max(-1.15, e.vy - 4 * dt) : Math.max(-2.7, e.vy - 9.5 * dt); if (e.ground && sp < 2) e.st = Math.min(1, e.st + dt * .32); }
+  if (vol && e.y > vol && e.vy > 0) e.vy = 0;
+  if (sp > .1 && !e.armed && e.anim !== 5) { const d = ang(e.yaw, Math.atan2(e.wx, e.wz)); e.yaw += clamp(d, -8 * dt, 8 * dt); }
+  const n = Math.ceil(Math.hypot(e.vx, e.vy, e.vz) * dt / .14) || 1;
+  for (let i = 0; i < n; i++) { e.x += e.vx * dt / n; e.y += e.vy * dt / n; e.z += e.vz * dt / n; collide(e, dt / n); }
+}
+function collide(e, dt) {
+  const r = .19, h = .62, W = G.W; let g = 0; e.hitw = false;
+  const test = c => {
+    if (c.off || e.x <= c.x0 - r || e.x >= c.x1 + r || e.z <= c.z0 - r || e.z >= c.z1 + r) return;
+    const cx = clamp(e.x, c.x0, c.x1), cz = clamp(e.z, c.z0, c.z1), top = topAt(c, cx, cz), bot = botAt(c, cx, cz);
+    if (e.y >= top - .27) { if (top > g && e.x > c.x0 - .11 && e.x < c.x1 + .11 && e.z > c.z0 - .11 && e.z < c.z1 + .11) g = top; return; }
+    if (e.y + h <= bot) return;
+    if (bot > e.y + .36 && !e.ground) { if (e.vy > 0) e.vy = 0; e.y = Math.max(0, bot - h); return; }
+    const a = e.x - c.x0 + r, b = c.x1 + r - e.x, p = e.z - c.z0 + r, q = c.z1 + r - e.z, m = Math.min(a, b, p, q); e.hitw = true;
+    if (m === a) { e.x = c.x0 - r; if (e.vx > 0) e.vx = 0; } else if (m === b) { e.x = c.x1 + r; if (e.vx < 0) e.vx = 0; }
+    else if (m === p) { e.z = c.z0 - r; if (e.vz > 0) e.vz = 0; } else { e.z = c.z1 + r; if (e.vz < 0) e.vz = 0; }
+  };
+  for (const c of W.one) test(c); for (const q of W.gr) if (e.x > q.x0 - .4 && e.x < q.x1 + .4 && e.z > q.z0 - .4 && e.z < q.z1 + .4) for (const c of q.l) test(c);
+  const bx = W.bx + .5, bz = W.bz + .5; if (Math.abs(e.x) > bx) { e.x = Math.sign(e.x) * bx; e.vx = 0; e.hitw = true; } if (Math.abs(e.z) > bz) { e.z = Math.sign(e.z) * bz; e.vz = 0; e.hitw = true; }
+  if (e.y < g) { e.y = Math.min(g, e.y + dt * 5 + (g - e.y) * .35); if (e.vy <= 0) { e.vy = 0; e.ground = true; } }
+  else if (e.vy <= 0 && (e.y <= g + .002 || (e.ground && e.y - g < .27))) { e.y = g; e.vy = 0; e.ground = true; }
+  else e.ground = false;
+}
+
+/* ---------- Lancers de rayon ---------- */
+const slab = (o, d, c, best) => { let t0 = 0, t1 = best; for (let i = 0; i < 3; i++) { const lo = i === 0 ? c.x0 : i === 1 ? c.y0 : c.z0, hi = i === 0 ? c.x1 : i === 1 ? c.y1 : c.z1; if (Math.abs(d[i]) < 1e-7) { if (o[i] < lo || o[i] > hi) return false; } else { let a = (lo - o[i]) / d[i], b = (hi - o[i]) / d[i]; if (a > b) [a, b] = [b, a]; if (a > t0) t0 = a; if (b < t1) t1 = b; if (t0 > t1) return false; } } return true; };
+/* Face touchée et matière */
+export function nrm(c, p) {
+  if (c.ground) return [0, 1, 0]; if (c.ax) { const L = c.ax === 'x' ? c.x1 - c.x0 : c.z1 - c.z0, s = (c.hb - c.ha) / L, n = norm(c.ax === 'x' ? [-s, 1, 0] : [0, 1, -s]); return p[1] > (topAt(c, p[0], p[2]) + botAt(c, p[0], p[2])) / 2 ? n : n.map(v => -v); }
+  const q = [[p[0] - c.x0, [-1, 0, 0]], [c.x1 - p[0], [1, 0, 0]], [p[1] - c.y0, [0, -1, 0]], [c.y1 - p[1], [0, 1, 0]], [p[2] - c.z0, [0, 0, -1]], [c.z1 - p[2], [0, 0, 1]]]; let b = q[0]; for (const k of q) if (Math.abs(k[0]) < Math.abs(b[0])) b = k; return b[1];
+}
+export const matOf = c => c.ground ? G.W.map.sol || (G.W.map.snow ? 'snow' : 'dirt') : c.metal ? 'metal' : c.stone ? 'stone' : c.hay || c.prop?.snd === 'hay' ? 'hay' : c.snowy ? 'snow' : 'wood';
+export const thin = c => !!(c.part && c.part.alive && !SOLID[c.part.k] && !c.metal);
+export function ray(o, d, max, soft) {
+  let best = max, hit = null;
+  if (d[1] < 0) { const t = -o[1] / d[1]; if (t < best) { best = t; hit = { ground: 1 }; } }
+  const W = G.W, test = c => {
+    if (c.off || (soft && c.glass)) return; let t0 = -1e9, t1 = 1e9;
+    for (let i = 0; i < 3; i++) { const lo = i === 0 ? c.x0 : i === 1 ? c.y0 : c.z0, hi = i === 0 ? c.x1 : i === 1 ? c.y1 : c.z1; if (Math.abs(d[i]) < 1e-7) { if (o[i] < lo || o[i] > hi) return; } else { let a = (lo - o[i]) / d[i], b = (hi - o[i]) / d[i]; if (a > b) [a, b] = [b, a]; if (a > t0) t0 = a; if (b < t1) t1 = b; if (t0 > t1) return; } }
+    if (t1 < 0 || t0 > best) return;
+    if (c.ax) { const s = Math.max(t0, 0), f = Math.min(t1, best); for (let i = 0; i <= 16; i++) { const t = s + (f - s) * i / 16, x = o[0] + d[0] * t, y = o[1] + d[1] * t, z = o[2] + d[2] * t; if (y <= topAt(c, x, z) && y >= botAt(c, x, z)) { if (t < best) { best = t; hit = c; } return; } } return; }
+    if (t0 < 0) return; best = t0; hit = c;
+  };
+  for (const c of W.one) if (!c.soft || soft) test(c); for (const g of W.gr) if (slab(o, d, g, best)) for (const c of g.l) test(c); if (soft) for (const c of W.soft) test(c);
+  return { t: best, c: hit };
+}
+const sph = (o, d, x, y, z, r) => { const a = x - o[0], b = y - o[1], c = z - o[2], p = a * d[0] + b * d[1] + c * d[2]; if (p < 0) return -1; const q = a * a + b * b + c * c - p * p; return q > r * r ? -1 : Math.max(0, p - Math.sqrt(r * r - q)); };
+export function rayEnts(o, d, max, self) {
+  let t = max, e = null, head = false;
+  for (const v of G.ents) {
+    if (v.dead || v === self) continue; const s = v.anim === 3 ? .16 : 0, pk = v.anim === 1;
+    const b = sph(o, d, v.x, v.y + .35 - s, v.z, .24); if (b >= 0 && b < t) { t = b; e = v; head = false; }
+    const f = pk ? .4 : .22, h = sph(o, d, v.x + Math.sin(v.yaw) * f, v.y + (pk ? .2 : .67) - s, v.z + Math.cos(v.yaw) * f, .115); if (h >= 0 && h < t) { t = h; e = v; head = true; }
+  }
+  return { t, e, head };
+}
+export const eye = e => [e.x + Math.sin(e.yaw) * .12, e.y + .64 - (e.anim === 3 ? .16 : 0), e.z + Math.cos(e.yaw) * .12];
+export const muzzle = e => [e.x + Math.sin(e.yaw) * .42 - Math.cos(e.yaw) * .24, e.y + .42, e.z + Math.cos(e.yaw) * .42 + Math.sin(e.yaw) * .24];
+const norm = v => { const l = Math.hypot(...v) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+export const dirTo = (a, b) => norm([b[0] - a[0], b[1] - a[1], b[2] - a[2]]);
+export function los(a, b) { const d = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); return ray(a, dirTo(a, b), d - .05, true).c === null; }
+const jit = (d, s) => norm([d[0] + (R() + R() - 1) * s, d[1] + (R() + R() - 1) * s, d[2] + (R() + R() - 1) * s]);
+
+/* ---------- Armes ---------- */
+export function reload(e) { const q = WP[e.weap]; if (!q?.mag || e.rel > 0 || e.mag[e.weap] >= q.mag || (e.grain <= 0 && e.ctrl !== 'bot')) return false; e.rel = q.rel; return true; }
+export function gunTick(e, dt) {
+  e.cd = Math.max(0, e.cd - dt); e.kick = Math.max(0, e.kick - dt * 5);
+  if (e.rel > 0 && (e.rel -= dt) <= 0) { const w = e.weap, q = WP[w], per = q.mag / q.cost; e.rel = 0; if (e.ctrl === 'bot') e.mag[w] = q.mag; else { const n = Math.min(q.mag - e.mag[w], Math.max(1, Math.floor(e.grain * per))); e.mag[w] += n; e.grain = Math.max(0, e.grain - Math.ceil(n / per)); } }
+}
+export function fire(e, o, d) {
+  const w = e.weap, q = WP[w]; if (e.cd > 0 || e.rel > 0 || e.dead || G.phase !== 'play') return false;
+  if (q.melee) { e.cd = q.rate; melee(e, w); return true; }
+  if (e.mag[w] <= 0) { reload(e); return false; }
+  e.mag[w]--; e.cd = q.rate; e.kick = 1; e.rev = Math.max(e.rev, 5);
+  if (q.proj) { const v = [d[0] * q.speed, d[1] * q.speed + (q.up || 0), d[2] * q.speed]; act(e, 'proj', [w, ...o.map(r2), ...v.map(r2)]); if (e.mag[w] <= 0) reload(e); return true; }
+  const hits = {}, props = {}, ends = [], [PN, PK] = PIERCE[w] || [0, 1];
+  for (let i = 0; i < (q.pel || 1); i++) {
+    const k = jit(d, q.spread * (e.moveSp > 1 ? 1.8 : 1)); let f = o, pw = 1, left = 90, end;
+    for (let n = 0; n < 5; n++) { // une balle traverse les planches fines en perdant de la force
+      const a = ray(f, k, left), b = rayEnts(f, k, a.t, e), t = Math.min(a.t, b.t); end = [f[0] + k[0] * t, f[1] + k[1] * t, f[2] + k[2] * t];
+      if (b.e) { const h = hits[b.e.id] = hits[b.e.id] || [b.e.id, 0, 0]; h[1] += (b.head ? q.head : q.dmg) * pw; if (b.head) h[2] = 1; break; }
+      if (!a.c || a.c.ground) break; tally(props, a.c, (w === 4 ? 21 : Math.min(q.dmg, 95)) * pw, end); if (!thin(a.c) || n >= PN) break;
+      pw *= PK; f = [end[0] + k[0] * .13, end[1] + k[1] * .13, end[2] + k[2] * .13]; left -= t + .13; if (left < .2) break;
+    }
+    ends.push(end.map(r2));
+  }
+  act(e, 'shot', [w, ends, Object.values(hits), Object.values(props)]);
+  if (e.mag[w] <= 0) reload(e);
+  return true;
+}
+const r2 = v => Math.round(v * 100) / 100;
+/* Dégâts au décor : 1 = une pièce précise d'un bâtiment, 0 = un objet entier. */
+function tally(o, c, dmg, p) { const pr = c.prop; if (!pr || pr.dead) return; let id = pr.i, k = 0; if (pr.mode === 'build') { let q = c.part; if (!q?.alive) { let b = 1e9; q = null; for (const x of pr.parts) if (x.alive) { const d = Math.hypot(x.c[0] - p[0], x.c[1] - p[1], x.c[2] - p[2]); if (d < b) { b = d; q = x; } } } if (!q) return; k = 1; id = q.id; } const h = o[k + '_' + id] = o[k + '_' + id] || [k, id, 0, ...p.map(r2)]; h[2] = r2(h[2] + dmg); }
+export function melee(e, w) {
+  const q = WP[w], hits = [], props = []; let bd = q.range, be = null;
+  for (const v of G.ents) { if (v === e || v.dead || Math.abs(v.y - e.y) > .7) continue; const dx = v.x - e.x, dz = v.z - e.z, d = Math.hypot(dx, dz); if (d < bd && Math.abs(ang(e.yaw, Math.atan2(dx, dz))) < .85) { bd = d; be = v; } }
+  if (be) hits.push([be.id, q.dmg, 0]);
+  else { const o = [e.x, e.y + .35, e.z], a = ray(o, [Math.sin(e.yaw), 0, Math.cos(e.yaw)], q.range); if (a.c) tally(props, a.c, w === 8 ? 48 : 6, [o[0] + Math.sin(e.yaw) * a.t, o[1], o[2] + Math.cos(e.yaw) * a.t]); }
+  if (w === 8) e.rev = Math.max(e.rev, 2.5);
+  act(e, 'melee', [w, hits, Object.values(props)]);
+}
+
+/* ---------- Actions : appliquées par l'hôte, demandées par les invités ---------- */
+export function act(e, t, a) { if (G.mode === 'client') { hooks.onEv(...predict(e, t, a)); hooks.send(t, a); } else hostAct(e, t, a); }
+const predict = (e, t, a) => t === 'shot' ? ['shot', [e.id, a[0], a[1]], 1] : t === 'melee' ? ['swing', [e.id, a[0]], 1] : t === 'coo' ? ['coo', [e.id], 1] : ['none', [], 1];
+export const ev = (t, a) => hooks.onEv(t, a, 0);
+export function hostAct(e, t, a) {
+  if (!e || e.dead) return;
+  if (t === 'shot') { const [w, ends, hits, props] = a, q = WP[w]; if (G.phase !== 'play' || !q) return; e.rev = Math.max(e.rev, 5); ev('shot', [e.id, w, ends]); hits.forEach(h => hurt(G.ents[h[0]], clamp(h[1], 0, 250), e, w, h[2])); props.forEach(p => harm(p, e, w, 200)); panic(e.x, e.z, q.loud); G.lastShot = { e, t: 1.5 }; }
+  else if (t === 'melee') { const [w, hits, props] = a; ev('swing', [e.id, w]); if (G.phase !== 'play') return; hits.forEach(h => { const v = G.ents[h[0]]; hurt(v, clamp(h[1], 0, 140), e, w, 0); if (v) panic(v.x, v.z, 2.2); }); props.forEach(p => harm(p, e, w, 60)); }
+  else if (t === 'proj') { if (G.phase !== 'play' || !WP[a[0]]?.proj) return; const p = { w: a[0], x: a[1], y: a[2], z: a[3], vx: a[4], vy: a[5], vz: a[6], own: e, t: WP[a[0]].fuse || 4 }; e.rev = Math.max(e.rev, 5); ev('proj', [e.id, ...a]); if (WP[a[0]].loud) panic(e.x, e.z, WP[a[0]].loud); return p; }
+  else if (t === 'eat') { const c = G.corn[a[0]]; if (c?.on) { c.on = false; e.hp = Math.min(100, e.hp + 6); } }
+  else if (t === 'crate') { const c = G.crates[a[0]]; if (c && !c.open) ev('crate', [a[0], e.id, c.w]); }
+  else if (t === 'pick') { const d = G.drops.find(d => d.id === a[0]); if (d && d.on) ev('pick', [d.id, e.id, d.w]); }
+  else if (t === 'coo') { ev('coo', [e.id]); G.ents.forEach(n => { if (n.ctrl === 'ai' && !n.dead && Math.hypot(n.x - e.x, n.z - e.z) < 5 && R() < .22) setTimeout(() => !n.dead && G.ents[n.id] === n && ev('coo', [n.id]), 300 + R() * 1200); }); }
+  else if (t === 'crumb') { ev('crumb', [r2(a[0]), r2(a[1]), a[2] ? 1 : 0]); let n = 0; const mx = a[2] ? 20 : 9, md = a[2] ? 17 : 11; G.ents.filter(q => q.ctrl === 'ai' && !q.dead && q.ai.pan <= 0).sort((p, q) => Math.hypot(p.x - a[0], p.z - a[1]) - Math.hypot(q.x - a[0], q.z - a[1])).forEach(q => { if (n < mx && Math.hypot(q.x - a[0], q.z - a[1]) < md && R() < .85) { n++; const g = R() * 6.28, d = .25 + R() * (a[2] ? 1.4 : .7); Object.assign(q.ai, { s: 'walk', tx: a[0] + Math.sin(g) * d, tz: a[1] + Math.cos(g) * d, t: 14, sp: WALK * (1.05 + R() * .5) }); } }); }
+}
+/* ---------- Armes au sol ---------- */
+/* Hauteur de ce qui porte un objet posé en x, z, sans remonter au-dessus de y. */
+export function under(x, z, y) {
+  let g = 0; const t = c => { if (c.off || c.soft || c.farmer || x < c.x0 || x > c.x1 || z < c.z0 || z > c.z1) return; const h = topAt(c, x, z); if (h <= y + .3 && h > g) g = h; };
+  for (const c of G.W.one) t(c); for (const q of G.W.gr) if (x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1) for (const c of q.l) t(c); return g;
+}
+/* Une arme qui tomberait sur un toit ou un silo glisse jusqu'au sol le plus proche : elle reste toujours à portée de bec. */
+function landing(v) {
+  if (under(v.x, v.z, v.y) < (G.W.nav ? .3 : .9)) return [];
+  for (let r = .6; r < 16; r += .5) for (let i = 0, n = Math.ceil(r * 5); i < n; i++) { const a = i / n * 6.283 + r, x = v.x + Math.sin(a) * r, z = v.z + Math.cos(a) * r; if (Math.abs(x) < G.W.bx - .4 && Math.abs(z) < G.W.bz - .4 && G.W.free(x, z) && under(x, z, G.W.H ? G.W.H - .6 : 9) < .3) return [r2(x), r2(z)]; }
+  return [];
+}
+/* Les armes tombent, y compris quand ce qui les portait est détruit. */
+export function dropTick(dt) {
+  for (const d of G.drops) {
+    if (!d.on) continue; if (d.lx !== undefined) { if (d.t === undefined) Object.assign(d, { t: 0, x0: d.x, y0: d.y, z0: d.z, T: .45 + Math.hypot(d.lx - d.x, d.lz - d.z) * .1 + d.y * .06 }); d.t = Math.min(1, d.t + dt / d.T); const k = d.t; d.x = d.x0 + (d.lx - d.x0) * k; d.z = d.z0 + (d.lz - d.z0) * k; d.y = d.y0 * (1 - k * k) + 3.2 * k * (1 - k); if (k >= 1) { d.lx = undefined; d.y = 0; d.vy = 0; hooks.land?.(d); } continue; }
+    const g = under(d.x, d.z, d.y); if (d.y > g + .005) { d.vy = (d.vy || 0) - 9.8 * dt; d.y += d.vy * dt; if (d.y <= g) { d.y = g; if (d.vy < -1) hooks.land?.(d); d.vy = 0; } } else if (d.y < g) d.y = g;
+  }
+}
+export function give(e, w) { if (e.has[w]) e.grain += WP[w].cost || 4; else { e.has[w] = 1; e.mag[w] = WP[w].mag || 0; } }
+export function hurt(v, dmg, by, w, head) {
+  if (!v || v.dead || G.phase !== 'play' || (G.teams && v !== by && v.team >= 0 && v.team === by.team)) return; v.hp -= dmg; ev('hit', [v.id, Math.round(dmg), by.id, head ? 1 : 0]);
+  if (v.bot && by !== v && v.hp > 0) { v.bot.sus[by.id] = 1.7; v.bot.hurt = 1; }
+  if (v.hp > 0) return;
+  v.dead = true; v.anim = 6; v.armed = false; v.bino = false; v.wx = v.wz = 0; v.flap = false; v.hp = 0;
+  const n = alive().length; if (v.agent) {
+    v.place = n + 1; v.deaths = (v.deaths || 0) + 1; v.resp = G.teams ? 4 : 0;
+    if (by !== v) { by.kills++; by.pts += 100; if (head) { by.heads++; by.pts += 50; } if (G.teams) G.score[by.team]++; }
+    const best = v.bot ? [7, 9, 6, 4, 3, 8, 5].find(q => v.has[q]) || 2 : v.weap > 1 ? v.weap : 2; ev('drop', [G.dropId = (G.dropId || 0) + 1, r2(v.x), r2(v.y), r2(v.z), best, ...landing(v)]);
+  } else { v.resp = G.teams ? 14 : 0; by.inno++; by.pts -= 50; if (G.teams && by.team >= 0) G.score[by.team]--; }
+  ev('kill', [v.id, by.id, w, head ? 1 : 0, v.place]);
+  if (v.agent && n <= 1 && !G.teams) endRound();
+}
+
+/* ---------- Destruction : chaque planche a ses points de vie, et ce qui n'est plus tenu tombe ---------- */
+const hash = i => (Math.imul(i + 7, 2654435761) >>> 0) / 4294967296;
+export const fallT = (p, o) => Math.min(1.1, Math.hypot(p.c[0] - o[0], p.c[1] - o[1], p.c[2] - o[2]) * .085) + hash(p.id) * .3;
+function harm(p, by, w, max) { if (!Array.isArray(p)) return; const dmg = clamp(+p[2] || 0, 0, max), o = [p[3], p[4], p[5]].map(v => +v || 0); if (p[0] === 1) { const q = G.W.parts[p[1]]; if (q?.alive && q.pr.mode === 'build' && (q.hp -= dmg) <= 0) breakParts([q], by, w, o, { 4: 6, 6: 5, 8: 3 }[w] || 3.4, dirTo([by.x, by.y + .5, by.z], o)); } else hurtProp(p[1], dmg, by, w); }
+function unheld(pr, gone) { // on part du sol et on remonte de pièce en pièce
+  const q = []; for (const p of pr.parts) { p.hop = 99; if (p.anc && p.alive && !gone.has(p)) { p.hop = 0; q.push(p); } }
+  for (let i = 0; i < q.length; i++) { const p = q[i]; for (const n of p.adj) { if (!n.alive || gone.has(n)) continue; const h = SOLID[n.k] ? p.hop : p.hop + 1; if (h < n.hop && h <= (LIM[n.k] || 6)) { n.hop = h; q.push(n); } } }
+  return pr.parts.filter(p => p.alive && !gone.has(p) && p.hop === 99);
+}
+export { unheld };
+export function breakParts(list, by, w, o, f, dir) {
+  const m = new Map(), ids = [], falls = []; let big = -1; for (const p of list) if (p.alive) { m.has(p.pr) ? m.get(p.pr).push(p) : m.set(p.pr, [p]); }
+  for (const [pr, l] of m) {
+    const gone = new Set(l), dropAll = t => { big = pr.i; for (const p of pr.parts) if (p.alive && !gone.has(p) && t(p)) { gone.add(p); falls.push(p); } }; l.forEach(p => ids.push(p.id));
+    if (pr.kind === 'barn') for (const s of [0, 1]) { if (pr.down[s]) continue; let v = 0; for (const p of pr.parts) if (p.alive && !gone.has(p) && (p.l[0] > 0 ? 1 : 0) === s) v += p.k === 'post' ? 4 : p.k === 'low' ? 1 : 0; if (v < pr.sup[s] * .56) { pr.down[s] = true; dropAll(p => (s ? p.l[0] > -.25 : p.l[0] < .25) && !(p.k === 'low' && hash(p.id) > .4) && !(p.k === 'post' && hash(p.id) > .55)); } }
+    else if ((pr.kind === 'coop' || pr.kind === 'hut') && !pr.down && pr.parts.filter(p => p.k === 'post' && p.alive && !gone.has(p)).length < (pr.need || 3)) { pr.down = true; dropAll(p => p.k !== 'post'); }
+    for (const p of unheld(pr, gone)) falls.push(p);
+  }
+  if (!ids.length) return; const p0 = o.map(r2);
+  for (const p of falls) if (p.k === 'roof' || p.k === 'raft' || p.k === 'beam' || p.k === 'tank' || p.k === 'floor') G.fall.push({ t: fallT(p, p0) + Math.sqrt(Math.max(.1, p.bb[1] - .4) / 4.9), b: [p.bb[0], p.bb[2], p.bb[3], p.bb[5], p.bb[4]], d: p.k === 'roof' ? 26 : 48, by, w });
+  ev('brk', [ids, falls.map(p => p.id), p0, f, dir ? dir.map(r2) : 0, by.id, w, big]); if (big >= 0) panic(o[0], o[2], 28);
+}
+/* Ce qui tombe assomme ce qu'il y a dessous. */
+function falling(dt) {
+  if (!G.fall.length) return; for (const f of G.fall) { f.t -= dt; if (f.t > 0) continue; for (const v of G.ents) if (!v.dead && v.x > f.b[0] && v.x < f.b[2] && v.z > f.b[1] && v.z < f.b[3] && v.y + .2 < f.b[4]) hurt(v, f.d, f.by, f.w, 0); if (f.tree) { const l = []; for (const p of G.W.parts) if (p.alive && p.pr?.mode === 'build' && p.bb[0] < f.b[2] && p.bb[3] > f.b[0] && p.bb[2] < f.b[3] && p.bb[5] > f.b[1] && p.bb[1] < 2.4) { p.hp -= 130; if (p.hp <= 0) l.push(p); } if (l.length) breakParts(l, f.by, f.w, l[0].c, 3, 0); G.W.props.forEach((p, i) => { if (!p.dead && p.mode === 'whole' && p.x > f.b[0] - .2 && p.x < f.b[2] + .2 && p.z > f.b[1] - .2 && p.z < f.b[3] + .2) hurtProp(i, 170, f.by, f.w); }); } }
+  G.fall = G.fall.filter(f => f.t > 0);
+}
+export const DIR4 = [[0, 1], [1, 0], [0, -1], [-1, 0]];
+export const treeBox = (p, a) => { const [dx, dz] = DIR4[a], L = 3.5 * p.s, h = .75 * p.s, x = p.x, z = p.z; return [Math.min(x + dx * .5, x + dx * L) - Math.abs(dz) * h, Math.min(z + dz * .5, z + dz * L) - Math.abs(dx) * h, Math.max(x + dx * .5, x + dx * L) + Math.abs(dz) * h, Math.max(z + dz * .5, z + dz * L) + Math.abs(dx) * h, 4]; };
+/* Tronc couché : on peut monter dessus */
+export function layTree(p, a) { const [dx, dz] = DIR4[a], s = p.s, L = 2.2 * s, r = .17 * s, x = p.x, z = p.z, c = { x0: Math.min(x, x + dx * L) - Math.abs(dz) * r, x1: Math.max(x, x + dx * L) + Math.abs(dz) * r, y0: 0, y1: .42 * s, z0: Math.min(z, z + dz * L) - Math.abs(dx) * r, z1: Math.max(z, z + dz * L) + Math.abs(dx) * r }; G.W.cols.push(c); G.W.one.push(c); return c; }
+export function hurtProp(i, dmg, by, w) {
+  const p = G.W.props[i]; if (!p || p.dead || p.mode === 'build') return; p.hp -= dmg; if (p.hp > 0) return;
+  if (p.mode === 'tree') { const a = ((Math.round(Math.atan2(p.x - by.x, p.z - by.z) / 1.5708) % 4) + 4) % 4; G.fall.push({ t: 1.55, b: treeBox(p, a), d: 70, by, w, tree: 1 }); ev('tree', [i, a, by.id, w]); return; }
+  ev('prop', [i, by.id, w]); G.W.props.forEach((o, j) => { if (!o.dead && o.mode === 'whole' && o.y > p.y + .3 && Math.hypot(o.x - p.x, o.z - p.z) < 1) hurtProp(j, 999, by, w); }); if (p.mode === 'burn') boom({ x: p.x, y: .9, z: p.z, w: 7, own: by });
+}
+const toBox = (p, b) => Math.hypot(Math.max(b[0] - p.x, 0, p.x - b[3]), Math.max(b[1] - p.y, 0, p.y - b[4]), Math.max(b[2] - p.z, 0, p.z - b[5]));
+export function boom(p) {
+  const q = WP[p.w], W = G.W, o = [p.x, p.y + .15, p.z]; ev('boom', [r2(p.x), r2(p.y), r2(p.z)]); panic(p.x, p.z, 40);
+  for (const v of G.ents) { const d = Math.hypot(v.x - p.x, v.y + .3 - p.y, v.z - p.z); if (d >= q.rad || v.dead) continue; let k = 1; if (d > 1) { const h = ray(o, dirTo(o, [v.x, v.y + .35, v.z]), d - .2).c; if (h) k = thin(h) ? .55 : 0; } if (k) hurt(v, q.dmg * k * (1 - d / q.rad * .8), p.own, p.w, 0); }
+  const R0 = q.rad * .92, F = { 7: 470, 9: 260 }[p.w] || 300, l = []; for (const x of W.parts) if (x.alive && x.pr?.mode === 'build') { const d = toBox(p, x.bb); if (d < R0 && (x.hp -= F * (1 - d / R0) * (.8 + R() * .4)) <= 0) l.push(x); } if (l.length) breakParts(l, p.own, p.w, [p.x, p.y, p.z], { 7: 11, 9: 8 }[p.w] || 9, 0);
+  W.props.forEach((o, i) => { if (!o.dead && o.mode !== 'build' && Math.hypot(o.x - p.x, o.y + .3 - p.y, o.z - p.z) < q.rad) hurtProp(i, { 7: 260, 9: 170 }[p.w] || 185, p.own, p.w); });
+}
+export function projTick(dt) {
+  for (const p of G.projs) {
+    p.t -= dt; if (p.w !== 7) p.vy -= poids() * dt; const sp = Math.hypot(p.vx, p.vy, p.vz), d = [p.vx / sp, p.vy / sp, p.vz / sp], l = sp * dt, h = ray([p.x, p.y, p.z], d, l + .06), v = rayEnts([p.x, p.y, p.z], d, l + .1, p.own);
+    if (p.w === 7) { p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; if (h.c || v.e || p.t <= 0) p.dead = 1; }
+    else if (p.w === 9 && v.e && !(h.c && h.t < v.t)) { const k = Math.max(0, v.t); p.x += d[0] * k; p.y += d[1] * k; p.z += d[2] * k; p.dead = 1; }
+    else if (p.w === 9 && h.c?.glass) { const q = h.c.part; if (isHost() && q?.alive) breakParts([q], p.own, 9, [p.x, p.y, p.z], 6, d); p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; } // elle traverse les vitres
+    else if (h.c) { if (p.w === 9 && p.t > 1) p.t = 1; const g = h.c.ground || p.y > (h.c.y1 || 0) - .05; if (g) { p.vy = Math.abs(p.vy) * .35; p.vx *= .6; p.vz *= .6; p.y += .02; if (sp > 1.5) hooks.bounce?.(p, h.c); } else { hooks.bounce?.(p, h.c); const nx = Math.min(Math.abs(p.x - h.c.x0), Math.abs(p.x - h.c.x1)), nz = Math.min(Math.abs(p.z - h.c.z0), Math.abs(p.z - h.c.z1)); if (nx < nz) p.vx *= -.4; else p.vz *= -.4; } }
+    else { p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; }
+    if (p.w !== 7 && p.t <= (isHost() ? 0 : -.5)) p.dead = 1;
+    if (p.dead && isHost()) boom(p);
+  }
+  G.projs = G.projs.filter(p => !p.dead);
+}
+
+/* ---------- La panique : tout le troupeau s'envole, les agents restent ---------- */
+export function panic(x, z, r) {
+  if (r > 5) G.panicT = 6;
+  for (const e of G.ents) { if (e.dead || (e.ctrl !== 'ai' && e.ctrl !== 'bot')) continue; const d = Math.hypot(e.x - x, e.z - z); if (d > r) continue; if (e.ctrl === 'bot' && (e.bot.mode !== 'hen' || R() < .35)) continue; const a = e.ai; if (a.pd > 0) continue; if (a.pan > 0) { a.pan = Math.max(a.pan, 1.5); continue; } a.pd = .04 + d * .018 + R() * .28; a.px = x; a.pz = z; }
+}
+function go(e, tx, tz, sp, dt) {
+  let gx = tx, gz = tz; const NV = G.W.nav, d = Math.hypot(tx - e.x, tz - e.z) || 1;
+  if (NV) { let n = e.nv; if (!n || n.w !== NV || Math.hypot(n.tx - tx, n.tz - tz) > .6 || (n.t -= dt) <= 0) n = e.nv = { w: NV, tx, tz, l: NV.path(e.x, e.z, tx, tz) || [[tx, tz]], i: 0, t: 2 + R() * 1.5 }; while (n.i < n.l.length - 1 && Math.hypot(n.l[n.i][0] - e.x, n.l[n.i][1] - e.z) < .28) n.i++; [gx, gz] = n.l[n.i]; } // à l'intérieur, on passe par les portes
+  let dx = gx - e.x, dz = gz - e.z; const dl = Math.hypot(dx, dz) || 1; dx /= dl; dz /= dl;
+  if (e.hitw) e.stk = (e.stk || 0) + dt; else e.stk = Math.max(0, (e.stk || 0) - dt * .5);
+  if (e.stk > .22 && !(e.devT > 0)) { e.dev = (R() < .5 ? 1 : -1) * (.9 + R()); e.devT = .5 + R() * .9; e.stk = 0; e.nst = (e.nst || 0) + 1; }
+  if (e.devT > 0) { e.devT -= dt; const c = Math.cos(e.dev), s = Math.sin(e.dev);[dx, dz] = [dx * c - dz * s, dx * s + dz * c]; }
+  e.wx = dx * sp; e.wz = dz * sp; return d;
+}
+const halt = e => { e.wx = e.wz = 0; };
+export function hen(e, dt) {
+  const a = e.ai, W = G.W; e.flap = false;
+  if (a.pd > 0 && (a.pd -= dt) <= 0) { let g = Math.atan2(e.x - a.px, e.z - a.pz) + (R() - .5) * 2.2; a.dx = Math.sin(g); a.dz = Math.cos(g); a.pan = 2.4 + R() * 3.6; a.fly = R() < .82 ? .7 + R() * 1.7 : 0; if (R() < .16) ev('sqk', [e.id]); }
+  if (a.pan > 0) {
+    a.pan -= dt; e.anim = 0; a.fly -= dt; if (a.fly > 0) e.flap = true;
+    if (e.hitw && e.ground) { const s = R() < .5 ? 1 : -1, g = Math.atan2(a.dx, a.dz) + s * (1 + R()); a.dx = Math.sin(g); a.dz = Math.cos(g); }
+    const s = e.ground ? RUN * (.85 + (e.id % 5) * .05) : 3.1; e.wx = a.dx * s; e.wz = a.dz * s; if (!e.ground && a.pan < .3) a.pan = .3;
+    if (a.pan <= 0) { halt(e); a.s = 'look'; a.t = .8 + R() * 2.2; } return;
+  }
+  a.t -= dt;
+  if (a.s === 'walk') { e.anim = 0; const d = go(e, a.tx, a.tz, a.sp, dt); if (d < .16 || a.t <= 0 || (e.nst || 0) > 3) { halt(e); e.nst = 0; a.s = R() < .78 ? 'peck' : 'look'; a.t = a.s === 'peck' ? 1 + R() * 2.8 : .8 + R() * 1.8; } return; }
+  halt(e); e.anim = a.s === 'peck' ? 1 : a.s === 'look' ? 2 : a.s === 'sit' ? 3 : 0;
+  if (a.t > 0) return;
+  if (a.s === 'peck' && e.ctrl === 'ai' && R() < .4) { const c = G.corn.find(c => c.on && Math.hypot(c.x - e.x, c.z - e.z) < .6); if (c) c.on = false; }
+  const r = R();
+  if (r < .5) {
+    a.s = 'walk'; a.sp = WALK * (.93 + R() * .14); a.t = 9; let ok = false;
+    if (R() < .55) { let b = 9, t; for (const c of G.corn) { const d = Math.hypot(c.x - e.x, c.z - e.z) + R() * 3; if (c.on && d > .8 && d < b) { b = d; t = c; } } if (t) { a.tx = t.x + (R() - .5) * .4; a.tz = t.z + (R() - .5) * .4; ok = true; } }
+    if (!ok) for (let i = 0; i < 12; i++) { const o = R() < .72, c = o ? [e.x, e.z] : G.clusters[a.cl], s = o ? 3.2 : 4, g = R() * 6.28, d = .6 + R() * s; a.tx = c[0] + Math.sin(g) * d; a.tz = c[1] + Math.cos(g) * d; if (W.free(a.tx, a.tz)) break; }
+  } else if (r < .74) { a.s = 'peck'; a.t = 1 + R() * 2.6; }
+  else if (r < .88) { a.s = 'look'; a.t = .9 + R() * 2.4; }
+  else if (r < .925) { a.s = 'sit'; a.t = 5 + R() * 9; }
+  else if (r < .945 && e.ctrl === 'ai') { a.s = 'idle'; a.t = .8; ev('coo', [e.id]); }
+  else if (r < .965) { a.s = 'walk'; a.sp = 2.6; a.t = 1.1; const g = R() * 6.28; a.tx = e.x + Math.sin(g) * 3; a.tz = e.z + Math.cos(g) * 3; }
+  else if (r < .985) { const g = R() * 6.28; a.dx = Math.sin(g) * .6; a.dz = Math.cos(g) * .6; a.pan = 1.2; a.fly = .5 + R() * .6; }
+  else { a.s = 'idle'; a.t = .5 + R() * 1.5; }
+}
+
+/* ---------- Agents IA : ils se cachent, observent, puis dégainent ---------- */
+function perceive(e, dt) {
+  const b = e.bot, D = DIFF[G.diff], few = !G.teams && alive().length <= 3, late = (G.left < 100 ? 1.7 : 1) * (few ? 1.9 : 1), o = eye(e); b.cool -= dt; let top = 0, tg = null; b.vis = false;
+  for (const v of G.ents) {
+    if (!v.agent || v === e || v.dead || (G.teams && v.team === e.team)) { if (v.agent) b.sus[v.id] = 0; continue; }
+    const dx = v.x - e.x, dz = v.z - e.z, d = Math.hypot(dx, dz); let s = b.sus[v.id] || 0;
+    const see = d < 34 && (d < 4 || b.tg === v || Math.abs(ang(e.yaw, Math.atan2(dx, dz))) < 1.75) && los(o, [v.x, v.y + .45, v.z]);
+    if (see) {
+      const sp = Math.hypot(v.vx, v.vz), near = d < 14 ? 1.25 : 1; let g = 0;
+      if (v.armed && v.weap > 1) g += 1.5; else if (v.rev > 0) g += .85;
+      if (G.panicT > 0 && G.panicT < 5.2 && sp < 1.3 && v.ground && d < 26) g += .16;
+      if (G.panicT <= 0 && sp > 2.2) g += .2; if (v.bino) g += .22; if (v.anim === 5) g += .6; if (v.anim === 7) g += .5;
+      if (d < 9) g += .016 * (1 + R() * 2);
+      s += g * dt * D.k * near * late * b.brave; if (!g) s -= dt * .03; if (b.tg === v) { b.vis = true; b.lx = v.x; b.lz = v.z; }
+    } else s -= dt * (b.tg === v ? .12 : .16);
+    s = b.sus[v.id] = clamp(s, 0, 1.7); if (s > top) { top = s; tg = v; }
+  }
+  if (b.fake && !b.fake.dead && b.tg === b.fake) { b.vis = Math.hypot(b.fake.x - e.x, b.fake.z - e.z) < 30 && los(o, [b.fake.x, b.fake.y + .4, b.fake.z]); if (b.vis) { b.lx = b.fake.x; b.lz = b.fake.z; } if (top > 1) { b.tg = tg; b.fake = null; } return; }
+  if (!b.tg && G.phase === 'play' && G.len - G.left > 9) {
+    if (top > 1) { const aimed = (tg.armed || tg.rev > 3) && Math.hypot(tg.x - e.x, tg.z - e.z) < 6, busy = G.ents.filter(v => v.bot && !v.dead && v.bot.tg).length; if (aimed || b.hurt || (b.cool <= 0 && busy < (G.teams ? 6 : few ? 3 : 2) && R() < .45)) { b.hurt = 0; engage(e, tg); } }
+    else if (R() < .0011 / D.k * late) { const c = G.ents.filter(v => !v.agent && !v.dead && Math.hypot(v.x - e.x, v.z - e.z) < 11 && los(o, [v.x, v.y + .4, v.z])); if (c.length) { b.fake = c[Math.floor(R() * c.length)]; engage(e, b.fake); } }
+  } else if (b.tg && tg && tg !== b.tg && top > (b.sus[b.tg.id] || 0) + .5) b.tg = tg;
+}
+function engage(e, v) {
+  const b = e.bot, d = Math.hypot(v.x - e.x, v.z - e.z); b.tg = v; b.mode = 'fight'; b.t = 0; b.lost = 0; b.st = 0; b.lx = v.x; b.lz = v.z; b.shots = 0;
+  const pr = d < 1.6 ? [8, 4, 2] : d < 9 ? [4, 3, 2] : d < 18 ? (R() < .6 ? [9, 3, 7, 2, 6] : [3, 7, 9, 2, 6]) : [6, 7, 2, 3]; e.weap = pr.find(w => e.has[w]) || 2; e.rel = 0; if (WP[e.weap].mag && e.mag[e.weap] <= 0) e.mag[e.weap] = WP[e.weap].mag;
+}
+function flee(e) { const b = e.bot, W = G.W; b.tg = null; b.fake = null; b.mode = 'run'; b.t = 2 + R() * 2.5; b.cool = (G.teams ? 3 : 9) + R() * (G.teams ? 5 : 16); for (let i = 0; i < 14; i++) { const g = R() * 6.28, d = 7 + R() * 9; b.hx = e.x + Math.sin(g) * d; b.hz = e.z + Math.cos(g) * d; if (W.free(b.hx, b.hz) && !los([b.hx, .6, b.hz], [e.x, .8, e.z])) break; } }
+export function bot(e, dt) {
+  const b = e.bot, D = DIFF[G.diff]; if ((b.tk -= dt) <= 0) { b.tk = .2; perceive(e, .2); }
+  if (b.tg?.dead) { flee(e); if (R() < .3) b.mode = 'hen'; }
+  if (b.tg) {
+    const v = b.tg, q = WP[e.weap]; b.t += dt; e.flap = false; e.anim = 0; e.armed = b.t > .15;
+    const d = Math.hypot(v.x - e.x, v.z - e.z), gx = b.vis ? v.x : b.lx, gz = b.vis ? v.z : b.lz, f = Math.atan2(gx - e.x, gz - e.z); e.yaw += clamp(ang(e.yaw, f), -7 * dt, 7 * dt);
+    b.lost = b.vis ? 0 : b.lost + dt; if (b.lost > 2.4) { b.sus[v.id] = .35; flee(e); return; }
+    if ((b.st -= dt) <= 0) { b.st = .6 + R() * 1.1; b.str = R() < .5 ? -1 : 1; if (R() < .15 * D.k && b.t > 1) e.ai.fl = .5; }
+    const want = q.melee ? .8 : e.weap === 4 ? 4 : e.weap === 6 ? 16 : e.weap === 9 ? 11 : 8, ad = !b.vis ? 1 : d > want + 2 ? 1 : d < want - 3 ? -.6 : 0, s = b.t < D.re * .8 ? 0 : !b.vis || q.melee ? 3.4 : 2; let wx = Math.sin(f) * ad + Math.cos(f) * b.str * (b.vis ? .8 : .1), wz = Math.cos(f) * ad - Math.sin(f) * b.str * (b.vis ? .8 : .1); const l = Math.hypot(wx, wz) || 1;
+    e.wx = wx / l * s; e.wz = wz / l * s; if (!b.vis && s && G.W.nav) go(e, gx, gz, s, dt); if (e.hitw && R() < dt * 2) b.str *= -1; if ((e.ai.fl || 0) > 0) { e.ai.fl -= dt; e.flap = true; } if (e.hitw && !b.vis && R() < dt * 1.5) e.ai.fl = .6;
+    const o = eye(e), tp = [v.x, v.y + .4 - (v.anim === 3 ? .12 : 0), v.z], dir = dirTo(o, tp); e.pitch = Math.asin(clamp(dir[1], -1, 1));
+    if (b.vis && b.t > D.re && Math.abs(ang(e.yaw, f)) < .25 && e.cd <= 0 && G.phase === 'play') {
+      if (q.melee) { if (d < q.range) fire(e, o, dir); } else if (q.proj && d < (e.weap === 9 ? 5 : 3.6)) { e.weap = 2; } else {
+        const er = D.er * (1 + Math.hypot(v.vx, v.vz) * .22 + (v.ground ? 0 : .4)) * (q.auto ? 1.25 : 1) / (1 + b.shots * .1), m = muzzle(e), k = jit(dir, er * 2); if (e.weap === 5) k[1] += d * .012; else if (e.weap === 9) k[1] += (poids() / 2 * d / q.speed - q.up) / q.speed;
+        { const h = ray(o, dir, d - .3).c; if (h && !h.glass) { e.cd = .15; return; } }
+        if (fire(e, o, k)) { b.shots++; e.cd = Math.max(e.cd, q.auto ? (b.shots % 7 === 0 ? .55 : .1) : q.rate * (1.3 + R() * .9)); if (b.fake && b.shots > 3 + R() * 3) flee(e); }
+      }
+    }
+    return;
+  }
+  e.armed = false;
+  if (b.mode === 'run') { b.t -= dt; e.anim = 0; const d = go(e, b.hx, b.hz, RUN * .95, dt); e.flap = e.stk > .15 && R() < .5; if (d < .6 || b.t <= 0) { b.mode = 'hen'; e.ai.s = 'look'; e.ai.t = .6; halt(e); } return; }
+  if ((!G.teams || G.W.map.laby) && e.ai.pan <= 0 && e.ai.pd <= 0 && e.ground && e.ai.s !== 'walk' && R() < dt * (G.W.map.laby ? .2 : .14)) { const lb = G.W.map.laby, o = alive().filter(v => v !== e && (!G.teams || v.team !== e.team)); if (lb) o.sort((a, b) => Math.hypot(a.x - e.x, a.z - e.z) - Math.hypot(b.x - e.x, b.z - e.z)); if ((lb || o.length <= 3) && o.length) { const v = o[Math.floor(R() * (lb ? Math.min(2, o.length) : o.length))], g = R() * 6.28; Object.assign(e.ai, { s: 'walk', tx: v.x + Math.sin(g) * 4, tz: v.z + Math.cos(g) * 4, t: 15, sp: WALK }); } }
+  if (e.ai.pan <= 0 && e.ai.pd <= 0) {
+    if (b.crate && (b.crate.open || (b.ct -= dt) < 0)) { b.crate = null; }
+    if (!b.crate && e.ai.t < .05 && R() < .1) { let m = 15; for (const c of G.crates) { const d = Math.hypot(c.x - e.x, c.z - e.z); if (!c.open && d < m) { m = d; b.crate = c; b.ct = 26; b.cp = 0; } } }
+    if (b.crate) { const c = b.crate, d = Math.hypot(c.x - e.x, c.z - e.z); if (d > .62) { e.anim = 0; go(e, c.x, c.z, WALK, dt); } else { halt(e); e.yaw += clamp(ang(e.yaw, Math.atan2(c.x - e.x, c.z - e.z)), -6 * dt, 6 * dt); e.anim = 1; b.cp += dt; if (b.cp > 1.8) { act(e, 'crate', [G.crates.indexOf(c)]); b.crate = null; e.ai.s = 'look'; e.ai.t = 1; } } return; }
+  }
+  hen(e, dt); if (e.ai.s === 'peck' && e.hp < 100) e.hp = Math.min(100, e.hp + dt * 1.2);
+}
+/* last : en ligne, la dernière vraie personne debout (null s'il n'y en a plus). On n'attend pas les agents IA. */
+export function endRound(last) {
+  if (G.phase !== 'play') return; const al = alive(); let win = al[0] || null;
+  if (G.teams) { const [a, b] = G.score, w = a === b ? -1 : a > b ? 0 : 1; G.ents.forEach(e => { if (e.agent && e.team === w) e.pts += 200; }); G.phase = 'end'; G.left = 12; ev('end', [w, 2]); return; }
+  if (last !== undefined) { al.forEach(e => { e.place = e === last ? 1 : 2; }); if (last) last.pts += 200; G.phase = 'end'; G.left = 12; ev('end', [last ? last.id : -1, last ? 3 : 4]); return; }
+  if (al.length > 1) win = [...al].sort((a, b) => b.kills - a.kills || b.hp - a.hp)[0];
+  al.forEach(e => { e.place = e === win ? 1 : 2; e.pts += e === win ? 200 : 50; });
+  G.phase = 'end'; G.left = 12; ev('end', [win ? win.id : -1, al.length > 1 ? 1 : 0]);
+}
+let cornT = 0;
+export function respawn(e, x, z) { Object.assign(e, { dead: false, hp: 100, anim: 0, armed: false, rev: 0, weap: 2, x, z, y: 0, vx: 0, vy: 0, vz: 0, wx: 0, wz: 0, ground: true, st: 1, cd: 0, rel: 0, grain: 12, has: [0, 0, 1, 0, 0, 0, 0, 0, 0, 0], mag: WP.map(w => w?.mag || 0), a: null }); if (e.bot) mkBot(e); e.ai.pan = 0; e.ai.s = 'idle'; e.ai.t = 1; }
+export function hostTick(dt) {
+  G.panicT = Math.max(0, G.panicT - dt); farm(dt); falling(dt); if (G.W.nav && (G.navT = (G.navT || 0) - dt) <= 0) { G.navT = .8; G.W.nav.fresh(); }
+  if (G.teams && G.phase === 'play') for (const e of G.ents) if (e.dead && e.resp > 0 && (e.resp -= dt) <= 0) { let x = 0, z = 0; for (let i = 0; i < 40; i++) { const c = G.clusters[Math.floor(R() * 5)]; x = c[0] + (R() - .5) * 7; z = c[1] + (R() - .5) * 7; if (G.W.free(x, z) && !G.ents.some(v => v.agent && !v.dead && v.team !== e.team && Math.hypot(v.x - x, v.z - z) < 8)) break; } ev('spawn', [e.id, r2(x), r2(z)]); }
+  for (const e of G.ents) { if (e.dead) { if (!e.ground) { e.wx = e.wz = 0; step(e, dt); } else if (e.vx || e.vz) { e.vx *= .8; e.vz *= .8; } continue; } if (e.ctrl === 'ai') { hen(e, dt); step(e, dt); } else if (e.ctrl === 'bot') { bot(e, dt); gunTick(e, dt); if (!e.dead) step(e, dt); } }
+  if ((cornT -= dt) <= 0) { cornT = 1.6; const off = G.corn.filter(c => !c.on); if (off.length > 12) off[Math.floor(R() * off.length)].on = true; }
+}

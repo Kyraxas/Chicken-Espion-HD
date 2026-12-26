@@ -1,41 +1,52 @@
 {
- "version": "2.2.2",
+ "version": "2.3",
  "date": "2026-12-26",
  "notes": [
-  "Nouvelle arme : le lance-grenades. Quatre œufs dans le barillet, des tirs en cloche qui rebondissent et passent par les vitres. Une courbe montre où ça tombe.",
-  "Les joueurs gardent les accessoires qu'ils ont choisis. Les bots, eux, en portent au hasard : un chapeau ne dit plus qui est un vrai joueur.",
-  "Les menus et l'affichage rétrécissent avec la fenêtre."
+  "Trois nouvelles cartes : le fond de l'océan, où on nage, le labyrinthe de maïs la nuit et le labyrinthe du temple, avec ses murs fissurés à ouvrir.",
+  "Le lance-grenades est dans les caisses, touche 8. Une courbe montre où ça tombe.",
+  "Les points perdus dans une manche sont maintenant retirés de ta cagnotte.",
+  "Les joueurs gardent leurs accessoires, les bots en portent au hasard."
  ],
  "web": [
+  {
+   "nom": "abysses.js",
+   "sha256": "ac655f65a1f42bd758389a09dc93f81efb81f7958fb549aedbebc6ab6754bd9b",
+   "taille": 28477
+  },
   {
    "nom": "couverture.jpg",
    "sha256": "994efcbaffaa94dca6c79a3ddad932af054317b361f1064a0a129f077db52721",
    "taille": 153431
   },
   {
+   "nom": "dedales.js",
+   "sha256": "75257096d8105a1dd4ce6f16772e19b0721044966b24aa09324c39e0172c86d2",
+   "taille": 29662
+  },
+  {
    "nom": "fx.js",
-   "sha256": "4556901bafad80640bac24781bbabfe99b25c263a5bdfcbc47cf7b82c68a5149",
-   "taille": 20618
+   "sha256": "a93c8a592361564672b08d5ccc0f2fda9898545ca5e27209b592848f7c7ad81e",
+   "taille": 21337
   },
   {
    "nom": "game.js",
-   "sha256": "264aa0736357e41aad60ab02d40b50b3a68a3e2c81e18575bfbfd7de689313d7",
-   "taille": 94361
+   "sha256": "9fc8cf8840833552962441af558c7f8657e337eefad07915b5d3af1b09ab45de",
+   "taille": 96185
   },
   {
    "nom": "geo.js",
-   "sha256": "a708eff9ebe018b8ecc84d208a5316e5c074ec53d54d4d790bbf35be04107ae9",
-   "taille": 17666
+   "sha256": "560b8005b3983198fc5eaf297d0ec2b8af7ed1556822f3f6068380d6a26c0c6c",
+   "taille": 18798
   },
   {
    "nom": "hen.js",
-   "sha256": "3f45ee6d1903727b5642527e48a911b6f2acf1c2707fa9e59b75357a638d147e",
-   "taille": 36294
+   "sha256": "9e6af64dc97e99902781a0a61c582fa3342139e3931ee8d6128797083dd9e224",
+   "taille": 37751
   },
   {
    "nom": "index.html",
-   "sha256": "499b027aa2f1e9fef33ca28df143593e45b65ad803cde3b5e06faea38bd6ace8",
-   "taille": 21263
+   "sha256": "5c7a8748408e37251e14a9eef23f3982063a6664adcf3b31ec0a16d75ef92e1e",
+   "taille": 21463
   },
   {
    "nom": "interieurs.js",
@@ -59,8 +70,8 @@
   },
   {
    "nom": "net.js",
-   "sha256": "0f23eecef377b6daa98a4674408d56cafd3f95d48ba371877500023b9216eef7",
-   "taille": 4451
+   "sha256": "49df48684c5a4899314c00fe5c56238d307038245612c5924328092f3c9dc291",
+   "taille": 4449
   },
   {
    "nom": "nunito.woff2",
@@ -74,8 +85,8 @@
   },
   {
    "nom": "phys.js",
-   "sha256": "a641fb14b4108b7b451aaf4d73546aca87a1be2117dc5dc1e1faf27e35039bde",
-   "taille": 13597
+   "sha256": "f8d1a8c745225a40afa5a2a4a4bc082f638d21043cd62042c2f79dbc73687509",
+   "taille": 13699
   },
   {
    "nom": "post.js",
@@ -104,13 +115,13 @@
   },
   {
    "nom": "sim.js",
-   "sha256": "abcd5a8e12ceda817cb6d9ea2c0963cbb3ea52adb98e75e7b210f4ef6b61f320",
-   "taille": 42917
+   "sha256": "943dc70e90f9337d594bfa89df7a7243ed13f08d8f2bc2a00bc0d079aa127015",
+   "taille": 43491
   },
   {
    "nom": "snd.js",
-   "sha256": "cf1757ca5ad227f61f95a51e58765a6d48953afe085f46f92b740846777c903b",
-   "taille": 10057
+   "sha256": "b72b2e82296147361466977bbb4057d3d5d4602c3c79a25aaa901c11eb73e4a3",
+   "taille": 11668
   },
   {
    "nom": "snd/abird.ogg",
@@ -468,6 +479,56 @@
    "taille": 513723
   },
   {
+   "nom": "snd/mus10a.ogg",
+   "sha256": "9f562651c68cfd41e3956f69d17efdd6b5a75594950e5f6238a10029a17e634f",
+   "taille": 702170
+  },
+  {
+   "nom": "snd/mus10t.ogg",
+   "sha256": "bef42c6d47cbfddec85fc0475df55dded9e3c8584f5b86fc6ac885718ae76bab",
+   "taille": 417612
+  },
+  {
+   "nom": "snd/mus11a.ogg",
+   "sha256": "6b4e5899c0eb7ac36747e5223e95fa45b4114b73ca32f8bf14d726488ae511dd",
+   "taille": 576001
+  },
+  {
+   "nom": "snd/mus11t.ogg",
+   "sha256": "598db047463fe4b8d1c6886e282be59af82b8a701a5c4736bfb5239f1777b7c8",
+   "taille": 312345
+  },
+  {
+   "nom": "snd/mus12a.ogg",
+   "sha256": "f841cdb23e3d19f282b45c089f4367d06675f9a35b9ecd538ccd8ad56e79c1c7",
+   "taille": 633223
+  },
+  {
+   "nom": "snd/mus12t.ogg",
+   "sha256": "93d0566d99658dbdeb655be530f6bcf286a3b00307b0f6300e0fb8edee79e8fb",
+   "taille": 408867
+  },
+  {
+   "nom": "snd/mus13a.ogg",
+   "sha256": "23c56ef627177e21d0ced5e2e6e1ddc68e76204e290806dc204a1de3b16d81b6",
+   "taille": 590338
+  },
+  {
+   "nom": "snd/mus13t.ogg",
+   "sha256": "08ab5ba1422bdcc25de6a293aab9e49b792e5c789f95883107f2902a31c397bf",
+   "taille": 354793
+  },
+  {
+   "nom": "snd/mus14a.ogg",
+   "sha256": "be197d22954f9e7c03e81e960e16cf84be6cdcd1d1333230b10a80bfe125106a",
+   "taille": 632433
+  },
+  {
+   "nom": "snd/mus14t.ogg",
+   "sha256": "092f9c6f0cac37a9575b2b844b102c8c9ea46280993d72867fdda93db14d01b5",
+   "taille": 456073
+  },
+  {
    "nom": "snd/mus1a.ogg",
    "sha256": "5909e14fb7a301edfb70240bc131e443a9a556e0da202fdae9cd738f3f5b6c0c",
    "taille": 669995
@@ -546,6 +607,16 @@
    "nom": "snd/mus8t.ogg",
    "sha256": "a6f011d92277d6bf763b62f3536243359b7395f6c1936ff449b8cff33e7ffde2",
    "taille": 485647
+  },
+  {
+   "nom": "snd/mus9a.ogg",
+   "sha256": "eb8d244036ae000ee87c972528eba62e2b25a759bcccd703beb14facf9d003ba",
+   "taille": 600969
+  },
+  {
+   "nom": "snd/mus9t.ogg",
+   "sha256": "26ec90d97160809c4151d7806722f03276fd97689a7a0e01c67dc45843d6f07f",
+   "taille": 429632
   },
   {
    "nom": "snd/pin.ogg",
@@ -804,8 +875,8 @@
   },
   {
    "nom": "world.js",
-   "sha256": "b3529288498a64f0d4bd4cfc89d2c7489df6e417b5ec8ed331899f6e94713c36",
-   "taille": 115801
+   "sha256": "876fa663d1343a64e29dd80f23cb39bebb4fd8d27121efa79047395f89bc9eb9",
+   "taille": 125095
   }
  ]
 }
