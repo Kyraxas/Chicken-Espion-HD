@@ -1,11 +1,11 @@
 {
- "version": "3.2",
+ "version": "3.3",
  "date": "2026-12-26",
  "notes": [
+  "Deux cartes où le sol est de la lave : le volcan et la chambre géante. Quand l'alerte sonne, quitte les dalles et les biscuits : ils coulent !",
   "Pouvoirs de la boutique : ils se cumulent, et un pouvoir qui n'a pas servi pendant la manche est gardé pour la suivante.",
   "Silencieux en boutique, pour trois manches : tes tirs s'entendent à peine et ne font plus fuir les poules.",
-  "Deux cartes de glace où tout glisse : la banquise, sous une aurore boréale, et le palais de glace. La neige et les tapis te redonnent de l'adhérence.",
-  "La mare gelée de la ferme sous la neige glisse aussi."
+  "Deux cartes de glace où tout glisse : la banquise, sous une aurore boréale, et le palais de glace. La neige et les tapis te redonnent de l'adhérence."
  ],
  "web": [
   {
@@ -75,8 +75,8 @@
   },
   {
    "nom": "lave.js",
-   "sha256": "a89020e0e023f5439e37562eab8ffaf721207865d400143cab5cd376e85eaa75",
-   "taille": 25
+   "sha256": "5f8ab023be0c6afe24c46eccc65cd8867fb5201f2c60c8e99cded0dbb77217b7",
+   "taille": 59948
   },
   {
    "nom": "light.js",
@@ -90,7 +90,7 @@
   },
   {
    "nom": "net.js",
-   "sha256": "59a0bb2e106f3c0fd2e525f16cd80c0d82c2e4e20fe9f5d2f4dd1f1866d13cbb",
+   "sha256": "5d16b88f5c4b786f3457f3addbec30ad565edbdf4fb28b478e3e4f69180d8d76",
    "taille": 4449
   },
   {
@@ -140,8 +140,8 @@
   },
   {
    "nom": "snd.js",
-   "sha256": "239c9219fa96ccf9408be9f6a725cac323b9c0996dc22ac1721fbf8974a6b488",
-   "taille": 13249
+   "sha256": "39767957ccde6ae034b2eb92983959ee0468ed9c3c1a6b5652def4f6848f7482",
+   "taille": 13271
   },
   {
    "nom": "snd/abird.ogg",
@@ -940,8 +940,8 @@
   },
   {
    "nom": "world.js",
-   "sha256": "68adcdfda321047f7966fad0a2760662296f5c7e3823a3d01be2392be9f925e3",
-   "taille": 129218
+   "sha256": "d54da966bd2e752caa946caabeb59fdeb3a5a090207aaf5d6238d4c1e6fd15ce",
+   "taille": 129359
   }
  ]
 }
