@@ -1,16 +1,16 @@
 {
- "version": "2.4",
+ "version": "2.5",
  "date": "2026-12-26",
  "notes": [
-  "Nouvel objet : les lunettes d'espion, touche 9. Mets-les en dégainant et tu vois tous les agents, même cachés, à travers les murs. Batterie de 8 secondes, et ton déguisement est visible pendant ce temps.",
-  "Trois cartes récentes : le fond de l'océan, le labyrinthe de maïs la nuit et le labyrinthe du temple.",
-  "Les points perdus dans une manche sont maintenant retirés de ta cagnotte."
+  "Kevlar en boutique : il encaisse 50 points de dégâts à ta place, pour une seule manche.",
+  "22 nouveaux cosmétiques : chapeaux de pirate, de sorcière ou de viking, auréole, oreilles de lapin, visière cyber, armes camouflage ou arc-en-ciel, et un nouveau rayon « Cou et dos » avec cape, écharpe et médaille.",
+  "Les lunettes d'espion, touche 9, montrent tous les agents cachés à travers les murs."
  ],
  "web": [
   {
    "nom": "abysses.js",
-   "sha256": "ac655f65a1f42bd758389a09dc93f81efb81f7958fb549aedbebc6ab6754bd9b",
-   "taille": 28477
+   "sha256": "d2d957ba70c74805e0b3ecb8ae8b1d12609a120390ca98c15b4d698ead76c8c0",
+   "taille": 28490
   },
   {
    "nom": "couverture.jpg",
@@ -29,8 +29,8 @@
   },
   {
    "nom": "game.js",
-   "sha256": "9e1ac958d2081a8206dc2deb46fc0f429a7e83253a0fc4c4aab3bda0dfc71ccf",
-   "taille": 97910
+   "sha256": "e2741aa2e950cb45b68c54fcca8808a0d887cd787207a943bddee2889875c2bc",
+   "taille": 100680
   },
   {
    "nom": "geo.js",
@@ -39,13 +39,13 @@
   },
   {
    "nom": "hen.js",
-   "sha256": "6d1ca796a325058e1df22dc88af9aec21924e5e9c0724a453f461eb7075a76b3",
-   "taille": 39352
+   "sha256": "cd274061c9cd7cbcc30e56212c7e4143549dd371ffab44e75879e16132657a31",
+   "taille": 39864
   },
   {
    "nom": "index.html",
-   "sha256": "45127f6c5a9f3ca1829b246e23afad185287baaf8047c3ba6b0b7c02159ad355",
-   "taille": 21900
+   "sha256": "b39dafa98761a13eb6dfb685dc288c94a17ea37cb6ac5bdd63636f45cd48cc9a",
+   "taille": 22019
   },
   {
    "nom": "interieurs.js",
@@ -59,8 +59,8 @@
   },
   {
    "nom": "light.js",
-   "sha256": "0f5a3f4823028af1d2a67b8bcb937bc4bc2de4a95a63e18e840228680470b292",
-   "taille": 9559
+   "sha256": "fa24895c9ea6e4ebd6634720987178573de1e7c0af7fdb73ff8da35867f70f4d",
+   "taille": 9675
   },
   {
    "nom": "lilita.woff2",
@@ -69,7 +69,7 @@
   },
   {
    "nom": "net.js",
-   "sha256": "e8da1f4980516af754b443fe4e2d5a89c9225ac8520bd99ca813c6efd03c234e",
+   "sha256": "1ebefa2f1cfe8a51072fa454691308c7f67c5315b355c6bf413fea29192ccb71",
    "taille": 4449
   },
   {
@@ -84,8 +84,8 @@
   },
   {
    "nom": "phys.js",
-   "sha256": "f8d1a8c745225a40afa5a2a4a4bc082f638d21043cd62042c2f79dbc73687509",
-   "taille": 13699
+   "sha256": "007a93920ce0379046ae65259e1518609bb957448a757535e85c256b089b8bef",
+   "taille": 13907
   },
   {
    "nom": "post.js",
@@ -109,18 +109,18 @@
   },
   {
    "nom": "shop.js",
-   "sha256": "c1a089952824213dedc4802ed851ff35802e315466de930244c7a136931d0a21",
-   "taille": 3198
+   "sha256": "f99c46aaf562c185458c916cb2fdcf39780b6057165d30ec0d006f005abb6e7e",
+   "taille": 3892
   },
   {
    "nom": "sim.js",
-   "sha256": "a01c9fcd049a365ce4e1473769604a1ca4f5a8fe91028a94dd4d9e32a34e2d54",
-   "taille": 43715
+   "sha256": "a8678898357741383cba87d58767f564aa010039985be6acdc2f232b31175777",
+   "taille": 44862
   },
   {
    "nom": "snd.js",
-   "sha256": "2edba9fd0b68a0871e0f7be807067e1bf504cc63b8276d3e45b3d6ce223bdff9",
-   "taille": 11830
+   "sha256": "241b8dba6d42e320f0e0645727de71950a1aa4c07db4161276113c8016693c79",
+   "taille": 12174
   },
   {
    "nom": "snd/abird.ogg",
@@ -859,8 +859,8 @@
   },
   {
    "nom": "tenue.js",
-   "sha256": "738bae77249d3a9004ae7902e66f150c3c97de6a2483b4f6794d489b75073c10",
-   "taille": 14247
+   "sha256": "bafc322c4cc49857f2390ae16838055364739dd450378d584b33b24082fe1650",
+   "taille": 32657
   },
   {
    "nom": "tex.js",
@@ -874,8 +874,8 @@
   },
   {
    "nom": "world.js",
-   "sha256": "876fa663d1343a64e29dd80f23cb39bebb4fd8d27121efa79047395f89bc9eb9",
-   "taille": 125095
+   "sha256": "74f273ff2477307e98cde46d9c868aa99d1628b40c32f70a8e7f3eef8e8d4222",
+   "taille": 125482
   }
  ]
 }

@@ -34,7 +34,7 @@ kbd{display:inline-block;min-width:26px;padding:1px 7px 2px;border-radius:6px;ba
 #bar{bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:18px;align-items:flex-end}
 #life,#ammo{background:#2a170db8;border-radius:12px;padding:7px 12px 9px;text-shadow:none}#life{width:200px}#life .n{display:flex;justify-content:space-between;font-size:14px;margin-bottom:3px}
 .jau{height:12px;border-radius:7px;background:#0007;overflow:hidden}.jau i{display:block;height:100%;width:100%;background:var(--vert);border-radius:7px}
-.jau.s{height:6px;margin-top:4px}.jau.s i{background:var(--paille)}
+.jau.k{height:7px;margin-bottom:4px}.jau.k i{background:#6fb4e8}.jau.s{height:6px;margin-top:4px}.jau.s i{background:var(--paille)}
 #slots{display:flex;gap:5px}#slots div{position:relative;width:56px;height:52px;border-radius:9px;background:#2a170db0;border:2px solid #0000;display:grid;place-items:center;text-shadow:none}
 #slots div.on{border-color:var(--paille);background:#5a3820e6}#slots div.no svg{opacity:.16}#slots svg{width:42px;height:26px}
 #slots small{position:absolute;left:5px;top:1px;font-size:12px;opacity:.9;max-width:46px;overflow:hidden;white-space:nowrap}#slots u{position:absolute;right:5px;bottom:0;font-size:13px;text-decoration:none;color:var(--paille)}
@@ -45,6 +45,7 @@ kbd{display:inline-block;min-width:26px;padding:1px 7px 2px;border-radius:6px;ba
 #rev{left:50%;top:62%;transform:translateX(-50%);text-align:center;width:180px;color:#ff8b6e}#rev b{font:400 20px/1 Lilita}#rev .jau{height:5px;margin-top:4px}#rev .jau i{background:#ff6a45;margin:0 auto}
 #msg{left:50%;top:20%;transform:translateX(-50%);text-align:center;width:min(calc(90vw/var(--k)),760px)}#msg .big{font-size:46px;text-shadow:0 3px 0 #0006,0 0 18px #0006}#msg p{margin:6px 0 0;font-size:18px}
 #tip{left:50%;bottom:104px;transform:translateX(-50%);background:#2a170dcc;padding:6px 14px;border-radius:9px;font-size:16px;text-shadow:none;white-space:nowrap}
+#esp{inset:0;background:repeating-linear-gradient(0deg,#5dff9a0d 0 2px,#0000 2px 5px),radial-gradient(ellipse 74% 78% at 50% 50%,#1fae6018 0 62%,#04180ed9 98%)}#esp div{position:absolute;left:50%;bottom:calc(150px*var(--k));transform:translateX(-50%);font:700 calc(18px*var(--k))/1.2 Nunito,sans-serif;color:#a8ffc8;background:#04180ecc;border-radius:.5em;padding:.35em .8em}
 #dmg{inset:0;opacity:0;background:radial-gradient(ellipse,#0000 55%,#c8392bcc)}
 #scope{inset:0;background:radial-gradient(circle 46vh at 50% 50%,#0000 0 84%,#0a080666 93%,#050403 98.5%,#050403);text-shadow:none}#scope svg{position:absolute;left:50%;top:50%;width:92vh;height:92vh;transform:translate(-50%,-50%)}#scope span{position:absolute;top:50%;font:700 calc(17px*var(--k))/1 Nunito,sans-serif;color:#ffd9a0;background:#0a0806b3;border-radius:.35em;padding:.3em .55em}#sz{left:calc(50% - 50vh);transform:translate(-100%,-50%)}#sd{left:calc(50% + 50vh);transform:translateY(-50%)}
 #bino{inset:0;background:#0b0705;-webkit-mask:radial-gradient(circle 41vh at calc(50% - 27vh) 50%,#0000 97%,#000),radial-gradient(circle 41vh at calc(50% + 27vh) 50%,#0000 97%,#000);-webkit-mask-composite:source-in;mask-composite:intersect}#bz{font-size:calc(16px*var(--k));position:absolute;bottom:9vh;left:50%;transform:translateX(-50%)}
@@ -96,6 +97,7 @@ label{display:grid;gap:5px;font-size:15px}input[type=text]{min-height:46px;borde
 <div id="game" hidden>
   <div class="hud" id="dmg"></div>
   <div class="hud" id="scope" hidden><svg viewBox="-100 -100 200 200" aria-hidden="true"><g stroke="#0a0806" fill="none"><path d="M-93 0H-30M30 0H93M0 30V93" stroke-width="2.6"/><path d="M-30 0H-3M3 0H30M0 -93V-3M0 3V30" stroke-width=".5"/><path d="M-24 -2.2V2.2M-18 -1.5V1.5M-12 -2.2V2.2M-6 -1.5V1.5M6 -1.5V1.5M12 -2.2V2.2M18 -1.5V1.5M24 -2.2V2.2M-1.5 6H1.5M-2.2 12H2.2M-1.5 18H1.5M-2.2 24H2.2" stroke-width=".5"/></g><circle r=".9" fill="#e8301c"/></svg><span id="sz"></span><span id="sd"></span></div>
+  <div class="hud" id="esp" hidden><div id="en"></div></div>
   <div class="hud" id="bino" hidden><span id="bz"></span></div>
   <div id="lab" class="hud"></div>
   <div class="hud" id="keys"></div>
@@ -108,7 +110,7 @@ label{display:grid;gap:5px;font-size:15px}input[type=text]{min-height:46px;borde
   <div class="hud" id="tip" hidden></div>
   <div class="hud" id="chat"><div id="cl"></div><input id="ci" maxlength="120" placeholder="Message, puis Entrée" hidden></div>
   <div class="hud" id="bar">
-    <div id="life"><div class="n"><span id="st"></span><span id="hp">100</span></div><div class="jau"><i id="hb"></i></div><div class="jau s"><i id="sbn"></i></div></div>
+    <div id="life"><div class="n"><span id="st"></span><span id="hp">100</span></div><div class="jau k" id="kv" hidden><i id="kb"></i></div><div class="jau"><i id="hb"></i></div><div class="jau s"><i id="sbn"></i></div></div>
     <div id="slots"></div>
     <div id="ammo"><div id="wn"></div><div id="am"></div><div id="gr"></div></div>
   </div>

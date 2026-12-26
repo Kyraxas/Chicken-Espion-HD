@@ -12,6 +12,8 @@ export const WP = [null, null,
   { n: 'Fourche', melee: 1, dmg: 130, rate: .95, range: 1.35, silent: 1 },
   /* Part en cloche, éclate au contact d'une poule, sinon rebondit et éclate peu après. */
   { n: 'Lance-grenades', mag: 4, proj: 1, rate: .7, rel: 3, dmg: 120, rad: 3.3, speed: 19, up: 2.3, fuse: 4, loud: 26, cost: 8 },
+  /* Ne tire pas : tant qu'on les porte, les agents se voient à travers tout. mag = secondes de batterie. */
+  { n: 'Lunettes d\'espion', mag: 8, rel: 2.2, rate: .3, cost: 6, voir: 1 },
 ];
 export const DIFF = [{ n: 'Facile', re: 1.35, er: .095, k: .55 }, { n: 'Normal', re: .85, er: .06, k: 1 }, { n: 'Difficile', re: .48, er: .036, k: 1.6 }];
 export const BOTN = ['Cocotte', 'Plumette', 'Ginette', 'Roussette', 'Couvette', 'Blanchette', 'Picorette', 'Huguette', 'Josette', 'Paulette', 'Odette', 'Suzette'];
@@ -31,10 +33,10 @@ export function setup(r, W) {
   G.clusters = cl; G.ents = []; G.projs = []; G.panicT = 0; G.first = false; G.corps = 0;
   for (let i = 0; i < r.nb + NAG; i++) {
     const c = i < NAG ? cl[i % 5] : cl[Math.floor(rr() * 5)], [x, z] = free(c[0], c[1], 4.6), ag = i < NAG;
-    G.ents.push({ id: i, agent: ag, name: ag ? r.names[i] : '', breed: Math.floor(rr() * BREEDS.length), shade: (rr() - .5) * .16, x, y: 0, z, vx: 0, vy: 0, vz: 0, wx: 0, wz: 0, yaw: rr() * 6.28, pitch: 0, ground: true, flap: false, anim: 0, hp: ag ? 100 : 30, dead: false, armed: false, rev: 0, weap: 2, bino: false, st: 1, ctrl: 'ai', kills: 0, inno: 0, place: 0, cd: 0, rel: 0, kick: 0, has: [0, 0, 1, 0, 0, 0, 0, 0, 0, 0], mag: WP.map(w => w?.mag || 0), grain: 12, heads: 0, pts: 0, team: ag && r.teams ? i % 2 : -1, resp: 0, xmas: W.map.snow && rr() < .5, ai: { s: 'idle', t: rr() * 3, cl: i % 5, pan: 0, pd: 0, fly: 0 } });
+    G.ents.push({ id: i, agent: ag, name: ag ? r.names[i] : '', breed: Math.floor(rr() * BREEDS.length), shade: (rr() - .5) * .16, x, y: 0, z, vx: 0, vy: 0, vz: 0, wx: 0, wz: 0, yaw: rr() * 6.28, pitch: 0, ground: true, flap: false, anim: 0, hp: ag ? 100 : 30, dead: false, armed: false, rev: 0, weap: 2, bino: false, st: 1, ctrl: 'ai', kills: 0, inno: 0, place: 0, cd: 0, rel: 0, kick: 0, has: [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], mag: WP.map(w => w?.mag || 0), grain: 12, heads: 0, pts: 0, team: ag && r.teams ? i % 2 : -1, resp: 0, xmas: W.map.snow && rr() < .5, ai: { s: 'idle', t: rr() * 3, cl: i % 5, pan: 0, pd: 0, fly: 0 } });
   }
   G.corn = []; for (let i = 0; i < 90; i++) { const c = free(cl[i % 5][0], cl[i % 5][1], 4.8); G.corn.push({ x: c[0], z: c[1], on: true }); }
-  const ws = [3, 3, 4, 4, 5, 5, 6, 6, 7, 8, 8, 9, 9]; for (let i = ws.length - 1; i > 0; i--) { const j = Math.floor(rr() * (i + 1));[ws[i], ws[j]] = [ws[j], ws[i]]; }
+  const ws = [3, 3, 4, 4, 5, 5, 6, 6, 7, 8, 9, 9, 10, 10]; for (let i = ws.length - 1; i > 0; i--) { const j = Math.floor(rr() * (i + 1));[ws[i], ws[j]] = [ws[j], ws[i]]; }
   G.crates = ws.map(w => { let p; for (let k = 0; k < 30; k++) { p = free(0, 0, Math.min(W.bx, W.bz) * 1.15); if (G.crates0?.every(q => Math.hypot(q[0] - p[0], q[1] - p[1]) > 5.5) ?? true) break; } (G.crates0 = G.crates0 || []).push(p); const c = { x: p[0], z: p[1], w, open: false, ry: Math.floor(rr() * 4) * 1.5708 + .2, pr: 0 }; c.col = { x0: c.x - .19, x1: c.x + .19, y0: 0, y1: .37, z0: c.z - .19, z1: c.z + .19 }; W.cols.push(c.col); return c; });
   G.crates0 = null;
   const f = free(0, 0, 9); G.farmer = { x: f[0], z: f[1], yaw: 0, s: 0, t: 6 + rr() * 8, tx: f[0], tz: f[1], col: { x0: 0, x1: 0, y0: 0, y1: 1.85, z0: 0, z1: 0, farmer: 1 } }; W.cols.push(G.farmer.col); farmCol(); G.fall = []; G.extra = []; group(W);
@@ -57,21 +59,24 @@ function farm(dt) {
 export const mkBot = e => { e.ctrl = 'bot'; e.bot = { sus: {}, tk: R() * .2, mode: 'hen', t: 0, tg: null, vis: false, lost: 0, str: 1, st: 0, brave: .85 + R() * .5, crate: null, cp: 0, cool: G.teams ? 3 + R() * 6 : 12 + R() * 34 }; };
 
 /* ---------- Physique ---------- */
-/* Sous l'eau tout tombe doucement et on nage plus longtemps. Dans un labyrinthe, on ne vole pas par-dessus les murs. */
-export const poids = () => G.W?.map.nage ? 5 : 9.5;
+/* g : gravité, ch : vitesse de chute, fl : vitesse de montée, st : secondes de vol, gr : poids des grenades, bond : petit saut à chaque foulée. Dans un labyrinthe, « vol » empêche de passer par-dessus les murs. */
+const PHY = { terre: { g: 9.5, ch: -2.7, fl: 2.7, st: 2.7, gr: 9.5 }, nage: { g: 4, ch: -1.15, fl: 2.2, st: 6, gr: 5 }, lune: { g: 1.9, ch: -2.7, fl: 2.4, st: 4, gr: 3.4, bond: .8 } }, phy = () => PHY[G.W?.map.phy] || PHY.terre;
+export const poids = () => phy().gr;
 export function step(e, dt) {
-  const nage = G.W.map.nage, vol = G.W.map.vol;
+  const P = phy(), vol = G.W.map.vol;
   const sp = Math.hypot(e.wx, e.wz), k = 1 - Math.exp(-(e.ground ? 13 : 4.5) * dt);
   e.vx += (e.wx - e.vx) * k; e.vz += (e.wz - e.vz) * k;
-  if (e.flap && e.st > 0) { e.vy += ((nage ? 2.2 : 2.7) - e.vy) * Math.min(1, dt * 7); e.st = Math.max(0, e.st - dt / (nage ? 6 : 2.7)); e.ground = false; }
-  else { e.flap = false; e.vy = nage ? Math.max(-1.15, e.vy - 4 * dt) : Math.max(-2.7, e.vy - 9.5 * dt); if (e.ground && sp < 2) e.st = Math.min(1, e.st + dt * .32); }
+  if (e.flap && e.st > 0) { e.vy += (P.fl - e.vy) * Math.min(1, dt * 7); e.st = Math.max(0, e.st - dt / P.st); e.ground = false; }
+  else { e.flap = false; e.vy = Math.max(e.para ? -1.5 : P.ch, e.vy - P.g * dt); if (e.para && e.ground) e.para = false; if (P.bond && e.ground && sp > 2.5 && !e.armed && e.anim !== 5) { e.vy = P.bond; e.ground = false; } if (e.ground && sp < 2) e.st = Math.min(1, e.st + dt * .32); }
   if (vol && e.y > vol && e.vy > 0) e.vy = 0;
   if (sp > .1 && !e.armed && e.anim !== 5) { const d = ang(e.yaw, Math.atan2(e.wx, e.wz)); e.yaw += clamp(d, -8 * dt, 8 * dt); }
   const n = Math.ceil(Math.hypot(e.vx, e.vy, e.vz) * dt / .14) || 1;
   for (let i = 0; i < n; i++) { e.x += e.vx * dt / n; e.y += e.vy * dt / n; e.z += e.vz * dt / n; collide(e, dt / n); }
 }
 function collide(e, dt) {
-  const r = .19, h = .62, W = G.W; let g = 0; e.hitw = false;
+  const r = .19, h = .62, W = G.W; e.hitw = false; let g = 0;
+  if (W.sol) { // des avions en plein ciel : hors du pont, il n'y a que le vide. Les agents IA et les poules ne sautent pas.
+    const on = W.sol(e.x, e.z); if (on && e.y > -.5) { e.sx = e.x; e.sz = e.z; } else if (e.ctrl !== 'me' && e.ctrl !== 'net' && e.sx !== undefined) { e.x = e.sx; e.z = e.sz; e.vx *= -.2; e.vz *= -.2; e.hitw = true; } else { g = -60; if (on && e.y > -1.8 && e.vy > 0) e.vy = 0; } }
   const test = c => {
     if (c.off || e.x <= c.x0 - r || e.x >= c.x1 + r || e.z <= c.z0 - r || e.z >= c.z1 + r) return;
     const cx = clamp(e.x, c.x0, c.x1), cz = clamp(e.z, c.z0, c.z1), top = topAt(c, cx, cz), bot = botAt(c, cx, cz);
@@ -100,7 +105,7 @@ export const matOf = c => c.ground ? G.W.map.sol || (G.W.map.snow ? 'snow' : 'di
 export const thin = c => !!(c.part && c.part.alive && !SOLID[c.part.k] && !c.metal);
 export function ray(o, d, max, soft) {
   let best = max, hit = null;
-  if (d[1] < 0) { const t = -o[1] / d[1]; if (t < best) { best = t; hit = { ground: 1 }; } }
+  if (d[1] < 0) { const t = -o[1] / d[1]; if (t < best && (!G.W.sol || G.W.sol(o[0] + d[0] * t, o[2] + d[2] * t))) { best = t; hit = { ground: 1 }; } }
   const W = G.W, test = c => {
     if (c.off || (soft && c.glass)) return; let t0 = -1e9, t1 = 1e9;
     for (let i = 0; i < 3; i++) { const lo = i === 0 ? c.x0 : i === 1 ? c.y0 : c.z0, hi = i === 0 ? c.x1 : i === 1 ? c.y1 : c.z1; if (Math.abs(d[i]) < 1e-7) { if (o[i] < lo || o[i] > hi) return; } else { let a = (lo - o[i]) / d[i], b = (hi - o[i]) / d[i]; if (a > b) [a, b] = [b, a]; if (a > t0) t0 = a; if (b < t1) t1 = b; if (t0 > t1) return; } }
@@ -136,7 +141,7 @@ export function gunTick(e, dt) {
 }
 export function fire(e, o, d) {
   const w = e.weap, q = WP[w]; if (e.cd > 0 || e.rel > 0 || e.dead || G.phase !== 'play') return false;
-  if (q.melee) { e.cd = q.rate; melee(e, w); return true; }
+  if (q.voir) return false; if (q.melee) { e.cd = q.rate; melee(e, w); return true; }
   if (e.mag[w] <= 0) { reload(e); return false; }
   e.mag[w]--; e.cd = q.rate; e.kick = 1; e.rev = Math.max(e.rev, 5);
   if (q.proj) { const v = [d[0] * q.speed, d[1] * q.speed + (q.up || 0), d[2] * q.speed]; act(e, 'proj', [w, ...o.map(r2), ...v.map(r2)]); if (e.mag[w] <= 0) reload(e); return true; }
@@ -176,6 +181,7 @@ export function hostAct(e, t, a) {
   if (t === 'shot') { const [w, ends, hits, props] = a, q = WP[w]; if (G.phase !== 'play' || !q) return; e.rev = Math.max(e.rev, 5); ev('shot', [e.id, w, ends]); hits.forEach(h => hurt(G.ents[h[0]], clamp(h[1], 0, 250), e, w, h[2])); props.forEach(p => harm(p, e, w, 200)); panic(e.x, e.z, q.loud); G.lastShot = { e, t: 1.5 }; }
   else if (t === 'melee') { const [w, hits, props] = a; ev('swing', [e.id, w]); if (G.phase !== 'play') return; hits.forEach(h => { const v = G.ents[h[0]]; hurt(v, clamp(h[1], 0, 140), e, w, 0); if (v) panic(v.x, v.z, 2.2); }); props.forEach(p => harm(p, e, w, 60)); }
   else if (t === 'proj') { if (G.phase !== 'play' || !WP[a[0]]?.proj) return; const p = { w: a[0], x: a[1], y: a[2], z: a[3], vx: a[4], vy: a[5], vz: a[6], own: e, t: WP[a[0]].fuse || 4 }; e.rev = Math.max(e.rev, 5); ev('proj', [e.id, ...a]); if (WP[a[0]].loud) panic(e.x, e.z, WP[a[0]].loud); return p; }
+  else if (t === 'chute') { if (G.W.sol && G.phase === 'play') hurt(e, 50, e, 0, 0); }
   else if (t === 'eat') { const c = G.corn[a[0]]; if (c?.on) { c.on = false; e.hp = Math.min(100, e.hp + 6); } }
   else if (t === 'crate') { const c = G.crates[a[0]]; if (c && !c.open) ev('crate', [a[0], e.id, c.w]); }
   else if (t === 'pick') { const d = G.drops.find(d => d.id === a[0]); if (d && d.on) ev('pick', [d.id, e.id, d.w]); }
@@ -190,7 +196,7 @@ export function under(x, z, y) {
 }
 /* Une arme qui tomberait sur un toit ou un silo glisse jusqu'au sol le plus proche : elle reste toujours à portée de bec. */
 function landing(v) {
-  if (under(v.x, v.z, v.y) < (G.W.nav ? .3 : .9)) return [];
+  if (under(v.x, v.z, v.y) < (G.W.nav ? .3 : .9) && (!G.W.sol || (v.y > -.5 && G.W.sol(v.x, v.z)))) return [];
   for (let r = .6; r < 16; r += .5) for (let i = 0, n = Math.ceil(r * 5); i < n; i++) { const a = i / n * 6.283 + r, x = v.x + Math.sin(a) * r, z = v.z + Math.cos(a) * r; if (Math.abs(x) < G.W.bx - .4 && Math.abs(z) < G.W.bz - .4 && G.W.free(x, z) && under(x, z, G.W.H ? G.W.H - .6 : 9) < .3) return [r2(x), r2(z)]; }
   return [];
 }
@@ -203,7 +209,7 @@ export function dropTick(dt) {
 }
 export function give(e, w) { if (e.has[w]) e.grain += WP[w].cost || 4; else { e.has[w] = 1; e.mag[w] = WP[w].mag || 0; } }
 export function hurt(v, dmg, by, w, head) {
-  if (!v || v.dead || G.phase !== 'play' || (G.teams && v !== by && v.team >= 0 && v.team === by.team)) return; v.hp -= dmg; ev('hit', [v.id, Math.round(dmg), by.id, head ? 1 : 0]);
+  if (!v || v.dead || G.phase !== 'play' || (G.teams && v !== by && v.team >= 0 && v.team === by.team)) return; const g = v.arm > 0 && !(v === by && !w) ? Math.min(v.arm, dmg) : 0; if (g) v.arm -= g; v.hp -= dmg - g; ev('hit', [v.id, Math.round(dmg), by.id, head ? 1 : 0, Math.round(g)]);
   if (v.bot && by !== v && v.hp > 0) { v.bot.sus[by.id] = 1.7; v.bot.hurt = 1; }
   if (v.hp > 0) return;
   v.dead = true; v.anim = 6; v.armed = false; v.bino = false; v.wx = v.wz = 0; v.flap = false; v.hp = 0;
@@ -268,7 +274,7 @@ export function projTick(dt) {
     else if (h.c) { if (p.w === 9 && p.t > 1) p.t = 1; const g = h.c.ground || p.y > (h.c.y1 || 0) - .05; if (g) { p.vy = Math.abs(p.vy) * .35; p.vx *= .6; p.vz *= .6; p.y += .02; if (sp > 1.5) hooks.bounce?.(p, h.c); } else { hooks.bounce?.(p, h.c); const nx = Math.min(Math.abs(p.x - h.c.x0), Math.abs(p.x - h.c.x1)), nz = Math.min(Math.abs(p.z - h.c.z0), Math.abs(p.z - h.c.z1)); if (nx < nz) p.vx *= -.4; else p.vz *= -.4; } }
     else { p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; }
     if (p.w !== 7 && p.t <= (isHost() ? 0 : -.5)) p.dead = 1;
-    if (p.dead && isHost()) boom(p);
+    if (p.y < -14) { p.dead = 1; continue; } if (p.dead && isHost()) boom(p);
   }
   G.projs = G.projs.filter(p => !p.dead);
 }
@@ -384,7 +390,7 @@ export function endRound(last) {
   G.phase = 'end'; G.left = 12; ev('end', [win ? win.id : -1, al.length > 1 ? 1 : 0]);
 }
 let cornT = 0;
-export function respawn(e, x, z) { Object.assign(e, { dead: false, hp: 100, anim: 0, armed: false, rev: 0, weap: 2, x, z, y: 0, vx: 0, vy: 0, vz: 0, wx: 0, wz: 0, ground: true, st: 1, cd: 0, rel: 0, grain: 12, has: [0, 0, 1, 0, 0, 0, 0, 0, 0, 0], mag: WP.map(w => w?.mag || 0), a: null }); if (e.bot) mkBot(e); e.ai.pan = 0; e.ai.s = 'idle'; e.ai.t = 1; }
+export function respawn(e, x, z) { Object.assign(e, { dead: false, hp: 100, anim: 0, armed: false, rev: 0, weap: 2, x, z, y: 0, vx: 0, vy: 0, vz: 0, wx: 0, wz: 0, ground: true, st: 1, cd: 0, rel: 0, grain: 12, has: [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], mag: WP.map(w => w?.mag || 0), a: null }); if (e.bot) mkBot(e); e.ai.pan = 0; e.ai.s = 'idle'; e.ai.t = 1; }
 export function hostTick(dt) {
   G.panicT = Math.max(0, G.panicT - dt); farm(dt); falling(dt); if (G.W.nav && (G.navT = (G.navT || 0) - dt) <= 0) { G.navT = .8; G.W.nav.fresh(); }
   if (G.teams && G.phase === 'play') for (const e of G.ents) if (e.dead && e.resp > 0 && (e.resp -= dt) <= 0) { let x = 0, z = 0; for (let i = 0; i < 40; i++) { const c = G.clusters[Math.floor(R() * 5)]; x = c[0] + (R() - .5) * 7; z = c[1] + (R() - .5) * 7; if (G.W.free(x, z) && !G.ents.some(v => v.agent && !v.dead && v.team !== e.team && Math.hypot(v.x - x, v.z - z) < 8)) break; } ev('spawn', [e.id, r2(x), r2(z)]); }
