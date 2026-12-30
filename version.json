@@ -1,11 +1,11 @@
 {
- "version": "4.1",
+ "version": "4.2",
  "date": "2026-12-26",
  "notes": [
+  "Appuyer sur Espace pendant la killcam la passe proprement : le jeu ne se bloque plus.",
   "Les quatre cartes de nuit sont beaucoup plus sombres : sans la vision nocturne (touche N), on ne voit presque rien.",
   "Les invitations Steam et leur lien sont retirés : pour jouer entre amis, on donne simplement le code du salon, comme avant.",
-  "Touche C : passe en première personne sur toutes les cartes, et rappuie pour revenir derrière ta poule.",
-  "La vision nocturne se joue en première personne : tu regardes à travers tes verres, avec l'arme en main."
+  "Touche C : passe en première personne sur toutes les cartes, et rappuie pour revenir derrière ta poule."
  ],
  "web": [
   {
@@ -45,8 +45,8 @@
   },
   {
    "nom": "game.js",
-   "sha256": "e82e411b20d0644ca9a5921d6fb1374d13c147176cc9a5aed1863f1b21daabd5",
-   "taille": 121748
+   "sha256": "d7554b48ffc480789198c50d84eed393c4f9be300d00f9aeb48bc72fc32dafba",
+   "taille": 122144
   },
   {
    "nom": "geo.js",
@@ -95,7 +95,7 @@
   },
   {
    "nom": "net.js",
-   "sha256": "738ffb769c621612d62871ec96e07072ed602de6b77021186ab08aa2beb217a2",
+   "sha256": "a762ad005b510740f5369d9dbb733b0464c93588d049c4aaf2637170ffe3bf8d",
    "taille": 4449
   },
   {
